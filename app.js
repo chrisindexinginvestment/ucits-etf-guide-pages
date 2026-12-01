@@ -124,9 +124,10 @@ const renderRows = (etfs, marketData, performanceData = {}) => {
     const aumUsdM = etf.aumReportedM === null || etf.aumReportedM === undefined || !aumFx
       ? null
       : etf.aumReportedM * aumFx;
+    const aumBillions = aumUsdM === null ? null : aumUsdM / 1000;
     const aum = aumUsdM === null
       ? null
-      : `$${(aumUsdM / 1000).toFixed(2)}bn${etf.aumReportedCurrency !== "USD" ? ` <span class="data-sub">按 ${etf.aumReportedCurrency}/USD ${aumFx.toFixed(4)} 換算</span>` : ""}`;
+      : `${aumBillions < 0.005 ? `$${aumUsdM.toFixed(2)}m` : `$${aumBillions.toFixed(2)}bn`}${etf.aumReportedCurrency !== "USD" ? ` <span class="data-sub">按 ${etf.aumReportedCurrency}/USD ${aumFx.toFixed(4)} 換算</span>` : ""}`;
     const aumCheck = aumUsdM > 1000 ? criterionCheck("資產規模超過 US$1bn") : "";
     const aumScope = etf.aumScope === "fund" ? "整隻基金" : "文件 AUM（未分份額類別）";
     const inception = formatDate(etf.inceptionDate);
@@ -268,7 +269,7 @@ const load = async () => {
       quotesResponse.json(),
       performanceResponse.json(),
     ]);
-    const tickerOrder = ["VALU", "VWRA", "FWRA", "ISAC", "IMID", "ACWD", "SWRD", "SWDA", "LVWC", "VWRD", "IWDA", "EIMI", "SPYL", "CSPX", "VUAA", "MXUS", "SPXS", "EXUS", "XUSE", "WEXU", "ESAN", "AVGS", "AVEM.L", "AVGC", "ZPRX", "ZPRV", "MVOL", "JPGL", "IWMO", "XDEM", "WMSE", "IFSW", "WSML", "EMVL", "LEMA", "IWVL", "CBU0", "CBU3", "CBU7", "AGGU", "AGGG", "AGAC", "IGLA", "VAGU", "VDTA", "VDST", "DTLA", "IB01", "BB3M"];
+    const tickerOrder = ["IWRL", "VALU", "VWRA", "FWRA", "ISAC", "IMID", "ACWD", "SWRD", "SWDA", "LVWC", "VWRD", "IWDA", "EIMI", "SPYL", "CSPX", "VUAA", "MXUS", "SPXS", "EXUS", "XUSE", "WEXU", "ESAN", "AVGS", "AVEM.L", "AVGC", "ZPRX", "ZPRV", "MVOL", "JPGL", "IWMO", "XDEM", "WMSE", "IFSW", "WSML", "EMVL", "LEMA", "IWVL", "CBU0", "CBU3", "CBU7", "AGGU", "AGGG", "AGAC", "IGLA", "VAGU", "VDTA", "VDST", "DTLA", "IB01", "BB3M"];
     const orderIndex = new Map(tickerOrder.map((ticker, index) => [ticker, index]));
     etfs.sort((left, right) => (orderIndex.get(left.ticker) ?? Number.MAX_SAFE_INTEGER) - (orderIndex.get(right.ticker) ?? Number.MAX_SAFE_INTEGER));
     const researchDate = etfs[0]?.dataAsOf;

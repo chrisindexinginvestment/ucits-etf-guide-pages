@@ -5,6 +5,10 @@
   "fxRateSource": "Interactive Brokers Gateway",
   "marketDataType": 3,
   "marketDataTypeLabel": "延遲報價",
+  "partialUpdatedAt": "2026-12-01T12:43:00+00:00",
+  "partialMarketDataType": 3,
+  "partialMarketDataTypeLabel": "延遲報價",
+  "partialTickers": ["IWRL"],
   "fxRates": {
     "USD": {
       "bid": 1.0,
@@ -1203,6 +1207,30 @@
       "liquidityCheckedAt": "2026-11-05T14:15:05+00:00",
       "liquidityMarketDataType": 3,
       "updatedAt": "2026-11-05T14:15:05+00:00"
+    },
+    "IWRL": {
+      "bid": 3.8525,
+      "ask": 3.859,
+      "spread": 0.0065,
+      "spreadPct": 0.16857965324619075,
+      "spreadBps": 16.857965324619075,
+      "bidSize": 1368.0,
+      "askSize": 1368.0,
+      "currency": "GBP",
+      "exchange": "SMART",
+      "marketDataType": 3,
+      "bidUsd": 5.0348721375,
+      "askUsd": 5.043367165,
+      "spreadUsd": 0.0084950775,
+      "fxRateToUsd": 1.3069350000000002,
+      "liquidityMinSideNotionalUsd": 6887.7050841,
+      "liquidityStatus": "low",
+      "liquidityThresholdUsd": 10000,
+      "preferredExchange": "LSE",
+      "ibSymbol": "IWRL",
+      "liquidityCheckedAt": "2026-12-01T12:43:00+00:00",
+      "liquidityMarketDataType": 3,
+      "updatedAt": "2026-12-01T12:43:00+00:00"
     }
   },
   "errors": {}
