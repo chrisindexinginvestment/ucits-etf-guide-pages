@@ -50,6 +50,7 @@
     "BB3M": { "symbol": "BB3M.L", "asOf": "2026-10-21", "oneYear": 3.74, "threeYear": 4.46, "fiveYear": 3.74 },
     "AVEM.L": { "symbol": "AVEM.L", "asOf": "2026-10-21", "oneYear": 18.34, "threeYear": null, "fiveYear": null },
     "AVGC": { "symbol": "AVGC.L", "asOf": "2026-10-21", "oneYear": 19.60, "threeYear": null, "fiveYear": null },
-    "DTLA": { "symbol": "DTLA.L", "asOf": "2026-10-21", "oneYear": -8.61, "threeYear": 3.19, "fiveYear": -7.52 }
+    "DTLA": { "symbol": "DTLA.L", "asOf": "2026-10-21", "oneYear": -8.61, "threeYear": 3.19, "fiveYear": -7.52 },
+    "IWRL": { "symbol": "IWRL.L", "asOf": "2026-12-01", "oneYear": null, "threeYear": null, "fiveYear": null }
   }
 }

@@ -50,14 +50,16 @@ const createApp = async () => {
 };
 
 test("the original 46 listing records have official factsheet provenance and verified core fields", () => {
-  assert.equal(etfs.length, 49);
-  assert.equal(new Set(etfs.map((etf) => etf.ticker)).size, 49);
+  assert.equal(etfs.length, 50);
+  assert.equal(new Set(etfs.map((etf) => etf.ticker)).size, 50);
   const hosts = new Set([
     "fund-docs.vanguard.com", "www.ishares.com", "www.ssga.com", "etf.dws.com",
     "www.invesco.com", "www.amundietf.com", "www.amundietf.co.uk",
     "res.avantisinvestors.com", "www.avantisinvestors.com", "docfinder.bnpparibas-am.com", "jp.techrules.com",
   ]);
-  for (const etf of etfs.slice(0, 46)) {
+  const original = etfs.filter((etf) => etf.verifiedAt === "2026-10-21");
+  assert.equal(original.length, 46);
+  for (const etf of original) {
     assert.match(etf.isin, /^[A-Z]{2}[A-Z0-9]{10}$/, etf.ticker);
     assert.equal(etf.verifiedAt, "2026-10-21", etf.ticker);
     assert.equal(etf.sourceUrl, etf.factsheetUrl, etf.ticker);
@@ -75,6 +77,71 @@ test("the original 46 listing records have official factsheet provenance and ver
       assert.ok(etf.trackingErrorPeriod, etf.ticker);
     }
   }
+});
+
+test("IWRL is the first row, with the accumulating swap share class and a partial quote only", async () => {
+  const etf = etfs[0];
+  assert.equal(etf.ticker, "IWRL");
+  assert.equal(etf.isin, "IE0000ZUYO74");
+  assert.equal(etf.ibTicker, "IWRL");
+  assert.equal(etf.issuer, "iShares");
+  assert.equal(etf.incomeTreatment, "Accumulating");
+  assert.equal(etf.replicationType, "swap");
+  assert.equal(etf.replicationLabel, "合成複製（掉期）");
+  assert.equal(etf.aumScope, "fund");
+  assert.equal(etf.aumReportedM, 2.515903);
+  assert.equal(etf.aumReportedCurrency, "USD");
+  assert.equal(etf.aumAsOf, "2026-11-30");
+  assert.equal(etf.inceptionDate, "2026-11-20");
+  assert.equal(etf.listingDate, "2026-11-30");
+  assert.equal(etf.trackingError, null);
+  assert.equal(etf.trackingErrorPeriod, null);
+  assert.equal(etf.ter, 0.07);
+  assert.equal(etf.quoteCurrency, "GBP");
+  assert.equal(etf.quoteExchange, "LSE");
+  assert.equal(etf.ibPrimaryExchange, "LSEETF");
+  const productPage = "https://www.ishares.com/uk/individual/en/products/354148/ishares-msci-all-country-world-imi-swap-ucits-etf-";
+  assert.equal(etf.sourceUrl, productPage);
+  assert.equal(etf.factsheetUrl, productPage);
+  assert.equal(etfs.filter((item) => item.isin === "IE0000ZUYO74").length, 1);
+  assert.equal(etfs.some((item) => item.isin === "IE000AXZGHD3" || item.ticker === "IWLR"), false);
+  assert.equal(performanceData.returns.IWRL.symbol, "IWRL.L");
+  assert.equal(performanceData.returns.IWRL.asOf, "2026-12-01");
+  assert.equal(performanceData.returns.IWRL.oneYear, null);
+  assert.equal(performanceData.returns.IWRL.threeYear, null);
+  assert.equal(performanceData.returns.IWRL.fiveYear, null);
+  assert.equal(marketData.updatedAt, "2026-11-05T14:15:05+00:00");
+  assert.equal(marketData.fxUpdatedAt, "2026-11-05T14:15:05+00:00");
+  assert.equal(marketData.partialUpdatedAt, "2026-12-01T12:43:00+00:00");
+  assert.equal(marketData.partialMarketDataType, 3);
+  assert.equal(marketData.partialMarketDataTypeLabel, "延遲報價");
+  assert.deepEqual(marketData.partialTickers, ["IWRL"]);
+  assert.equal(marketData.fxRates.GBPUSD.mid, 1.3465950000000002);
+  assert.equal(marketData.quotes.IWRL.bid, 3.8525);
+  assert.equal(marketData.quotes.IWRL.ask, 3.859);
+  assert.equal(marketData.quotes.IWRL.currency, "GBP");
+  assert.equal(marketData.quotes.IWRL.fxRateToUsd, 1.3069350000000002);
+  assert.equal(marketData.quotes.IWRL.updatedAt, "2026-12-01T12:43:00+00:00");
+  assert.equal(marketData.quotes.VALU.bid, 3.6585);
+  assert.equal(marketData.quotes.VALU.updatedAt, "2026-11-05T14:14:18+00:00");
+  assert.equal(Object.keys(marketData.quotes).length, 50);
+  const { document, api } = await createApp();
+  const rows = document.querySelector("#etf-rows").innerHTML;
+  assert.equal(rows.match(/ticker-badge">([^<]+)/)[1], "IWRL");
+  assert.match(rows, /IE0000ZUYO74/);
+  assert.match(rows, /2026年11月20日/);
+  assert.match(rows, /合成複製（掉期）/);
+  assert.match(rows, /SWAP 式/);
+  assert.match(rows, /1年 <strong>—<\/strong>/);
+  api.renderRows([etf], marketData, performanceData);
+  const row = document.querySelector("#etf-rows").innerHTML;
+  assert.match(row, /2026年11月20日/);
+  assert.doesNotMatch(row, /2026年11月30日/);
+  assert.match(row, /\$2\.52m/);
+  assert.doesNotMatch(row, /\$0\.00bn/);
+  assert.match(row, /IB 流動性偏低/);
+  assert.match(document.querySelector("#quote-status").textContent, /延遲報價 · IWRL 已更新/);
+  assert.match(document.querySelector("#quote-snapshot-date").textContent, /2026年11月5日/);
 });
 
 test("the requested Avantis and iShares funds are present with explicit unverified data", () => {
@@ -144,9 +211,9 @@ test("average duration is never stored as effective duration", () => {
 test("rendering preserves income, quotes, source links and the older-source warning", async () => {
   const { document } = await createApp();
   const rows = document.querySelector("#etf-rows").innerHTML;
-  assert.equal((rows.match(/<tr>/g) || []).length, 49);
+  assert.equal((rows.match(/<tr>/g) || []).length, 50);
   assert.equal((rows.match(/官方 factsheet/g) || []).length, 48);
-  assert.equal((rows.match(/>累積型</g) || []).length, 47);
+  assert.equal((rows.match(/>累積型</g) || []).length, 48);
   assert.equal((rows.match(/>派息型</g) || []).length, 2);
   assert.match(rows, /quote-values/);
   assert.match(rows, /verification-warning/);
@@ -157,9 +224,9 @@ test("rendering preserves income, quotes, source links and the older-source warn
     const etf = etfs.find((item) => item.ticker === ticker);
     assert.match(row, new RegExp(`<td class="isin-cell"><span class="data-main">${etf.isin}</span></td>`), ticker);
   }
-  assert.equal(document.querySelector("#data-date").textContent, "2026-10-21");
+  assert.equal(document.querySelector("#data-date").textContent, "2026-12-01");
   const sourceLinks = document.querySelector("#source-links").innerHTML;
-  assert.equal((sourceLinks.match(/<a /g) || []).length, 49);
+  assert.equal((sourceLinks.match(/<a /g) || []).length, 50);
   assert.deepEqual(
     [...sourceLinks.matchAll(/<section class="source-group"><h3>([^<]+)<\/h3>/g)].map((match) => match[1]),
     ["市值加權", "因子", "債券"],
@@ -291,7 +358,7 @@ test("filters, search, empty state and reset still work", async () => {
   document.querySelector("#reset-filters").handlers.click();
   assert.equal(category.value, "all");
   assert.equal(search.value, "");
-  assert.equal((document.querySelector("#etf-rows").innerHTML.match(/<tr>/g) || []).length, 49);
+  assert.equal((document.querySelector("#etf-rows").innerHTML.match(/<tr>/g) || []).length, 50);
 });
 
 test("IB search aliases are displayed and searchable without replacing primary tickers or quotes", async () => {
