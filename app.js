@@ -620,16 +620,6 @@ const allocationEstimate = ({ amountHkd, legs, quotes, fxRates }) => {
   };
 };
 
-const holdingCostEstimate = ({ amount, years, terPercent, spreadPercent, includeSell }) => {
-  if (!Number.isFinite(amount) || amount < 0 || !Number.isFinite(years) || years <= 0) return null;
-  if (!Number.isFinite(terPercent) || !Number.isFinite(spreadPercent)) return null;
-  const annualFee = amount * (terPercent / 100);
-  const buyCost = amount * (spreadPercent / 100) / 2;
-  const sellCost = includeSell ? buyCost : 0;
-  const total = annualFee * years + buyCost + sellCost;
-  return { annualFee, buyCost, sellCost, total, averageAnnual: total / years };
-};
-
 const rebalanceEstimate = ({ rows, thresholdPp }) => {
   const usable = (rows || []).map((row) => ({
     ticker: row.ticker,
@@ -665,11 +655,6 @@ const initTools = (etfs, marketData) => {
   const addLegButton = document.querySelector("#alloc-add");
   const presetBalanced = document.querySelector("#alloc-preset-80");
   const presetTilt = document.querySelector("#alloc-preset-60");
-  const holdingEtf = document.querySelector("#holding-etf");
-  const holdingAmount = document.querySelector("#holding-amount");
-  const holdingYears = document.querySelector("#holding-years");
-  const holdingSell = document.querySelector("#holding-sell");
-  const holdingResult = document.querySelector("#holding-result");
   const rebalanceLegs = document.querySelector("#rebalance-legs");
   const rebalanceMode = document.querySelector("#rebalance-mode");
   const rebalanceThreshold = document.querySelector("#rebalance-threshold");
@@ -677,13 +662,12 @@ const initTools = (etfs, marketData) => {
   const rebalanceAdd = document.querySelector("#rebalance-add");
   const rebalancePreset80 = document.querySelector("#rebalance-preset-80");
   const rebalancePreset60 = document.querySelector("#rebalance-preset-60");
-  if (!amountInput || !legsElement || !resultElement || !holdingEtf || !rebalanceLegs) return;
+  if (!amountInput || !legsElement || !resultElement || !rebalanceLegs) return;
 
   const tickerOptions = (selected) => etfs.map((etf) => {
     const label = etf.displayTicker || etf.ticker;
     return `<option value="${escapeHtml(etf.ticker)}"${etf.ticker === selected ? " selected" : ""}>${escapeHtml(label)}</option>`;
   }).join("");
-  holdingEtf.innerHTML = `<option value="">選擇 ETF</option>${tickerOptions("")}`;
 
   let legs = [
     { ticker: "VALU", weight: 80 },
@@ -728,45 +712,6 @@ const initTools = (etfs, marketData) => {
       ? ""
       : `<p>未用現金（港元）：${formatMoney(outcome.leftoverHkd, "HKD", 2)}。股數以快照 ask 向下取整。</p>`;
     resultElement.innerHTML = `<p>${blocked || (outcome.fx ? `港元匯率：${outcome.fx.method} ${outcome.fx.hkdPerUsd}。` : "")}</p><p>${weightText}</p><ul>${lines}</ul>${leftover}<p class="tool-note">報價是快照賣價，不是即時可成交價；實際交易價格會不同。未計佣金。</p>`;
-  };
-
-  const renderHolding = () => {
-    const etf = etfs.find((item) => item.ticker === holdingEtf.value);
-    const quote = etf ? marketData.quotes?.[etf.ticker] : null;
-    if (!etf) {
-      holdingResult.innerHTML = `<p>請選擇一隻清單內的 ETF。</p>`;
-      return;
-    }
-    const amount = Number(holdingAmount.value);
-    const years = Number(holdingYears.value);
-    const terLabel = etf.terLabel || "TER";
-    if (!Number.isFinite(etf.ter)) {
-      holdingResult.innerHTML = `<p>${escapeHtml(etf.ticker)} 的${escapeHtml(terLabel)}待核實，不估算持有成本。</p>`;
-      return;
-    }
-    if (!quote || !Number.isFinite(quote.spreadPct)) {
-      holdingResult.innerHTML = `<p>${escapeHtml(etf.ticker)} 未有快照差價，買入成本待核實，不估算總成本。</p>`;
-      return;
-    }
-    const estimate = holdingCostEstimate({
-      amount,
-      years,
-      terPercent: etf.ter,
-      spreadPercent: quote.spreadPct,
-      includeSell: Boolean(holdingSell.checked),
-    });
-    if (!estimate) {
-      holdingResult.innerHTML = `<p>請輸入大於 0 的金額和持有年數。</p>`;
-      return;
-    }
-    const quoteDate = formatQuoteTime(quote.updatedAt || marketData.updatedAt);
-    holdingResult.innerHTML = `<ul>
-      <li>費用名稱：${escapeHtml(terLabel)} ${etf.ter.toFixed(2)}%${etf.terAsOf ? ` · ${escapeHtml(etf.terAsOf)}` : ""}</li>
-      <li>每年費用 = 金額 × ${escapeHtml(terLabel)} = ${formatPlain(estimate.annualFee)}</li>
-      <li>買入成本 = 金額 × 差價 ${quote.spreadPct.toFixed(3)}% ÷ 2 = ${formatPlain(estimate.buyCost)}（由中間價買入、承擔一半差價）</li>
-      <li>賣出成本 = ${holdingSell.checked ? formatPlain(estimate.sellCost) : "未計（可勾選另一半差價）"}</li>
-      <li>持有 ${years} 年總成本 ${formatPlain(estimate.total)}，平均每年 ${formatPlain(estimate.averageAnnual)}</li>
-    </ul><p class="tool-note">未計佣金及稅項。差價會變；此處用${quoteDate ? ` ${quoteDate}（香港時間）` : ""}的快照差價，不是未來差價。金額與費用都按你輸入的貨幣計算，沒有做匯率換算。</p>`;
   };
 
   const valueFromHolding = (row) => {
@@ -847,12 +792,6 @@ const initTools = (etfs, marketData) => {
     renderAllocation();
   });
 
-  const renderHoldingInputs = () => renderHolding();
-  holdingEtf.addEventListener("change", renderHoldingInputs);
-  holdingAmount.addEventListener("input", renderHoldingInputs);
-  holdingYears.addEventListener("input", renderHoldingInputs);
-  holdingSell.addEventListener("change", renderHoldingInputs);
-
   const onHoldingInput = (event) => {
     const index = Number(event.target?.dataset?.index ?? event.target?.getAttribute?.("data-index"));
     const field = event.target?.dataset?.field || event.target?.getAttribute?.("data-field");
@@ -891,7 +830,6 @@ const initTools = (etfs, marketData) => {
   ]));
 
   renderAllocation();
-  renderHolding();
   renderRebalance();
 };
 

@@ -1,0 +1,65 @@
+[
+ {
+  "start": 1998,
+  "survived": true,
+  "end_real": 1210346.642565288,
+  "min_real": 910736.9690264976,
+  "years_paid": 20
+ },
+ {
+  "start": 1999,
+  "survived": true,
+  "end_real": 898637.6965162513,
+  "min_real": 815830.0522040279,
+  "years_paid": 20
+ },
+ {
+  "start": 2000,
+  "survived": true,
+  "end_real": 889285.7052090302,
+  "min_real": 768192.4532404335,
+  "years_paid": 20
+ },
+ {
+  "start": 2001,
+  "survived": true,
+  "end_real": 1134856.7142516868,
+  "min_real": 835972.2821282316,
+  "years_paid": 20
+ },
+ {
+  "start": 2002,
+  "survived": true,
+  "end_real": 1324837.4681318395,
+  "min_real": 921800.0316325215,
+  "years_paid": 20
+ },
+ {
+  "start": 2003,
+  "survived": true,
+  "end_real": 1173958.5503280829,
+  "min_real": 1090896.8327134876,
+  "years_paid": 20
+ },
+ {
+  "start": 2004,
+  "survived": true,
+  "end_real": 986867.7715948888,
+  "min_real": 947836.0888863415,
+  "years_paid": 20
+ },
+ {
+  "start": 2005,
+  "survived": true,
+  "end_real": 955334.6661959412,
+  "min_real": 900640.6111156882,
+  "years_paid": 20
+ },
+ {
+  "start": 2006,
+  "survived": true,
+  "end_real": 1034339.1049685072,
+  "min_real": 906118.6598750525,
+  "years_paid": 20
+ }
+]

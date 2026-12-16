@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#f5f7f4">
     <meta name="description" content="比較全球股票及債券 UCITS ETF：1、3、5 年年化回報、基金規模、IB Gateway bid/ask spread、TER、債券有效存續期與資產配置範例。">
     <title>基斯的理財投資筆記｜UCITS ETF 比較</title>
-    <link rel="stylesheet" href="./styles.css?v=20261216-review">
-    <script src="./app.js?v=20261216-review" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261216-acwi">
+    <script src="./app.js?v=20261216-acwi" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -351,18 +351,6 @@
             <div id="alloc-legs"></div>
             <div id="alloc-result" class="tool-result"></div>
           </article>
-          <article class="tool-card" id="holding-cost" aria-labelledby="holding-tool-title">
-            <p class="eyebrow">HOLDING COST</p>
-            <h3 id="holding-tool-title">持有成本估算</h3>
-            <p>年費＝金額 × 發行商標示的年度費用。買入成本＝金額 × 差價百分比 ÷ 2，假設從中間價買入、只付一半差價。可選的賣出成本是另一半。未計佣金及稅項。</p>
-            <div class="tool-controls">
-              <label>ETF<select id="holding-etf"></select></label>
-              <label>金額<input id="holding-amount" type="number" min="0" step="1000" value="100000"></label>
-              <label>持有年數<input id="holding-years" type="number" min="1" step="1" value="10"></label>
-              <label class="filter-check"><input id="holding-sell" type="checkbox"><span>計入賣出時的另一半差價</span></label>
-            </div>
-            <div id="holding-result" class="tool-result"></div>
-          </article>
           <article class="tool-card" id="rebalance-tool" aria-labelledby="rebalance-tool-title">
             <p class="eyebrow">REBALANCE LIST</p>
             <h3 id="rebalance-tool-title">年度再平衡清單</h3>
@@ -485,7 +473,7 @@
         <ul class="changelog-list">
           <li><time datetime="2026-10-21">2026-10-21</time>：核對原有 46 個代號，並加入 AVEM.L、AVGC 及 DTLA。</li>
           <li><time datetime="2026-12-01">2026-12-01</time>：把 IWRL 加到清單頂端。</li>
-          <li><time datetime="2026-12-16">2026-12-16</time>：加入最多 3 隻並列比較、欄位排序，以及差價、流動性、發行商和收益處理篩選；此審閱版另加入註冊地、手機卡片、配置與費用工具、回測及年金頁，尚未發佈。</li>
+          <li><time datetime="2026-12-16">2026-12-16</time>：加入最多 3 隻並列比較、欄位排序，以及差價、流動性、發行商和收益處理篩選；此審閱版另加入註冊地、手機卡片、配置計算、再平衡清單、回測及年金頁，尚未發佈。</li>
         </ul>
       </section>
 

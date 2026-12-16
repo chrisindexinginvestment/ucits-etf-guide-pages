@@ -1,0 +1,72 @@
+{
+ "label": "Fama-French 已發展市場小型價值",
+ "description": "回測頁「六段區間」（研究中稱為橫行時期，即美股跑輸非美的時段）內，Fama-French 已發展市場小型價值的累計回報。時段定義與 us-vs-intl-periods.json 相同，回報由起始月底計至結束月底。不包括新興市場。",
+ "periods": [
+  {
+   "start": "1976-10",
+   "end": "1978-10",
+   "months": 24,
+   "sv": null,
+   "ann_sv": null,
+   "sv_pct_display": null,
+   "note": "無數據（已發展小型價值由 1990-07 才開始）",
+   "us_reference": 0.06607032683575365,
+   "ex_reference": 0.8473107170816241
+  },
+  {
+   "start": "1983-06",
+   "end": "1984-03",
+   "months": 9,
+   "sv": null,
+   "ann_sv": null,
+   "sv_pct_display": null,
+   "note": "無數據（已發展小型價值由 1990-07 才開始）",
+   "us_reference": -0.06118554652913777,
+   "ex_reference": 0.23424798380544143
+  },
+  {
+   "start": "1985-02",
+   "end": "1988-11",
+   "months": 45,
+   "sv": null,
+   "ann_sv": null,
+   "sv_pct_display": null,
+   "note": "無數據（已發展小型價值由 1990-07 才開始）",
+   "us_reference": 0.6400397609247319,
+   "ex_reference": 2.8836057720175674
+  },
+  {
+   "start": "1993-01",
+   "end": "1994-06",
+   "months": 17,
+   "sv": 0.529972,
+   "ann_sv": 0.350096,
+   "sv_pct_display": "+53.0%",
+   "note": null,
+   "us_reference": 0.04686062757471543,
+   "ex_reference": 0.4434919137890385
+  },
+  {
+   "start": "2002-01",
+   "end": "2007-11",
+   "months": 70,
+   "sv": 2.31826,
+   "ann_sv": 0.228284,
+   "sv_pct_display": "+231.8%",
+   "note": null,
+   "us_reference": 0.4569123520047609,
+   "ex_reference": 1.4710604621939924
+  },
+  {
+   "start": "2024-11",
+   "end": "2026-02",
+   "months": 15,
+   "sv": 0.414523,
+   "ann_sv": 0.319739,
+   "sv_pct_display": "+41.5%",
+   "note": null,
+   "us_reference": 0.1521366678238465,
+   "ex_reference": 0.41943703287287515
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "start_amount_hkd": 1000000.0,
+ "start_amount_note": "Interpreted 100\u842c as HKD 1,000,000 (prior plan used HKD 400,000).",
+ "allocation": "50/50 stocks/bonds, annual rebalance after withdrawal from overweight",
+ "withdrawal_timing": "Beginning of year; same as prior diy-annuity scripts",
+ "first_year_withdrawal_3.5pct": 35000.0,
+ "equity": {
+  "msci_index_code": "664204",
+  "index_variant_type": "GRTR",
+  "ISO_currency_symbol": "USD",
+  "monthly_first": "1997-01-31",
+  "monthly_last": "2026-11-30",
+  "n_months": 359,
+  "dec_first": "1997-12-31",
+  "dec_last": "2025-12-31",
+  "annual_first": 1998,
+  "annual_last": 2025,
+  "n_annual": 28,
+  "source_url": "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD&index_variant=GRTR&start_date=19970101&end_date=20261216&data_frequency=END_OF_MONTH&index_codes=664204",
+  "index_page": "https://www.msci.com/indexes/index/664204",
+  "index_name": "MSCI ACWI IMI"
+ },
+ "equity_drag_annual": 0.0007,
+ "equity_drag_note": "Subtract 0.07% from annual equity return to simulate VALU TER; do not also apply old 0.05%/0.12% costs",
+ "bonds": {
+  "description": "7\u201310 year US Treasuries via constant-maturity model",
+  "yield_sources": {
+   "GS7": "https://fred.stlouisfed.org/series/GS7",
+   "GS10": "https://fred.stlouisfed.org/series/GS10"
+  },
+  "method": "December constant-maturity yields from FRED GS7 and GS10; linearly interpolate to 8.5-year yield (midpoint of 7\u201310y sector); annual total return = y0 + (P1 - 1), where a par bond with coupon y0 is revalued at year-end yield y1 with maturity kept at 8.5 (same constant-maturity approximation as prior diy-annuity bonds.py / Damodaran-style).",
+  "ief_benchmark": "iShares 7\u201310 Year Treasury Bond ETF (IEF) Dec\u2013Dec total return from local ief.json",
+  "ief_comparison": {
+   "ief_overlap_first": 2003,
+   "ief_overlap_last": 2025,
+   "n": 23,
+   "corr": 0.9773333109939084,
+   "mean_model": 0.029672096937633802,
+   "mean_ief": 0.03677506027284685,
+   "mean_diff_model_minus_ief": -0.007102963335213039,
+   "mae": 0.01337713596496844
+  },
+  "bond_drag_annual": 0.001,
+  "bond_drag_note": "Subtract 0.10% from annual bond return to simulate IEF; not the old 5-year series"
+ },
+ "cpi": {
+  "source": "FRED CPIAUCSL",
+  "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+  "method": "December year-over-year percent change"
+ },
+ "currency": "USD asset total returns applied directly to HKD starting balance; no FX conversion (same treatment as prior diy-annuity USD-as-HKD runs).",
+ "coverage": {
+  "equity_annual_years": "1998-2025",
+  "portfolio_years": "1998-2025",
+  "n_portfolio_years": 28,
+  "windows_20y": 9,
+  "windows_25y": 4,
+  "windows_30y": 0
+ },
+ "limitations": [
+  "MSCI end-of-month API refuses start_date earlier than 1997-01-01 for index 664204; first December level 1997-12, first calendar annual return 1998.",
+  "No splicing of ACWI, S&P 500, or other proxies to lengthen history.",
+  "Zero complete 30-year overlapping windows through 2025; primary results use 20-year windows (9 starts: 1998\u20132006). 25-year has only 4 starts (1998\u20132001).",
+  "Sample is short and dominated by the post-1998 / post-GFC recovery; survival rates are not comparable to the long US+5y history used previously.",
+  "Bond leg is a yield-based constant-maturity approximation, not the live Bloomberg/ICE 7\u201310y Treasury index; vs IEF 2003\u20132025 corr\u22480.98 but model mean is slightly below IEF before the 0.10% drag.",
+  "HKD amounts use USD returns with no FX overlay; HKD\u2013USD peg makes this a common simplification, not a hedged local-currency backtest."
+ ]
+}

@@ -61,7 +61,7 @@ const createApp = async () => {
     }),
   });
   vm.runInContext(script.replace(/load\(\);\s*$/, "globalThis.ready = load();"), context);
-  vm.runInContext("globalThis.api = { renderRows, renderSources, incomeTreatmentMarkup, toggleComparison, compareBySort, comparisonTickers, incomeClass, resolveHkdPerUsd, allocationEstimate, holdingCostEstimate, rebalanceEstimate };", context);
+  vm.runInContext("globalThis.api = { renderRows, renderSources, incomeTreatmentMarkup, toggleComparison, compareBySort, comparisonTickers, incomeClass, resolveHkdPerUsd, allocationEstimate, rebalanceEstimate };", context);
   await context.ready;
   assert.deepEqual(errors, []);
   return { document, api: context.api };
@@ -653,7 +653,7 @@ test("domicile comes from a recorded source and is not filled from the ISIN pref
   assert.match(cards, /data-ticker="IWRL"/);
 });
 
-test("allocation, holding cost and rebalance use snapshot inputs without inventing HKD", async () => {
+test("allocation and rebalance use snapshot inputs without inventing HKD", async () => {
   const { api } = await createApp();
   assert.equal(api.resolveHkdPerUsd(marketData.fxRates), null);
   const blocked = api.allocationEstimate({
@@ -682,28 +682,6 @@ test("allocation, holding cost and rebalance use snapshot inputs without inventi
   assert.ok(valued.leftoverHkd >= 0);
   assert.ok(valued.leftoverHkd < priceHkd);
 
-  const cost = api.holdingCostEstimate({
-    amount: 10000,
-    years: 10,
-    terPercent: 0.2,
-    spreadPercent: 0.1,
-    includeSell: false,
-  });
-  assert.equal(cost.annualFee, 20);
-  assert.equal(cost.buyCost, 5);
-  assert.equal(cost.sellCost, 0);
-  assert.equal(cost.total, 205);
-  assert.equal(cost.averageAnnual, 20.5);
-  const withSell = api.holdingCostEstimate({
-    amount: 10000,
-    years: 10,
-    terPercent: byTicker("CBU0").ter,
-    spreadPercent: marketData.quotes.CBU0.spreadPct,
-    includeSell: true,
-  });
-  assert.equal(withSell.sellCost, withSell.buyCost);
-  assert.equal(withSell.annualFee, 10000 * (byTicker("CBU0").ter / 100));
-
   const drift = api.rebalanceEstimate({
     rows: [
       { ticker: "VALU", targetPct: 60, value: 8000 },
@@ -718,7 +696,7 @@ test("allocation, holding cost and rebalance use snapshot inputs without inventi
   assert.equal(drift[1].driftPp, -20);
   assert.equal(drift[1].trade, 2000);
   assert.match(html, /id="allocation-calculator"/);
-  assert.match(html, /id="holding-cost"/);
+  assert.doesNotMatch(html, /id="holding-cost"|持有成本估算/);
   assert.match(html, /id="rebalance-tool"/);
   assert.match(html, /不會下單/);
 });

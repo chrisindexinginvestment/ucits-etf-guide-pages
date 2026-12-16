@@ -1,0 +1,49 @@
+{
+ "label": "Fama-French 已發展市場小型價值",
+ "short_label": "已發展市場小型價值",
+ "user_request_note": "用戶要求「回測頁加埋 fama french 全球小型價值股作比較」。之前研究已選定此序列作為「全球小型價值股」的代表：Ken French 沒有包含新興市場的官方全球小型價值序列，因此採用官方已發展市場序列，沒有向前拼接，也沒有自行加入新興市場，亦不以只含美國的小型價值序列作主線。",
+ "source": {
+  "provider": "Ken French Data Library",
+  "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+  "dataset": "Developed Markets 6 Portfolios Formed on Size and Book-to-Market (2 x 3)",
+  "file": "/workspace/us-vs-intl/Developed_6_Portfolios_ME_BE-ME.csv",
+  "file_note": "This file was created using the 202610 Bloomberg database.",
+  "table": "Average Value Weighted Returns -- Monthly",
+  "column": "SMALL HiBM",
+  "weighting": "價值加權",
+  "construction": "小型、高淨值市值比組合；每年 6 月底重組",
+  "return_type": "總回報（含息）",
+  "currency": "美元",
+  "frequency": "月底"
+ },
+ "coverage": {
+  "returns_first_month": "1990-07",
+  "returns_last_month": "2026-10",
+  "wealth_base_month": "1990-06",
+  "wealth_base_value": 1.0,
+  "chart_months": "1974-12 至 2026-11（624 個月），與 us-vs-intl-chart.json / us-vs-intl-dd.json 對齊",
+  "null_months": "1974-12 至 1990-05，以及 2026-11"
+ },
+ "caveat_developed_not_emerging": "此序列包含美國及其他已發展市場，不包括新興市場。它不是包含新興市場的全球小型價值指數。",
+ "caveat_research_portfolio": "這是 Ken French 研究組合，不是可直接買入的基金；未扣除買賣差價、週轉成本、基金費用及稅，實際回報會較低。回撤以月底計，會低估月中最深跌幅。",
+ "verification": {
+  "ending_wealth_1990_06_to_2026_10": 40.950595,
+  "ending_wealth_display": "41.0 美元（之前研究頁所述）",
+  "annualized": "10.76%，顯示為 10.8%",
+  "quarterly_GSVQ_max_abs_diff": 0.0049,
+  "monthly_DGSV_max_abs_diff": 0.0049,
+  "note": "與 GSVQ、DGSV 的差異只來自舊陣列四捨五入至約 4 位小數；空白位置完全一致。六段區間、回撤深度、復甦月數、橫盤期、波動、同步下跌比例及滾動窗口數字均與之前研究頁一致。"
+ },
+ "files": {
+  "monthly-wealth.json": "每月累計財富（sv）及每月回報百分比（sv_monthly_return_pct）",
+  "monthly-drawdown.json": "每月月底回撤，單位 %",
+  "six-periods.json": "回測頁六段區間的小型價值回報；1990 年前三段為 null",
+  "drawdown-recovery.json": "回撤深度、復甦、自身回撤、相對美股回撤、同步下跌、滾動窗口及之前研究頁的美股橫盤期數字",
+  "methodology.json": "來源、標籤、日期、貨幣及注意事項"
+ },
+ "not_computed": [
+  "2026-11：Ken French 檔案只到 2026-10，所以該月為 null。",
+  "1990-06 之前：序列不存在，為 null。",
+  "沒有包含新興市場的全球小型價值序列，按之前研究決定不自行構建。"
+ ]
+}

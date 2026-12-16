@@ -1,77 +1,108 @@
 const loadAnnuity = async (url) => {
   const response = await fetch(url, { cache: "no-store" });
-  if (!response.ok) throw new Error(`${url} HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`研究結果載入失敗：HTTP ${response.status}`);
   return response.json();
 };
 
-const money = (value) => formatGrouped(value, 0);
+const money = (value) => (Number.isFinite(value) ? formatGrouped(Math.round(value), 0) : "—");
 
-const renderSummaryRow = (key, label, row) => `<tr>
-  <td>${label}<span class="data-sub">${key}</span></td>
-  <td>${row.n}</td>
-  <td>${row.first}–${row.last}</td>
-  <td>${row.surv}/${row.n}</td>
-  <td>${money(row.med_end)}</td>
-  <td>${money(row.p10_end)}</td>
-  <td>${money(row.min_end)}</td>
-  <td>${row.worst_year}（支付 ${row.worst_years_paid} 年）</td>
-</tr>`;
+const summaryRow = (label, row) => {
+  if (!row || !row.n) {
+    return `<tr><td>${label}</td><td colspan="7">沒有完整窗口</td></tr>`;
+  }
+  const worst = row.worst_year ?? row.worst_start;
+  return `<tr>
+    <td>${label}</td>
+    <td>${row.n}</td>
+    <td>${row.first}–${row.last}</td>
+    <td>${row.surv}/${row.n}</td>
+    <td>${money(row.med_end)}</td>
+    <td>${money(row.p10_end)}</td>
+    <td>${money(row.min_end ?? row.worst_end)}</td>
+    <td>${worst}</td>
+  </tr>`;
+};
+
+const chartBlock = (chart, caption) => {
+  const series = [
+    { name: "中位數", color: "#294739", values: chart.median },
+    { name: "第 10 百分位", color: "#8eb83f", values: chart.p10 },
+    { name: "最差一組", color: "#88591c", values: chart.worst },
+  ];
+  return `${svgLineChart({ series, yDigits: 0 })}
+    <p class="chart-legend">${series.map((item) => `<span><i style="background:${item.color}"></i>${item.name}</span>`).join("")}</p>
+    <p class="research-note">${caption}最差一組由 ${chart.worst_start} 年開始。過往表現不代表未來回報。</p>`;
+};
 
 const renderAnnuity = async () => {
   const status = document.querySelector("#annuity-status");
   try {
-    const [summary, chart, paths] = await Promise.all([
-      loadAnnuity("./data/annuity-bt2-summary.json"),
-      loadAnnuity("./data/annuity-chart.json"),
-      loadAnnuity("./data/annuity-gk-paths.json"),
+    const [summary, gkSummary, chart, chart25, paths, cohorts] = await Promise.all([
+      loadAnnuity("./data/annuity-summary.json"),
+      loadAnnuity("./data/annuity-gk-summary.json"),
+      loadAnnuity("./data/annuity-balance-20.json"),
+      loadAnnuity("./data/annuity-balance-25.json"),
+      loadAnnuity("./data/annuity-withdrawal-paths.json"),
+      loadAnnuity("./data/annuity-cohorts-20.json"),
     ]);
-    const keys = [
-      ["US+5y|real|30|0.035", "固定 3.5%，實質，30 年"],
-      ["US+5y|real|30|0.03", "固定 3%，實質，30 年"],
-      ["US+5y|real|30|0.04", "固定 4%，實質，30 年"],
-      ["US+5y|real|30|0.045", "固定 4.5%，實質，30 年"],
-      ["US+5y|pct|30|0.035", "餘額百分比 3.5%，30 年"],
-      ["US+5y|nominal|30|0.035", "固定 3.5%，名義，30 年"],
-    ];
-    document.querySelector("#annuity-summary").innerHTML = keys.map(([key, label]) => renderSummaryRow(key, label, summary[key])).join("");
-    const fixed = summary["US+5y|real|30|0.035"];
-    const chartMedianEnd = chart.median.at(-1);
-    const chartWorstEnd = chart.worst.at(-1);
-    const tenYear = summary["US+10y(1954+)|real|30|0.035"];
-    document.querySelector("#annuity-difference").textContent = `摘要鍵 US+5y|real|30|0.035：${fixed.n} 組，${fixed.first} 至 ${fixed.last}，存活 ${fixed.surv}/${fixed.n}，中位期末 ${fixed.med_end}，最差期末 ${fixed.min_end}，最差起始年 ${fixed.worst_year}。chart.json 第 30 年 median 是 ${chartMedianEnd}，worst 是 ${chartWorstEnd}，n 是 ${chart.n}，worst_start 是 ${chart.worst_start}。中位期末與摘要不同。worst 的最後一點 ${chartWorstEnd} 與另一鍵 US+10y(1954+)|real|30|0.035 的 min_end ${tenYear.min_end} 接近，但該鍵中位期末是 ${tenYear.med_end}，所以整張圖不是那一列。兩組數字分開列出。`;
-
-    const balanceSeries = [
-      { name: "median", color: "#294739", values: chart.median },
-      { name: "p10", color: "#8eb83f", values: chart.p10 },
-      { name: "worst", color: "#88591c", values: chart.worst },
-    ];
-    document.querySelector("#annuity-chart").innerHTML = `${svgLineChart({ series: balanceSeries, yDigits: 0 })}${`<p class="chart-legend">${balanceSeries.map((item) => `<span><i style="background:${item.color}"></i>${item.name}</span>`).join("")}</p>`}
-      <p class="research-note">資料來源：annuity-chart.json。年份 1 至 ${chart.years.at(-1)}，n=${chart.n}，worst_start=${chart.worst_start}。檔案沒有貨幣欄位；研究說明把這類金額視為港元，這裡只四捨五入至元，沒有另做匯率換算。過往表現不代表未來回報。</p>`;
-
-    const focus = ["1966|real|0.035", "1966|pct|0.035", "1966|gk|0.035", "1982|real|0.035", "1982|pct|0.035", "1982|gk|0.035"];
-    const colors = {
-      "1966|real|0.035": "#294739",
-      "1966|pct|0.035": "#8eb83f",
-      "1966|gk|0.035": "#88591c",
-    };
-    const gkSeries = Object.entries(colors).map(([name, color]) => ({ name, color, values: paths[name] }));
-    document.querySelector("#gk-chart").innerHTML = `${svgLineChart({ series: gkSeries, yDigits: 0 })}<p class="chart-legend">${gkSeries.map((item) => `<span><i style="background:${item.color}"></i>${item.name}</span>`).join("")}</p>`;
-    document.querySelector("#gk-table").innerHTML = Object.entries(paths).map(([key, values]) => `<tr>
-      <td>${key}</td>
-      <td>${values.length}</td>
-      <td>${money(values[0])}</td>
-      <td>${money(values.at(-1))}</td>
+    const fixed = summary["ACWIIMI+7_10y|real|20|0.035"];
+    const percent = gkSummary["pct|20|0.035"];
+    const gk = gkSummary["gk|20|0.035"];
+    document.querySelector("#annuity-summary").innerHTML = [
+      summaryRow("固定 3.5%，按通脹調整", fixed),
+      summaryRow("固定 3%，按通脹調整", summary["ACWIIMI+7_10y|real|20|0.03"]),
+      summaryRow("固定 4%，按通脹調整", summary["ACWIIMI+7_10y|real|20|0.04"]),
+      summaryRow("餘額百分比 3.5%", summary["ACWIIMI+7_10y|pct|20|0.035"]),
+      summaryRow("Guyton-Klinger 3.5%", gk),
+    ].join("");
+    document.querySelector("#annuity-main-note").textContent = `固定 3.5% 的 20 年結果：${fixed.surv}/${fixed.n} 仍有餘額，中位期末約 ${money(fixed.med_end)} 港元，第 10 百分位約 ${money(fixed.p10_end)} 港元，最差約 ${money(fixed.min_end)} 港元，最差由 ${fixed.worst_year} 年開始。第一年提取是 35,000 港元。`;
+    document.querySelector("#annuity-chart").innerHTML = chartBlock(chart, "20 年、固定 3.5%、實質餘額。");
+    document.querySelector("#annuity-cohorts").innerHTML = cohorts.map((row) => `<tr>
+      <td>${row.start}</td>
+      <td>${row.survived && row.years_paid === 20 ? "是" : "否"}</td>
+      <td>${money(row.end_real)}</td>
+      <td>${money(row.min_real)}</td>
     </tr>`).join("");
-    const firstWithdrawal = paths["1966|real|0.035"]?.[0];
-    document.querySelector("#gk-note").textContent = `Guyton-Klinger 的存活組數不在 bt2_summary.json。比較只見於 annuity-gk-paths.json 的每年提取金額，涵蓋 ${Object.keys(paths).join("、")}。1966|real|0.035 的首年提取是 ${firstWithdrawal}。上表重點路徑包括 ${focus.join("、")}，其餘鍵亦如實列出。這些是提取額，不是期末資產。過往表現不代表未來回報。`;
-    const globalRow = summary["GL+5y|real|30|0.035"];
-    document.querySelector("#other-keys").textContent = globalRow
-      ? `檔案另有 GL+5y|real|30|0.035：${globalRow.n} 組（${globalRow.first}–${globalRow.last}），存活 ${globalRow.surv}/${globalRow.n}。鍵名沒有再解釋 GL 指甚麼，所以不把它說成全球股票組合的結論。`
-      : "";
-    status.textContent = "已讀入年金研究檔。";
+
+    document.querySelector("#gk-note").textContent = `在這 9 組 20 年裡，固定 3.5%、餘額百分比 3.5% 和 Guyton-Klinger 3.5% 都是 ${gk.surv}/${gk.n} 仍有餘額。固定 3.5% 的中位期末約 ${money(fixed.med_end)} 港元，實質提款維持每年 35,000 港元。餘額百分比的中位期末約 ${money(percent.med_end)} 港元；各組最低實質提款的中位數約 ${money(percent.med_of_minw)} 港元，最低的一組約 ${money(percent.worst_minw)} 港元。Guyton-Klinger 的中位期末約 ${money(gk.med_end)} 港元。困難的起始年會凍結或削減提款；最低的實質提款約 ${money(gk.worst_minw)} 港元，出現在 ${gk.worst_minw_start} 年開始的那一組。中位凍結次數是 ${gk.med_freezes}，最多削減 ${gk.max_cuts} 次。過往表現不代表未來回報。`;
+    const withdrawalSeries = [
+      { name: "2000 年開始 · 固定 3.5%", color: "#294739", values: paths["2000|real|0.035"] },
+      { name: "2000 年開始 · 餘額百分比", color: "#8eb83f", values: paths["2000|pct|0.035"] },
+      { name: "2000 年開始 · Guyton-Klinger", color: "#88591c", values: paths["2000|gk|0.035"] },
+    ];
+    document.querySelector("#gk-chart").innerHTML = `${svgLineChart({ series: withdrawalSeries, yDigits: 0 })}
+      <p class="chart-legend">${withdrawalSeries.map((item) => `<span><i style="background:${item.color}"></i>${item.name}</span>`).join("")}</p>
+      <p class="research-note">2000 年開始的每年實質提取。固定 3.5% 每年都是 35,000 港元。過往表現不代表未來回報。</p>`;
+    const pathRows = [
+      ["2000", "固定 3.5%", paths["2000|real|0.035"]],
+      ["2000", "餘額百分比 3.5%", paths["2000|pct|0.035"]],
+      ["2000", "Guyton-Klinger 3.5%", paths["2000|gk|0.035"]],
+      ["2001", "固定 3.5%", paths["2001|real|0.035"]],
+      ["2001", "餘額百分比 3.5%", paths["2001|pct|0.035"]],
+      ["2001", "Guyton-Klinger 3.5%", paths["2001|gk|0.035"]],
+      ["2002", "固定 3.5%", paths["2002|real|0.035"]],
+      ["2002", "餘額百分比 3.5%", paths["2002|pct|0.035"]],
+      ["2002", "Guyton-Klinger 3.5%", paths["2002|gk|0.035"]],
+    ];
+    document.querySelector("#gk-table").innerHTML = pathRows.map(([year, method, values]) => `<tr>
+      <td>${year}</td><td>${method}</td><td>${money(values[0])}</td><td>${money(values.at(-1))}</td>
+    </tr>`).join("");
+
+    document.querySelector("#annuity-summary-25").innerHTML = [
+      summaryRow("固定 3.5%，按通脹調整", summary["ACWIIMI+7_10y|real|25|0.035"]),
+      summaryRow("固定 3%，按通脹調整", summary["ACWIIMI+7_10y|real|25|0.03"]),
+      summaryRow("固定 4%，按通脹調整", summary["ACWIIMI+7_10y|real|25|0.04"]),
+    ].join("");
+    document.querySelector("#annuity-chart-25").innerHTML = chartBlock(chart25, "25 年、固定 3.5%、實質餘額。只有 4 組。");
+    const missingThirty = summary["ACWIIMI+7_10y|real|30|0.035"];
+    if (missingThirty && missingThirty.n !== 0) {
+      status.textContent = "30 年結果與研究說明不一致，頁面沒有採用。";
+      return;
+    }
+    status.textContent = "20 年是主結果。30 年窗口不存在。";
   } catch (error) {
     console.error(error);
-    status.textContent = "年金研究檔未能載入。";
+    status.textContent = "年金研究結果未能載入。";
   }
 };
 

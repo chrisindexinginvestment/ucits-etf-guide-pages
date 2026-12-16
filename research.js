@@ -71,10 +71,20 @@ function svgLineChart({ series, width = 760, height = 280, yDigits = 0 }) {
     return `<line x1="${left}" y1="${y.toFixed(1)}" x2="${width - right}" y2="${y.toFixed(1)}" stroke="#e1e6e0" /><text x="${left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#68736d" font-size="11">${formatGrouped(tick, yDigits)}</text>`;
   }).join("");
   const lines = series.map((item) => {
-    const points = item.values.map((value, index) => (
-      Number.isFinite(value) ? `${xOf(index, item.values.length).toFixed(1)},${yOf(value).toFixed(1)}` : null
-    )).filter(Boolean).join(" ");
-    return `<polyline fill="none" stroke="${item.color}" stroke-width="1.7" points="${points}" />`;
+    const segments = [];
+    let current = [];
+    item.values.forEach((value, index) => {
+      if (Number.isFinite(value)) {
+        current.push(`${xOf(index, item.values.length).toFixed(1)},${yOf(value).toFixed(1)}`);
+      } else if (current.length) {
+        segments.push(current);
+        current = [];
+      }
+    });
+    if (current.length) segments.push(current);
+    return segments.filter((segment) => segment.length > 1).map((segment) => (
+      `<polyline fill="none" stroke="${item.color}" stroke-width="1.7" points="${segment.join(" ")}" />`
+    )).join("");
   }).join("");
   return `<svg viewBox="0 0 ${width} ${height}" role="img">${grid}${lines}</svg>`;
 }
