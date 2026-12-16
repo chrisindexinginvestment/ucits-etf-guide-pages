@@ -622,8 +622,8 @@ test("header links to example portfolios between the field guide and sources", (
   assert.deepEqual(links[readingGuideIndex + 1], { href: "#allocation", label: "範例組合" });
   assert.equal(links[readingGuideIndex + 2].href, "#sources");
   assert.deepEqual(links.slice(readingGuideIndex + 3), [
-    { href: "./backtest.html", label: "回測" },
-    { href: "./annuity.html", label: "年金" },
+    { href: "./backtest.html", label: "全球分散回測" },
+    { href: "./annuity.html", label: "自製年金" },
   ]);
 });
 

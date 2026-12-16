@@ -76,7 +76,7 @@ const renderAnnuity = async () => {
   } catch (error) {
     console.error(error);
     status.hidden = false;
-    status.textContent = "年金研究結果未能載入。";
+    status.textContent = "自製年金研究結果未能載入。";
   }
 };
 

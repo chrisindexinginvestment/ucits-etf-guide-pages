@@ -74,6 +74,15 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   const script = fs.readFileSync(path.join(root, "annuity.js"), "utf8");
   const backtest = fs.readFileSync(path.join(root, "backtest.html"), "utf8");
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(annuity, /<title>基斯的理財投資筆記｜自製年金<\/title>/);
+  assert.match(annuity, /<h1>自製年金。<\/h1>/);
+  assert.match(annuity, /<a href="\.\/annuity\.html" aria-current="page">自製年金<\/a>/);
+  assert.match(annuity, /<a href="\.\/backtest\.html">全球分散回測<\/a>/);
+  assert.match(backtest, /<title>基斯的理財投資筆記｜全球分散回測<\/title>/);
+  assert.match(backtest, /<h1>美國、美國以外，以及已發展市場小型價值。<\/h1>/);
+  assert.match(backtest, /<a href="\.\/backtest\.html" aria-current="page">全球分散回測<\/a>/);
+  assert.match(backtest, /<a href="\.\/annuity\.html">自製年金<\/a>/);
+  assert.match(index, /全球分散回測及自製年金頁/);
   assert.match(annuity, /MSCI World/);
   assert.match(annuity, /1,000,000/);
   assert.match(annuity, /35,000/);
