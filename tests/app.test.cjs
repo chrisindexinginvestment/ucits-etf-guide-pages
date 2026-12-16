@@ -12,22 +12,40 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const script = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const byTicker = (ticker) => etfs.find((etf) => etf.ticker === ticker);
 
+const createElement = (selector) => {
+  const attributes = new Map();
+  const classNames = new Set();
+  return {
+    value: selector.endsWith("-filter") ? "all" : "",
+    checked: false,
+    innerHTML: "",
+    textContent: "",
+    hidden: false,
+    handlers: {},
+    dataset: {},
+    classList: {
+      add(...names) { names.forEach((name) => classNames.add(name)); },
+      remove(...names) { names.forEach((name) => classNames.delete(name)); },
+      toggle(name, force) {
+        const next = force === undefined ? !classNames.has(name) : Boolean(force);
+        classNames[next ? "add" : "delete"](name);
+        return next;
+      },
+      contains: (name) => classNames.has(name),
+    },
+    setAttribute(name, value) { attributes.set(name, String(value)); },
+    getAttribute(name) { return attributes.has(name) ? attributes.get(name) : null; },
+    removeAttribute(name) { attributes.delete(name); },
+    addEventListener(event, handler) { this.handlers[event] = handler; },
+  };
+};
+
 const createApp = async () => {
   const elements = new Map();
   const errors = [];
   const document = {
     querySelector(selector) {
-      if (!elements.has(selector)) {
-        elements.set(selector, {
-          value: selector.endsWith("-filter") ? "all" : "",
-          innerHTML: "",
-          textContent: "",
-          hidden: false,
-          handlers: {},
-          classList: { toggle() {} },
-          addEventListener(event, handler) { this.handlers[event] = handler; },
-        });
-      }
+      if (!elements.has(selector)) elements.set(selector, createElement(selector));
       return elements.get(selector);
     },
   };
@@ -43,7 +61,7 @@ const createApp = async () => {
     }),
   });
   vm.runInContext(script.replace(/load\(\);\s*$/, "globalThis.ready = load();"), context);
-  vm.runInContext("globalThis.api = { renderRows, renderSources, incomeTreatmentMarkup };", context);
+  vm.runInContext("globalThis.api = { renderRows, renderSources, incomeTreatmentMarkup, toggleComparison, compareBySort, comparisonTickers, incomeClass };", context);
   await context.ready;
   assert.deepEqual(errors, []);
   return { document, api: context.api };
@@ -280,15 +298,17 @@ test("USD AUM is not labelled as EUR conversion; EUR AUM uses the actual FX snap
   assert.match(document.querySelector("#etf-rows").innerHTML, /等待 FX 換算/);
 });
 
-test("comparison table has 15 aligned columns including ISIN and no personal rating column", async () => {
+test("comparison table has 17 aligned columns including ISIN and no personal rating column", async () => {
   const { document } = await createApp();
-  const header = html.match(/<thead>[\s\S]*?<\/thead>/)[0];
-  assert.equal((header.match(/<th scope="col">/g) || []).length, 15);
+  const header = html.match(/<table class="etf-table"[\s\S]*?<thead>[\s\S]*?<\/thead>/)[0];
+  const headerCells = [...header.matchAll(/<th\b[^>]*>/g)];
+  assert.equal(headerCells.length, 17);
+  assert.equal(headerCells.filter((match) => match[0].includes('aria-sort="none"')).length, 7);
   assert.match(header, /<th scope="col">ISIN<\/th>/);
   assert.doesNotMatch(html, /我的評分|個人評分/);
   const rows = document.querySelector("#etf-rows").innerHTML;
   for (const row of rows.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
-    assert.equal((row[1].match(/<td(?:\s|>)/g) || []).length, 15);
+    assert.equal((row[1].match(/<td(?:\s|>)/g) || []).length, 17);
   }
   assert.doesNotMatch(rows, /rating|待評分|個人評分/);
   assert.match(rows, /1年 <strong>19\.60%<\/strong>/);
@@ -301,7 +321,7 @@ test("date column displays share-class inception instead of listing date", async
   let rows = document.querySelector("#etf-rows").innerHTML;
   assert.doesNotMatch(rows, /2024年12月4日/);
   assert.match(rows, /2024年9月25日/);
-  assert.match(html, /<th scope="col">份額類別成立日期<\/th>/);
+  assert.match(html, /data-sort-key="inception"[^>]*>份額類別成立日期/);
   assert.doesNotMatch(html, /<th scope="col">上市日期<\/th>/);
   api.renderRows([{ ...byTicker("AVGS"), inceptionDate: null }], marketData);
   rows = document.querySelector("#etf-rows").innerHTML;
@@ -400,6 +420,196 @@ test("both portfolio examples have exact weights and distinguish the equity deno
   assert.match(allocation, /25% 側重 small cap value tilt/);
   assert.match(allocation, /並非整體組合的 75%／25%/);
   assert.match(allocation, /不是個人化投資建議/);
+});
+
+const rowTickers = (rows) => [...rows.matchAll(/ticker-badge">([^<]+)/g)].map((match) => match[1]);
+
+const selectCompare = (document, ticker) => {
+  document.querySelector("#etf-rows").handlers.change({
+    target: {
+      classList: { contains: (name) => name === "compare-toggle" },
+      dataset: { ticker },
+      checked: true,
+    },
+  });
+};
+
+test("side-by-side comparison keeps at most three funds and survives filters", async () => {
+  const { document, api } = await createApp();
+  selectCompare(document, "VWRA");
+  selectCompare(document, "CSPX");
+  selectCompare(document, "CBU0");
+  selectCompare(document, "SPYL");
+  assert.deepEqual([...api.comparisonTickers], ["VWRA", "CSPX", "CBU0"]);
+  assert.equal(document.querySelector("#comparison-panel").hidden, false);
+  assert.match(document.querySelector("#comparison-summary").textContent, /已達並列比較上限/);
+  assert.match(document.querySelector("#compare-limit").textContent, /未能加入 SPYL/);
+  assert.equal(document.querySelector("#compare-limit").hidden, false);
+  const panel = document.querySelector("#comparison-body").innerHTML;
+  for (const ticker of ["VWRA", "CSPX", "CBU0"]) {
+    assert.ok(panel.includes(byTicker(ticker).isin), ticker);
+    assert.ok(panel.includes(byTicker(ticker).name), ticker);
+  }
+  assert.doesNotMatch(panel, />SPYL</);
+  assert.match(panel, /有效存續期/);
+  assert.match(panel, /累積型/);
+  assert.match(document.querySelector("#etf-rows").innerHTML, /data-ticker="VWRA"[^>]*checked/);
+  assert.equal((document.querySelector("#etf-rows").innerHTML.match(/spread-pill/g) || []).length, 50);
+
+  document.querySelector("#category-filter").value = "bond";
+  document.querySelector("#category-filter").handlers.change();
+  assert.deepEqual([...api.comparisonTickers], ["VWRA", "CSPX", "CBU0"]);
+  assert.match(document.querySelector("#comparison-head").innerHTML, /data-remove-ticker="VWRA"/);
+  assert.ok(document.querySelector("#comparison-body").innerHTML.includes(byTicker("VWRA").name));
+  assert.doesNotMatch(document.querySelector("#etf-rows").innerHTML, /ticker-badge">VWRA/);
+  assert.match(document.querySelector("#etf-rows").innerHTML, /data-ticker="CBU0"[^>]*checked/);
+
+  document.querySelector("#comparison-panel").handlers.click({
+    target: { dataset: { removeTicker: "VWRA" }, getAttribute: () => null },
+  });
+  assert.deepEqual([...api.comparisonTickers], ["CSPX", "CBU0"]);
+  assert.equal(document.querySelector("#compare-limit").hidden, true);
+
+  document.querySelector("#clear-comparison").handlers.click();
+  assert.deepEqual([...api.comparisonTickers], []);
+  assert.equal(document.querySelector("#comparison-panel").hidden, true);
+  document.querySelector("#reset-filters").handlers.click();
+  assert.equal((document.querySelector("#etf-rows").innerHTML.match(/<tr>/g) || []).length, 50);
+});
+
+test("equity-only comparison omits duration and does not duplicate the spread percentage", async () => {
+  const { document, api } = await createApp();
+  api.toggleComparison("VWRA", true);
+  api.toggleComparison("CSPX", true);
+  api.renderRows(etfs, marketData, performanceData);
+  const panel = document.querySelector("#comparison-body").innerHTML;
+  assert.match(panel, /Bid \/ ask 及差價/);
+  assert.equal((panel.match(/spread-pill/g) || []).length, 2);
+  assert.doesNotMatch(panel, /有效存續期/);
+  api.renderRows([byTicker("VWRA")], marketData, performanceData);
+  const row = document.querySelector("#etf-rows").innerHTML;
+  assert.equal((row.match(/class="spread-pill"/g) || []).length, 1);
+  assert.match(row, /bps · /);
+});
+
+test("sortable columns cycle high-to-low, low-to-high, then the default order", async () => {
+  const { document } = await createApp();
+  const tickers = () => rowTickers(document.querySelector("#etf-rows").innerHTML);
+  const click = (id) => document.querySelector(id).handlers.click();
+
+  click("#sort-ter");
+  assert.equal(document.querySelector("#sort-ter").getAttribute("aria-sort"), "descending");
+  assert.equal(tickers()[0], "LVWC");
+  click("#sort-ter");
+  assert.equal(document.querySelector("#sort-ter").getAttribute("aria-sort"), "ascending");
+  assert.equal(tickers()[0], "SPYL");
+  click("#sort-ter");
+  assert.equal(document.querySelector("#sort-ter").getAttribute("aria-sort"), "none");
+  assert.equal(tickers()[0], "IWRL");
+  assert.equal(tickers()[1], "VALU");
+
+  click("#sort-one-year");
+  assert.equal(document.querySelector("#sort-ter").getAttribute("aria-sort"), "none");
+  assert.equal(document.querySelector("#sort-one-year").getAttribute("aria-sort"), "descending");
+  assert.deepEqual(tickers().slice(-4), ["IWRL", "VALU", "ESAN", "AGAC"]);
+  click("#sort-one-year");
+  assert.equal(document.querySelector("#sort-one-year").getAttribute("aria-sort"), "ascending");
+  assert.deepEqual(tickers().slice(-4), ["IWRL", "VALU", "ESAN", "AGAC"]);
+  const ascendingReturns = tickers().slice(0, -4).map((ticker) => performanceData.returns[ticker].oneYear);
+  assert.ok(ascendingReturns.every((value, index) => index === 0 || value >= ascendingReturns[index - 1]));
+
+  click("#sort-aum");
+  assert.deepEqual(tickers().slice(-3), ["AVEM.L", "AVGC", "DTLA"]);
+  click("#sort-aum");
+  assert.deepEqual(tickers().slice(-3), ["AVEM.L", "AVGC", "DTLA"]);
+
+  click("#sort-spread");
+  assert.equal(document.querySelector("#sort-spread").getAttribute("aria-sort"), "descending");
+  assert.equal(tickers()[0], "WMSE");
+  click("#sort-spread");
+  assert.equal(tickers()[0], "VDST");
+
+  click("#sort-inception");
+  assert.equal(tickers()[0], "IWRL");
+  click("#sort-inception");
+  assert.equal(tickers()[0], "MXUS");
+
+  document.querySelector("#category-filter").value = "bond";
+  document.querySelector("#category-filter").handlers.change();
+  click("#sort-five-year");
+  const bondTickers = tickers();
+  assert.equal(bondTickers.length, 13);
+  assert.ok(bondTickers.every((ticker) => byTicker(ticker).category === "bond"));
+  const fiveYearTail = bondTickers.filter((ticker) => !Number.isFinite(performanceData.returns[ticker].fiveYear));
+  assert.deepEqual(bondTickers.slice(-fiveYearTail.length), fiveYearTail);
+});
+
+test("spread, liquidity, issuer and income filters are computed from the data and reset together", async () => {
+  const { document, api } = await createApp();
+  const tight = etfs.filter((etf) => {
+    const spreadBps = marketData.quotes[etf.ticker]?.spreadBps;
+    return Number.isFinite(spreadBps) && spreadBps <= 5;
+  });
+  const low = etfs.filter((etf) => marketData.quotes[etf.ticker]?.liquidityStatus === "low");
+  assert.equal(tight.length, 24);
+  assert.equal(low.length, 11);
+  assert.equal(api.incomeClass(byTicker("ESAN")), "accumulating");
+  assert.equal(api.incomeClass(byTicker("VWRD")), "distributing");
+  assert.equal(api.incomeClass(byTicker("AGGG")), "distributing");
+
+  const note = document.querySelector("#quote-filter-note").textContent;
+  assert.match(note, /延遲報價快照，並非即時報價/);
+  assert.match(note, /2026年11月5日（49 隻）/);
+  assert.match(note, /IWRL 為 2026年12月1日/);
+  assert.doesNotMatch(html, /id="quote-filter-note">[^<]*2026年11月5日/);
+
+  document.querySelector("#tight-spread-filter").checked = true;
+  document.querySelector("#tight-spread-filter").handlers.change();
+  assert.equal(rowTickers(document.querySelector("#etf-rows").innerHTML).length, tight.length);
+  assert.ok(rowTickers(document.querySelector("#etf-rows").innerHTML).every((ticker) => tight.some((etf) => etf.ticker === ticker)));
+
+  document.querySelector("#hide-low-liquidity-filter").checked = true;
+  document.querySelector("#hide-low-liquidity-filter").handlers.change();
+  const both = tight.filter((etf) => etf.liquidityStatus !== "low" && marketData.quotes[etf.ticker].liquidityStatus !== "low");
+  assert.equal(rowTickers(document.querySelector("#etf-rows").innerHTML).length, both.length);
+
+  document.querySelector("#reset-filters").handlers.click();
+  assert.equal(document.querySelector("#tight-spread-filter").checked, false);
+  assert.equal(document.querySelector("#hide-low-liquidity-filter").checked, false);
+
+  document.querySelector("#issuer-filter").value = "iShares";
+  document.querySelector("#issuer-filter").handlers.change();
+  const shownIssuers = rowTickers(document.querySelector("#etf-rows").innerHTML);
+  assert.deepEqual([...shownIssuers].sort(), etfs.filter((etf) => etf.issuer === "iShares").map((etf) => etf.ticker).sort());
+  assert.ok(document.querySelector("#issuer-filter").innerHTML.includes("iShares"));
+  assert.ok(document.querySelector("#issuer-filter").innerHTML.includes("State Street SPDR"));
+  assert.match(html, /id="income-filter"[\s\S]*累積型[\s\S]*派息型/);
+
+  document.querySelector("#income-filter").value = "distributing";
+  document.querySelector("#issuer-filter").value = "all";
+  document.querySelector("#income-filter").handlers.change();
+  assert.deepEqual(rowTickers(document.querySelector("#etf-rows").innerHTML), ["VWRD", "AGGG"]);
+
+  document.querySelector("#income-filter").value = "accumulating";
+  document.querySelector("#income-filter").handlers.change();
+  const accumulating = rowTickers(document.querySelector("#etf-rows").innerHTML);
+  assert.equal(accumulating.length, 48);
+  assert.ok(accumulating.includes("ESAN"));
+  assert.ok(!accumulating.includes("VWRD"));
+  assert.ok(!accumulating.includes("AGGG"));
+
+  document.querySelector("#search").value = "VWRA";
+  document.querySelector("#income-filter").value = "all";
+  document.querySelector("#search").handlers.input();
+  assert.deepEqual(rowTickers(document.querySelector("#etf-rows").innerHTML), ["VWRA"]);
+
+  document.querySelector("#reset-filters").handlers.click();
+  assert.equal(document.querySelector("#issuer-filter").value, "all");
+  assert.equal(document.querySelector("#income-filter").value, "all");
+  assert.equal(document.querySelector("#search").value, "");
+  assert.equal(document.querySelector("#category-filter").value, "all");
+  assert.equal(rowTickers(document.querySelector("#etf-rows").innerHTML).length, 50);
+  assert.equal(rowTickers(document.querySelector("#etf-rows").innerHTML)[0], "IWRL");
 });
 
 test("header links to example portfolios between the field guide and sources", () => {

@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#f5f7f4">
     <meta name="description" content="比較全球股票及債券 UCITS ETF：1、3、5 年年化回報、基金規模、IB Gateway bid/ask spread、TER、債券有效存續期與資產配置範例。">
     <title>基斯的理財投資筆記｜UCITS ETF 比較</title>
-    <link rel="stylesheet" href="./styles.css?v=20261023-isin-column">
-    <script src="./app.js?v=20261201-iwrl" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261216-compare">
+    <script src="./app.js?v=20261216-compare" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -106,7 +106,7 @@
             <p class="eyebrow">THE SHORTLIST</p>
             <h2>全球 ETF，<br class="mobile-break">逐項比較。</h2>
           </div>
-          <p class="section-description">比較全球及區域市值加權 ETF、ex-USA ETF 和因子策略，並可按市場、複製方式及因子篩選；列表亦列出 1、3、5 年年化回報。基金規模統一以 USD 顯示；非美元規模按快照匯率換算。</p>
+          <p class="section-description">比較全球及區域市值加權 ETF、ex-USA ETF 和因子策略，並可按市場、複製方式、因子、發行商及收益處理篩選，亦可只看差價 ≤ 5 bps 或隱藏 IB 流動性偏低的基金。列表列出 1、3、5 年年化回報；勾選最多 3 隻可在表格上方並列比較。基金規模統一以 USD 顯示；非美元規模按快照匯率換算。</p>
         </div>
 
         <div class="table-toolbar">
@@ -156,28 +156,64 @@
               <option value="low-volatility">低波動（非 FF3/5）</option>
             </select>
           </label>
-          <button class="filter-reset" id="reset-filters" type="button">清除篩選</button>
-          <span class="filter-count" id="filter-count" role="status"></span>
+          <label class="filter-control"><span>發行商</span>
+            <select id="issuer-filter">
+              <option value="all">全部發行商</option>
+            </select>
+          </label>
+          <label class="filter-control"><span>收益處理</span>
+            <select id="income-filter">
+              <option value="all">全部收益處理</option>
+              <option value="accumulating">累積型</option>
+              <option value="distributing">派息型</option>
+            </select>
+          </label>
+          <div class="filter-toggles">
+            <label class="filter-check"><input id="tight-spread-filter" type="checkbox"><span>只顯示差價 ≤ 5 bps</span></label>
+            <label class="filter-check"><input id="hide-low-liquidity-filter" type="checkbox"><span>隱藏 IB 流動性偏低</span></label>
+          </div>
+          <div class="filter-actions">
+            <button class="filter-reset" id="reset-filters" type="button">清除篩選</button>
+            <span class="filter-count" id="filter-count" role="status"></span>
+          </div>
+        </div>
+        <p class="filter-note" id="quote-filter-note">正在讀取報價日期…</p>
+        <p class="filter-note" id="sort-note">排序只作用於目前篩選結果：按一下由高至低，再按由低至高，第三次恢復預設次序。沒有數據的列會排在最後。IB bid / ask 欄按差價 bps 排序。</p>
+
+        <div id="comparison-panel" class="comparison-panel" hidden>
+          <div class="comparison-panel-head">
+            <p id="comparison-summary"></p>
+            <button class="filter-reset" id="clear-comparison" type="button">清除比較</button>
+          </div>
+          <p id="compare-limit" class="compare-limit" role="alert" hidden></p>
+          <div class="comparison-scroll" tabindex="0" aria-label="已選 ETF 並列比較，可左右捲動">
+            <table class="comparison-table">
+              <thead id="comparison-head"></thead>
+              <tbody id="comparison-body"></tbody>
+            </table>
+          </div>
         </div>
 
         <div class="table-scroll" tabindex="0" aria-label="ETF 比較表，可左右捲動">
-          <table>
+          <table class="etf-table" id="etf-table">
             <thead>
               <tr>
                 <th scope="col">基金 / 指數</th>
                 <th scope="col">ISIN</th>
                 <th scope="col">收益處理</th>
-                <th scope="col">資產規模（USD）</th>
-                <th scope="col">IB bid / ask</th>
+                <th scope="col" id="sort-aum" aria-sort="none"><button type="button" class="sort-button" data-sort-key="aum" title="按一下由高至低，再按由低至高，第三次恢復預設次序">資產規模（USD）<span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" id="sort-spread" aria-sort="none"><button type="button" class="sort-button" data-sort-key="spread" title="按差價 bps 排序。按一下由高至低，再按由低至高，第三次恢復預設次序">IB bid / ask<span class="sort-key-hint">差價 bps</span><span class="sort-indicator" aria-hidden="true"></span></button></th>
                 <th scope="col">計價 / 上市貨幣</th>
                 <th scope="col">投資市場</th>
                 <th scope="col">有效存續期（年；* 平均存續期）</th>
                 <th scope="col">加權方式</th>
                 <th scope="col">複製方式</th>
                 <th scope="col">Fama-French 因子曝險</th>
-                <th scope="col">TER / OCF 等年度費用</th>
-                <th scope="col">份額類別成立日期</th>
-                <th scope="col">1 / 3 / 5 年年化回報</th>
+                <th scope="col" id="sort-ter" aria-sort="none"><button type="button" class="sort-button" data-sort-key="ter" title="按一下由高至低，再按由低至高，第三次恢復預設次序">TER / OCF 等年度費用<span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" id="sort-inception" aria-sort="none"><button type="button" class="sort-button" data-sort-key="inception" title="按一下由高至低，再按由低至高，第三次恢復預設次序">份額類別成立日期<span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" id="sort-one-year" aria-sort="none"><button type="button" class="sort-button" data-sort-key="oneYear" title="按一下由高至低，再按由低至高，第三次恢復預設次序">1年年化<span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" id="sort-three-year" aria-sort="none"><button type="button" class="sort-button" data-sort-key="threeYear" title="按一下由高至低，再按由低至高，第三次恢復預設次序">3年年化<span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" id="sort-five-year" aria-sort="none"><button type="button" class="sort-button" data-sort-key="fiveYear" title="按一下由高至低，再按由低至高，第三次恢復預設次序">5年年化<span class="sort-indicator" aria-hidden="true"></span></button></th>
                 <th scope="col">追蹤誤差</th>
               </tr>
             </thead>
