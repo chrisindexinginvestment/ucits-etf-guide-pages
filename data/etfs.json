@@ -39,13 +39,13 @@
     "factsheetUrl": "https://www.ishares.com/uk/individual/en/products/354148/ishares-msci-all-country-world-imi-swap-ucits-etf-",
     "factsheetLabel": "官方產品頁（尚未找到獨立 factsheet PDF）",
     "factsheetAsOf": "2026-11-30",
-    "verificationNote": "2026-12-01 按官方 iShares 產品頁核對；獨立 factsheet PDF 尚未找到，故來源用產品頁而非 invent 一個 PDF 連結。",
+    "verificationNote": "2026-12-01 按官方 iShares 產品頁核對。尚未找到獨立 factsheet PDF，所以用產品頁。",
     "incomeTreatment": "Accumulating",
       "domicile": "愛爾蘭",
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/products/354148/ishares-msci-all-country-world-imi-swap-ucits-etf-",
-    "domicileNote": "官方產品頁 keyFundFacts 的 Domicile 為 Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "官方產品頁寫明 Domicile Ireland。"
   },
   {
     "ticker": "VALU",
@@ -89,7 +89,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://fund-docs.vanguard.com/FTSE_Global_All-Cap_UCITS_ETF_USD_Acc_E161_EU_INT_EN.pdf",
-    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。"
   },
   {
     "ticker": "VWRA",
@@ -132,7 +132,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://fund-docs.vanguard.com/FTSE_All-World_UCITS_ETF_USD_Accumulating_9679_EU_INT_UK_EN.pdf",
-    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。"
   },
   {
     "ticker": "IMID",
@@ -175,7 +175,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ssga.com/library-content/products/factsheets/etfs/emea/factsheet-emea-en_gb-spyi-gy.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "ACWD",
@@ -218,7 +218,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ssga.com/library-content/products/factsheets/etfs/emea/factsheet-emea-en_gb-spyy-gy.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "SWRD",
@@ -261,7 +261,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ssga.com/library-content/products/factsheets/etfs/emea/factsheet-emea-en_gb-sppw-gy.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "SWDA",
@@ -308,7 +308,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/swda-ishares-core-msci-world-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "VWRD",
@@ -351,7 +351,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://fund-docs.vanguard.com/FTSE_All-World_UCITS_ETF_USD_Distributing_9505_EU_INT_UK_EN.pdf",
-    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。"
   },
   {
     "ticker": "IWDA",
@@ -395,7 +395,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/swda-ishares-core-msci-world-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "LVWC",
@@ -441,7 +441,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.amundietf.co.uk/pdfDocuments/monthly-factsheet/FR0014010HV4/ENG/GBR/INSTITUTIONNEL/ETF",
-    "domicileNote": "發行商 factsheet 寫明 Fund structure：SICAV under French law。2026-12-16 核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Fund structure：SICAV under French law。"
   },
   {
     "ticker": "EIMI",
@@ -484,7 +484,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/eimi-ishares-core-msci-em-imi-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "SPYL",
@@ -527,7 +527,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ssga.com/library-content/products/factsheets/etfs/emea/factsheet-emea-en_gb-spyl-gy.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "CSPX",
@@ -570,7 +570,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/cspx-ishares-core-s-p-500-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "EXUS",
@@ -614,7 +614,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://etf.dws.com/download/asset/7589f657-5e7a-4f4e-aa70-79366faa9fca",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "XUSE",
@@ -657,7 +657,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/xuse-ishares-msci-world-ex-usa-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "AVGS",
@@ -703,7 +703,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://res.avantisinvestors.com/docs/avantis-global-small-cap-value-ucits-etf-fact-sheet.pdf",
-    "domicileNote": "發行商 factsheet 的 DOMICILE 欄為 Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 的 DOMICILE 欄為 Ireland。"
   },
   {
     "ticker": "ZPRX",
@@ -748,7 +748,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ssga.com/library-content/products/factsheets/etfs/emea/factsheet-emea-en_gb-zprx-gy.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "ZPRV",
@@ -793,7 +793,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ssga.com/library-content/products/factsheets/etfs/emea/factsheet-emea-en_gb-zprv-gy.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "MVOL",
@@ -838,7 +838,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/mvol-ishares-edge-msci-world-minimum-volatility-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "JPGL",
@@ -883,7 +883,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://wl.fundsquare.net/serv/down-doc/request?cdClient=jpmorgan&isin=IE00BJRCLL96&docTypeCode=KIID&docLang=EN&docCountry=GB",
-    "domicileNote": "發行商產品頁所連 KIID 寫明 JPMorgan ETFs (Ireland) ICAV 為 Irish collective asset-management vehicle，且本子基金 authorised in Ireland。factsheet 下載端點本次沒有回傳檔案。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商產品頁所連 KIID 寫明 JPMorgan ETFs (Ireland) ICAV 為 Irish collective asset-management vehicle，且本子基金 authorised in Ireland。"
   },
   {
     "ticker": "FWRA",
@@ -926,7 +926,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.invesco.com/content/dam/invesco/uk/en/product-documents/etf/share-class/factsheet/IE000716YHJ7_factsheet_en-uk.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "ISAC",
@@ -969,7 +969,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/gls-download/literature/fact-sheet/ssac-ishares-msci-all-country-world-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "ESAN",
@@ -1012,7 +1012,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://docfinder.bnpparibas-am.com/api/files/33573846-9c5b-4888-bdfb-a4e6adb2ba86/512",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland，法律形式為 BNP PARIBAS EASY ICAV。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland，法律形式為 BNP PARIBAS EASY ICAV。"
   },
   {
     "ticker": "MXUS",
@@ -1055,7 +1055,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.invesco.com/content/dam/invesco/uk/en/product-documents/etf/share-class/factsheet/IE00B60SX170_factsheet_en-uk.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "SPXS",
@@ -1098,7 +1098,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.invesco.com/content/dam/invesco/uk/en/product-documents/etf/share-class/factsheet/IE00B3YCGJ38_factsheet_en-uk.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "VUAA",
@@ -1141,7 +1141,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://fund-docs.vanguard.com/SandP_500_UCITS_ETF_USD_Accumulating_9694_EU_INT_UK_EN.pdf",
-    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。"
   },
   {
     "ticker": "IWMO",
@@ -1186,7 +1186,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/iwmo-ishares-edge-msci-world-momentum-factor-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "XDEM",
@@ -1234,7 +1234,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://etf.dws.com/download/asset/ba305658-9951-4d1d-b1a0-9697287c99fc",
-    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile Ireland。"
   },
   {
     "ticker": "WMSE",
@@ -1279,7 +1279,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.amundietf.com/pdfDocuments/monthly-factsheet/IE0001FQFU60/ENG/GBR/RETAIL/ETF",
-    "domicileNote": "發行商 factsheet 寫明 Fund structure：ICAV Irish。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Fund structure：ICAV Irish。"
   },
   {
     "ticker": "IFSW",
@@ -1324,7 +1324,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/ifsw-ishares-stoxx-world-equity-multifactor-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "WSML",
@@ -1369,7 +1369,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/wsml-ishares-msci-world-small-cap-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "EMVL",
@@ -1414,7 +1414,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/emvl-ishares-edge-msci-em-value-factor-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "LEMA",
@@ -1457,7 +1457,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.amundietf.co.uk/pdfDocuments/monthly-factsheet/LU2573967036/ENG/GBR/INSTITUTIONNEL/ETF",
-    "domicileNote": "發行商 factsheet 寫明 Fund structure：SICAV under Luxembourg law，並註明 Multi Units Luxembourg（9, rue de Bitbourg, L-1273 Luxembourg）。2026-12-16 核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Fund structure：SICAV under Luxembourg law，並註明 Multi Units Luxembourg（9, rue de Bitbourg, L-1273 Luxembourg）。"
   },
   {
     "ticker": "IWVL",
@@ -1502,7 +1502,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/iwvl-ishares-edge-msci-world-value-factor-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "WEXU",
@@ -1545,7 +1545,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.amundietf.com/pdfDocuments/monthly-factsheet/IE00085PWS28/ENG/LUX/RETAIL/ETF",
-    "domicileNote": "發行商 factsheet 寫明 Fund structure：ICAV Irish。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Fund structure：ICAV Irish。"
   },
   {
     "ticker": "CBU0",
@@ -1594,7 +1594,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/gls-download/literature/fact-sheet/csbgu0-ishares-treasury-bond-7-10yr-ucits-etf-usd-acc-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "CBU3",
@@ -1643,7 +1643,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/gls-download/literature/fact-sheet/csbgu3-ishares-treasury-bond-1-3yr-ucits-etf-usd-acc-b-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "CBU7",
@@ -1692,7 +1692,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/gls-download/literature/fact-sheet/csbgu7-ishares-treasury-bond-3-7yr-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "AGGU",
@@ -1738,7 +1738,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/gls-download/literature/fact-sheet/aggu-ishares-core-global-aggregate-bond-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "AGGG",
@@ -1784,7 +1784,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/aggg-ishares-core-global-aggregate-bond-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "AGAC",
@@ -1830,7 +1830,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/agac-ishares-core-global-aggregate-bond-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "IGLA",
@@ -1876,7 +1876,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/gls-download/literature/fact-sheet/igla-ishares-global-govt-bond-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "VAGU",
@@ -1926,7 +1926,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://fund-docs.vanguard.com/Global_Aggregate_Bond_UCITS_ETF_USD_Hedged_Accumulating_9600_EU_INT_EN.pdf",
-    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。"
   },
   {
     "ticker": "VDTA",
@@ -1976,7 +1976,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://fund-docs.vanguard.com/USD_Treasury_Bond_UCITS_ETF_USD_Accumulating_9598_EU_INT_UK_EN.pdf",
-    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。"
   },
   {
     "ticker": "VDST",
@@ -2026,7 +2026,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://fund-docs.vanguard.com/U.S._Treasury_0-1_Year_Bond_UCITS_ETF_USD_Accumulating_9933_NETH_INT_EN.pdf",
-    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 的 Domicile 欄為 Ireland（要點列作 UCITS Ireland）。"
   },
   {
     "ticker": "IB01",
@@ -2072,7 +2072,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/ib01-ishares-treasury-bond-0-1yr-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 寫明 Domicile : Ireland。"
   },
   {
     "ticker": "BB3M",
@@ -2122,7 +2122,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://wl.fundsquare.net/serv/down-doc/request?cdClient=jpmorgan&isin=IE00BMD8KM66&docTypeCode=KIID&docLang=EN&docCountry=GB",
-    "domicileNote": "發行商產品頁所連 KIID 寫明 JPMorgan ETFs (Ireland) ICAV 為 Irish collective asset-management vehicle，且本子基金 authorised in Ireland。factsheet 下載端點本次沒有回傳檔案。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商產品頁所連 KIID 寫明 JPMorgan ETFs (Ireland) ICAV 為 Irish collective asset-management vehicle，且本子基金 authorised in Ireland。"
   },
   {
     "ticker": "AVEM.L",
@@ -2170,7 +2170,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://res.avantisinvestors.com/docs/avantis-emerging-markets-equity-ucits-etf-fact-sheet.pdf",
-    "domicileNote": "Avantis Emerging Markets Equity UCITS ETF factsheet 寫明 DOMICILE：Ireland，並載有 ISIN IE000K975W13。網站原登記的資源頁沒有註冊地。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "Avantis Emerging Markets Equity UCITS ETF factsheet 寫明 DOMICILE：Ireland，並載有 ISIN IE000K975W13。網站原登記的資源頁沒有註冊地。"
   },
   {
     "ticker": "AVGC",
@@ -2215,7 +2215,7 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://res.avantisinvestors.com/docs/avantis-global-equity-ucits-etf-fact-sheet.pdf",
-    "domicileNote": "發行商 factsheet 的 DOMICILE 欄為 Ireland。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "發行商 factsheet 的 DOMICILE 欄為 Ireland。"
   },
   {
     "ticker": "DTLA",
@@ -2263,6 +2263,6 @@
     "domicileVerified": true,
     "domicileCheckedAt": "2026-12-16",
     "domicileSource": "https://www.ishares.com/uk/individual/en/literature/fact-sheet/dtla-ishares-treasury-bond-20yr-ucits-etf-fund-fact-sheet-en-gb.pdf",
-    "domicileNote": "iShares 英國版 factsheet 寫明 Domicile : Ireland，ISIN 為 IE00BFM6TC58。資料檔原有 factsheet 連結本次回傳 404。2026-12-16 按該文件核對，不以 ISIN 字首推斷。"
+    "domicileNote": "iShares 英國版 factsheet 寫明 Domicile : Ireland，ISIN 為 IE00BFM6TC58。較早的 factsheet 連結打不開。"
   }
 ]

@@ -634,10 +634,13 @@ test("domicile comes from a recorded source and is not filled from the ISIN pref
   assert.equal(byTicker("LEMA").domicile, "盧森堡");
   assert.match(byTicker("LVWC").domicileNote, /French law/);
   assert.match(byTicker("LEMA").domicileNote, /Luxembourg/);
-  assert.match(byTicker("LVWC").domicileNote, /不以 ISIN 字首/);
-  assert.match(byTicker("LEMA").domicileNote, /不以 ISIN 字首/);
+  assert.equal(etfs.some((etf) => /不以 ISIN 字首|資料檔|下載端點|404|invent|keyFundFacts/.test(`${etf.domicileNote || ""} ${etf.verificationNote || ""}`)), false);
   assert.equal(byTicker("IWRL").domicile, "愛爾蘭");
-  assert.match(byTicker("IWRL").domicileNote, /keyFundFacts/);
+  assert.match(byTicker("IWRL").domicileNote, /官方產品頁寫明 Domicile Ireland/);
+  assert.match(byTicker("IWRL").verificationNote, /尚未找到獨立 factsheet PDF，所以用產品頁/);
+  assert.match(byTicker("DTLA").domicileNote, /較早的 factsheet 連結打不開/);
+  assert.match(byTicker("JPGL").domicileNote, /authorised in Ireland/);
+  assert.match(byTicker("BB3M").domicileNote, /authorised in Ireland/);
   assert.match(byTicker("JPGL").domicileSource, /KIID/);
   assert.match(byTicker("BB3M").domicileSource, /KIID/);
   assert.equal(byTicker("AVEM.L").isin.startsWith("IE"), true);

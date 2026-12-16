@@ -64,9 +64,11 @@ const renderBacktest = async () => {
       <td>${episode.recovery || "尚未回到"}</td>
       <td>${episode.underwater_months}</td>
     </tr>`).join("");
-    root.textContent = "已載入。";
+    root.hidden = true;
+    root.textContent = "";
   } catch (error) {
     console.error(error);
+    root.hidden = false;
     root.textContent = "研究結果未能載入。";
   }
 };

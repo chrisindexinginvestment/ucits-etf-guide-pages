@@ -89,11 +89,12 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /1970 至 2025/);
   assert.doesNotMatch(annuity, /ACWI IMI|30 年窗口不存在|30 年窗口是 0|400,000|14,000|標普 500|VGIT|US\+5y|\.json|這是主表|主結果|較長的年度序列/);
   assert.equal((annuity.match(/過往表現不代表未來回報/g) || []).length, 1);
-  assert.doesNotMatch(script, /ACWIIMI|過往表現不代表未來回報/);
+  assert.doesNotMatch(annuity, /下載的 2001/);
+  assert.doesNotMatch(script, /ACWIIMI|過往表現不代表未來回報|已載入/);
   const backtestScript = fs.readFileSync(path.join(root, "backtest.js"), "utf8");
   assert.equal((backtest.match(/過往表現不代表未來回報/g) || []).length, 1);
-  assert.doesNotMatch(backtest, /獨立整理|缺月沒有連成一線|沒有用其他數字填上/);
-  assert.doesNotMatch(backtestScript, /過往表現不代表未來回報|缺月沒有連成一線/);
+  assert.doesNotMatch(backtest, /獨立整理|缺月沒有連成一線|沒有用其他數字填上|這一頁不是比較表/);
+  assert.doesNotMatch(backtestScript, /過往表現不代表未來回報|缺月沒有連成一線|已載入/);
   assert.doesNotMatch(index, /aumScope|此審閱版|尚未發佈|VGIT/);
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   assert.doesNotMatch(app, /data\/ 內的 JSON|檢查網頁的 data\/|fxRateToUsd 換成|快照 fxRates|乘該列 fxRateToUsd/);

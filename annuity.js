@@ -71,9 +71,11 @@ const renderAnnuity = async () => {
     ].join("");
     document.querySelector("#annuity-chart-20").innerHTML = chartBlock(chart20, "20 年、固定 3.5%、實質餘額。");
     document.querySelector("#annuity-chart-25").innerHTML = chartBlock(chart25, "25 年、固定 3.5%、實質餘額。");
-    status.textContent = "已載入。";
+    status.hidden = true;
+    status.textContent = "";
   } catch (error) {
     console.error(error);
+    status.hidden = false;
     status.textContent = "年金研究結果未能載入。";
   }
 };
