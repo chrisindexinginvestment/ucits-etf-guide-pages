@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f7f4">
     <title>基斯的理財投資筆記｜回測</title>
-    <link rel="stylesheet" href="./styles.css?v=20261216-acwi">
-    <script src="./research.js?v=20261216-acwi" defer></script>
-    <script src="./backtest.js?v=20261216-acwi" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261216-copy">
+    <script src="./research.js?v=20261216-copy" defer></script>
+    <script src="./backtest.js?v=20261216-copy" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -28,19 +28,19 @@
       <section class="page-hero">
         <p class="eyebrow">BACKTEST · NOT THE ETF TABLE</p>
         <h1>美國、美國以外，以及已發展市場小型價值。</h1>
-        <p>這一頁不使用比較表裡的 1、3、5 年 ETF 回報。小型價值是 Fama-French 已發展市場小型價值：包含美國及其他已發展市場，不包括新興市場，由 1990 年 7 月的回報開始，是扣除費用前的研究組合，不是可直接買入的基金。沒有數據的月份留空，沒有補上。過往表現不代表未來回報。獨立整理，不構成投資建議。</p>
+        <p>這一頁不是比較表上的 1、3、5 年回報。小型價值是 Fama-French 已發展市場小型價值，包括美國和其他已發展市場，不包括新興市場，由 1990 年 7 月開始。它是研究組合，未扣買賣差價、費用和稅，不能直接買。沒有數字的月份留空。美國和美國以外兩條線的指數名稱和貨幣，資料裡沒有寫。</p>
         <p id="backtest-status">正在讀取研究結果…</p>
       </section>
       <section class="research section-shell">
         <article class="research-block" id="small-cap">
           <h2>累積表現</h2>
-          <p>美國與美國以外由 1974 年 12 月的 1 起計。這兩條線的指數名稱和計價貨幣，原始研究沒有標明，標示待核實。Fama-French 已發展市場小型價值由 1990 年 6 月的 1 美元起計；1990 年 6 月之前，以及 2026 年 11 月，沒有數據，圖上留空。它是 Ken French 的價值加權研究組合，未扣除買賣差價、周轉成本、基金費用及稅。過往表現不代表未來回報。</p>
+          <p>美國和美國以外由 1974 年 12 月的 1 起計。小型價值由 1990 年 6 月的 1 美元起計。</p>
           <div class="chart-frame" id="cumulative-chart"></div>
           <p class="research-note" id="wealth-note"></p>
         </article>
         <article class="research-block">
           <h2>六段區間</h2>
-          <p>共 <strong id="periods-count">—</strong> 段，例如 2002 年 1 月至 2007 年 11 月。研究把這些區間稱為橫行時期，意思是美國跑輸美國以外的時段。表內是各段的累積與年化回報。1990 年 7 月之前的小型價值顯示無數據，沒有用其他數字填上。過往表現不代表未來回報。</p>
+          <p>共 <strong id="periods-count">—</strong> 段，是美國跑輸美國以外的時候，例如 2002 年 1 月至 2007 年 11 月。1990 年 7 月之前，小型價值一欄是無數據。</p>
           <div class="research-table-wrap">
             <table class="research-table">
               <thead>
@@ -54,10 +54,10 @@
         </article>
         <article class="research-block">
           <h2>回撤深度與回到前高</h2>
-          <p>0 代表回到之前高位，負數是當時離開高位的幅度。小型價值由 1990 年 7 月才有回報，更早的回撤沒有對應數字。回撤按月底計算，會看不到月內更深的跌幅。過往表現不代表未來回報。</p>
+          <p>0 是回到之前高位，負數是當時跌離高位多少。回撤用月底價，看不到月內更深的跌幅。</p>
           <div class="chart-frame" id="drawdown-chart"></div>
-          <h3>已發展市場小型價值自身回撤</h3>
-          <p>下表只列深度至少約 15% 的月底回撤。回復是回到該段高位的月份。</p>
+          <h3>小型價值的回撤</h3>
+          <p>只列跌超過大約 15% 的月份。回到高位是指回到那段開始前的價位。</p>
           <div class="research-table-wrap">
             <table class="research-table">
               <thead>

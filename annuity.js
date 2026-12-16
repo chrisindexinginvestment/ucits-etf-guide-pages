@@ -29,7 +29,7 @@ const chartBlock = (chart, caption) => {
   ];
   return `${svgLineChart({ series, yDigits: 0 })}
     <p class="chart-legend">${series.map((item) => `<span><i style="background:${item.color}"></i>${item.name}</span>`).join("")}</p>
-    <p class="research-note">${caption}最差一組由 ${chart.worst_start} 年開始。過往表現不代表未來回報。</p>`;
+    <p class="research-note">${caption}最差由 ${chart.worst_start} 年開始。</p>`;
 };
 
 const renderAnnuity = async () => {
@@ -61,7 +61,7 @@ const renderAnnuity = async () => {
       <td>${money(row.end_real)}</td>
       <td>${money(row.min_real)}</td>
     </tr>`).join("");
-    document.querySelector("#gk-note").textContent = `30 年、起始提款率 3.5%。固定 3.5%：${fixed.surv}/${fixed.n} 仍有餘額，中位期末約 ${money(fixed.med_end)} 港元，實質提款維持每年 35,000 港元。餘額百分比 3.5%：${percent.surv}/${percent.n} 仍有餘額，中位期末約 ${money(percent.med_end)} 港元；各組最低實質提款的中位數約 ${money(percent.med_of_minw)} 港元，最低約 ${money(percent.worst_minw)} 港元，出現在 ${percent.worst_minw_start} 年開始的那一組。Guyton-Klinger 3.5%：${gk.surv}/${gk.n} 仍有餘額，中位期末約 ${money(gk.med_end)} 港元；各組最低實質提款的中位數約 ${money(gk.med_of_minw)} 港元，最低約 ${money(gk.worst_minw)} 港元，出現在 ${gk.worst_minw_start} 年開始的那一組。有 ${gk.starts_with_cut} 個起始年至少削減過一次。過往表現不代表未來回報。`;
+    document.querySelector("#gk-note").textContent = `固定 3.5%：${fixed.surv}/${fixed.n} 仍有餘額，中位期末約 ${money(fixed.med_end)} 港元，每年實質提款維持 35,000 港元。餘額的 3.5%：${percent.surv}/${percent.n} 仍有餘額，中位期末約 ${money(percent.med_end)} 港元。各組最低提款的中位數約 ${money(percent.med_of_minw)} 港元，最低約 ${money(percent.worst_minw)} 港元，是 ${percent.worst_minw_start} 年開始的那組。Guyton-Klinger 3.5%：${gk.surv}/${gk.n} 仍有餘額，中位期末約 ${money(gk.med_end)} 港元。各組最低提款的中位數約 ${money(gk.med_of_minw)} 港元，最低約 ${money(gk.worst_minw)} 港元，是 ${gk.worst_minw_start} 年開始的那組。有 ${gk.starts_with_cut} 組至少減過一次提款。`;
 
     const fixed20 = summary["MSCIWORLD+7_10y|real|20|0.035"];
     const fixed25 = summary["MSCIWORLD+7_10y|real|25|0.035"];
@@ -71,7 +71,7 @@ const renderAnnuity = async () => {
     ].join("");
     document.querySelector("#annuity-chart-20").innerHTML = chartBlock(chart20, "20 年、固定 3.5%、實質餘額。");
     document.querySelector("#annuity-chart-25").innerHTML = chartBlock(chart25, "25 年、固定 3.5%、實質餘額。");
-    status.textContent = "30 年是主結果。股票用 MSCI World。";
+    status.textContent = "已載入。";
   } catch (error) {
     console.error(error);
     status.textContent = "年金研究結果未能載入。";

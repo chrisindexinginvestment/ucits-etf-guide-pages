@@ -691,9 +691,8 @@ const initTools = (etfs, marketData) => {
       quotes: marketData.quotes || {},
       fxRates: marketData.fxRates || {},
     });
-    const pairText = outcome.fxPairs.length ? outcome.fxPairs.join("、") : "沒有";
     const blocked = !outcome.fx
-      ? `快照 fxRates 目前有 ${pairText}，沒有 USDHKD 或 HKDUSD。EURUSD 與 GBPUSD 不能換算成港元，因此不能把港元金額換成股數，也不會填入估計匯率。`
+      ? `這次報價沒有港元匯率，只有美元、歐元兌美元和英鎊兌美元，不能把港元換成股數，也不會自己填一個匯率。`
       : "";
     const weightText = outcome.weightsOk
       ? ""
@@ -701,7 +700,7 @@ const initTools = (etfs, marketData) => {
     const lines = outcome.lines.map((line) => {
       const quoteDate = formatQuoteTime(line.updatedAt);
       const askText = Number.isFinite(line.ask)
-        ? `${line.currency || ""} ${line.ask}（快照 ask）${Number.isFinite(line.askUsd) ? `，約 ${formatMoney(line.askUsd, "USD", 4)}` : ""}`
+        ? `${line.currency || ""} ${line.ask}${Number.isFinite(line.askUsd) ? `，約 ${formatMoney(line.askUsd, "USD", 4)}` : ""}`
         : "未有快照賣價";
       const budget = Number.isFinite(line.budgetHkd) ? formatMoney(line.budgetHkd, "HKD", 2) : "—";
       const shares = line.shares === null ? "未能換算" : `${line.shares} 股`;
@@ -710,7 +709,7 @@ const initTools = (etfs, marketData) => {
     }).join("");
     const leftover = outcome.leftoverHkd === null
       ? ""
-      : `<p>未用現金（港元）：${formatMoney(outcome.leftoverHkd, "HKD", 2)}。股數以快照 ask 向下取整。</p>`;
+      : `<p>未用現金（港元）：${formatMoney(outcome.leftoverHkd, "HKD", 2)}。股數用賣價向下取整。</p>`;
     resultElement.innerHTML = `<p>${blocked || (outcome.fx ? `港元匯率：${outcome.fx.method} ${outcome.fx.hkdPerUsd}。` : "")}</p><p>${weightText}</p><ul>${lines}</ul>${leftover}<p class="tool-note">報價是快照賣價，不是即時可成交價；實際交易價格會不同。未計佣金。</p>`;
   };
 
@@ -738,8 +737,8 @@ const initTools = (etfs, marketData) => {
     if (valued.some((item) => !item.priced.ok)) {
       const problems = valued.filter((item) => !item.priced.ok).map((item) => `${item.row.ticker}：${item.priced.reason}`).join("、");
       const missingNote = rebalanceMode.value === "units"
-        ? "單位模式用快照 ask 乘該列 fxRateToUsd 換成美元；快照沒有港元匯率，所以算得出來的金額是美元，不是港元。"
-        : "現值模式請為每一列輸入同一貨幣的現值。";
+        ? "用單位計算時，賣價乘快照匯率，得到美元。快照沒有港元匯率。"
+        : "請為每一列輸入同一種貨幣的現值。";
       rebalanceResult.innerHTML = `<p>${escapeHtml(problems)}。未能計算漂移。</p><p class="tool-note">這是清單，不會下單。${missingNote}</p>`;
       return;
     }
@@ -754,8 +753,8 @@ const initTools = (etfs, marketData) => {
       return `<tr><td>${escapeHtml(row.ticker)}</td><td>${row.currentPct === null ? "—" : `${row.currentPct.toFixed(2)}%`}</td><td>${Number.isFinite(row.targetPct) ? `${row.targetPct.toFixed(2)}%` : "—"}</td><td>${row.driftPp === null ? "—" : `${row.driftPp > 0 ? "+" : ""}${row.driftPp.toFixed(2)} 個百分點`}</td><td>${signedAmount(row.trade, currency === "USD" ? "USD" : "")}</td><td>${flag}</td></tr>`;
     }).join("");
     const currencyNote = currency === "USD"
-      ? "單位模式的現值用快照 ask × fxRateToUsd，金額是美元。快照沒有港元匯率，沒有換成港元。"
-      : "現值模式假設你輸入的是同一貨幣，漂移和買賣金額沿用該貨幣，不使用匯率，也不標成港元。";
+      ? "用單位計算時，金額是美元。快照沒有港元匯率。"
+      : "現值請用同一種貨幣，這裡不會換成港元。";
     rebalanceResult.innerHTML = `<p>目標權重合計 ${targetSum.toFixed(1)}%。</p>
       <div class="table-scroll"><table class="tool-table"><thead><tr><th>ETF</th><th>現時權重</th><th>目標權重</th><th>漂移</th><th>建議</th><th>門檻</th></tr></thead><tbody>${body}</tbody></table></div>
       <p class="tool-note">${currencyNote}正數漂移表示現時權重高於目標，建議賣出；負數表示低於目標，建議買入。只列出，不會下單。差價與報價會變。</p>`;
@@ -921,12 +920,12 @@ const load = async () => {
     });
   } catch (error) {
     console.error(error);
-    quoteStatusElement.textContent = "資料載入失敗，請檢查 data/ 內的 JSON 檔案。";
+    quoteStatusElement.textContent = "資料暫時載入不到，請重新整理。";
     quoteUpdatedElement.textContent = "資料載入失敗";
     if (quoteFilterNote) quoteFilterNote.textContent = "報價日期未能載入。";
     rowsElement.innerHTML = "";
     emptyStateElement.hidden = false;
-    emptyStateElement.textContent = "暫時無法載入基金資料。請重新整理，或檢查網頁的 data/ 檔案。";
+    emptyStateElement.textContent = "資料暫時載入不到，請重新整理。";
   }
 };
 

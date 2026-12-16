@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f7f4">
     <title>基斯的理財投資筆記｜自己做年金</title>
-    <link rel="stylesheet" href="./styles.css?v=20261216-world">
-    <script src="./research.js?v=20261216-world" defer></script>
-    <script src="./annuity.js?v=20261216-world" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261216-copy">
+    <script src="./research.js?v=20261216-copy" defer></script>
+    <script src="./annuity.js?v=20261216-copy" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -29,14 +29,14 @@
         <p class="eyebrow">DIY ANNUITY · EDUCATION ONLY</p>
         <h1>自己做年金。</h1>
         <p>起點是港元 1,000,000。股票與債券各半，每年再平衡，一年大約 5 至 10 分鐘。主要提款是固定 3.5%、按通脹調整，第一年是港元 35,000。另外對照餘額百分比，以及 Guyton-Klinger。這不是下單指示，也不構成投資建議。</p>
-        <p>股票用 MSCI World 的美元總回報，年度回報由 1970 至 2025 年，每年減 0.07%，用來模擬 VALU 的費用。MSCI World 覆蓋 23 個已發展市場的大型及中型公司，不含小型股，也不含新興市場，所以不是 VALU 或富時全球全市場指數的同一範圍。MSCI World 於 1986 年 3 月 31 日推出，推出日前的歷史是回測。這條較長的年度序列，與 MSCI 下載的 2001 至 2025 年總回報相符。</p>
-        <p>債券用 7 至 10 年期美國國庫債券的收益率模型，每年減 0.10%，用來模擬 IEF 的費用，不是 IEF 自己的完整價格歷史。美元資產回報直接套在港元本金上，沒有做匯率換算。因為年度回報由 1970 年開始，這次有完整的 30 年窗口，主結果是 30 年。過往表現不代表未來回報。</p>
+        <p>股票用 MSCI World 美元總回報，1970 至 2025 年，每年減 0.07%，當作 VALU 的費用。MSCI World 是 23 個已發展市場的大型和中型股，沒有小型股，也沒有新興市場，和 VALU 追蹤的富時全球全市場不一樣。指數在 1986 年 3 月 31 日推出，之前的數字是回測。1970 至 2025 年的年度回報，和 MSCI 下載的 2001 至 2025 年總回報一致。</p>
+        <p>債券用 7 至 10 年期美國國庫債收益率來估算，7 年期和 10 年期插值到 8.5 年，每年再減 0.10%，當作 IEF 的費用，不是 IEF 自己的價格。2003 至 2025 年跟 IEF 比，相關係數 0.977，模型平均 2.97%，IEF 平均 3.68%。美元回報直接用在港元本金上，沒有換匯。</p>
         <p id="annuity-status">正在讀取研究結果…</p>
       </section>
       <section class="research section-shell">
         <article class="research-block" id="annuity-main">
-          <h2>30 年結果</h2>
-          <p>這是主表。起始年由 1970 至 1996 年，共 27 組。金額是期末實質餘額，四捨五入至港元。過往表現不代表未來回報。</p>
+          <h2>30 年</h2>
+          <p>起始年 1970 至 1996，共 27 組。數字是扣除通脹後的期末餘額，四捨五入至港元。</p>
           <div class="research-table-wrap">
             <table class="research-table">
               <thead>
@@ -50,8 +50,8 @@
           <p class="research-note" id="annuity-main-note"></p>
         </article>
         <article class="research-block">
-          <h2>30 年餘額路徑</h2>
-          <p>下圖是固定 3.5%、按通脹調整的 30 年實質餘額。三條線是中位數、第 10 百分位，以及最差一組。過往表現不代表未來回報。</p>
+          <h2>30 年餘額</h2>
+          <p>固定 3.5%，按通脹調整。三條線是中位數、第 10 百分位和最差一組。</p>
           <div class="chart-frame" id="annuity-chart"></div>
         </article>
         <article class="research-block">
@@ -67,12 +67,12 @@
           </div>
         </article>
         <article class="research-block" id="annuity-comparison">
-          <h2>30 年的三種提款方法</h2>
+          <h2>三種 3.5% 提款</h2>
           <p id="gk-note">正在整理三種提款方法…</p>
         </article>
         <article class="research-block">
           <h2>20 年與 25 年</h2>
-          <p>這兩段不是主結果。20 年有 37 個起始年，由 1970 至 2006 年。25 年有 32 個起始年，由 1970 至 2001 年。下表只列固定 3.5%、按通脹調整。過往表現不代表未來回報。</p>
+          <p>20 年有 37 個起始年，1970 至 2006。25 年有 32 個，1970 至 2001。下表是固定 3.5%，按通脹調整。</p>
           <div class="research-table-wrap">
             <table class="research-table">
               <thead>
@@ -87,11 +87,6 @@
           <div class="chart-frame" id="annuity-chart-20"></div>
           <h3>25 年餘額路徑</h3>
           <div class="chart-frame" id="annuity-chart-25"></div>
-        </article>
-        <article class="research-block">
-          <h2>債券與資料限度</h2>
-          <p>債券用美國聯儲局 7 年期與 10 年期固定期限收益率，線性插值到 8.5 年，再按固定到期的方法估算年度總回報，然後每年減 0.10%。與 IEF 在 2003 至 2025 年重疊的 23 年相比，相關係數是 0.977，模型平均回報 2.97%，IEF 平均 3.68%。它模擬 IEF，不是 IEF 自己的完整價格歷史。</p>
-          <p>MSCI World 不含小型股和新興市場，所以這次回測不是 VALU 的實際持倉歷史。1986 年 3 月 31 日之前是回測數據。過往表現不代表未來回報。</p>
         </article>
       </section>
     </main>
