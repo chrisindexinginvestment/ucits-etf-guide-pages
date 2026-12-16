@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f7f4">
     <title>基斯的理財投資筆記｜自己做年金</title>
-    <link rel="stylesheet" href="./styles.css?v=20261216-acwi">
-    <script src="./research.js?v=20261216-acwi" defer></script>
-    <script src="./annuity.js?v=20261216-acwi" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261216-world">
+    <script src="./research.js?v=20261216-world" defer></script>
+    <script src="./annuity.js?v=20261216-world" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -29,14 +29,14 @@
         <p class="eyebrow">DIY ANNUITY · EDUCATION ONLY</p>
         <h1>自己做年金。</h1>
         <p>起點是港元 1,000,000。股票與債券各半，每年再平衡，一年大約 5 至 10 分鐘。主要提款是固定 3.5%、按通脹調整，第一年是港元 35,000。另外對照餘額百分比，以及 Guyton-Klinger。這不是下單指示，也不構成投資建議。</p>
-        <p>股票用 MSCI ACWI IMI 的美元總回報，每年減 0.07%，用來模擬 VALU 的費用。債券用 7 至 10 年期美國國庫債券的收益率模型，每年減 0.10%，用來模擬 IEF 的費用。美元資產回報直接套在港元本金上，沒有做匯率換算。</p>
-        <p>可取得的 MSCI ACWI IMI 年度回報只覆蓋 1998 至 2025 年。完整的 30 年窗口一個都沒有，所以這一頁不以 30 年做主表，也沒有把其他指數接上去湊出 30 年。主表是 20 年，共 9 個起始年，由 1998 至 2006 年。25 年只有 4 個起始年，由 1998 至 2001 年，放在後面作補充。</p>
+        <p>股票用 MSCI World 的美元總回報，年度回報由 1970 至 2025 年，每年減 0.07%，用來模擬 VALU 的費用。MSCI World 覆蓋 23 個已發展市場的大型及中型公司，不含小型股，也不含新興市場，所以不是 VALU 或富時全球全市場指數的同一範圍。MSCI World 於 1986 年 3 月 31 日推出，推出日前的歷史是回測。這條較長的年度序列，與 MSCI 下載的 2001 至 2025 年總回報相符。</p>
+        <p>債券用 7 至 10 年期美國國庫債券的收益率模型，每年減 0.10%，用來模擬 IEF 的費用，不是 IEF 自己的完整價格歷史。美元資產回報直接套在港元本金上，沒有做匯率換算。因為年度回報由 1970 年開始，這次有完整的 30 年窗口，主結果是 30 年。過往表現不代表未來回報。</p>
         <p id="annuity-status">正在讀取研究結果…</p>
       </section>
       <section class="research section-shell">
-        <article class="research-block">
-          <h2>20 年結果</h2>
-          <p>這是主表。金額是期末實質餘額，四捨五入至港元。9 組都付滿 20 年。樣本只有 1998 年之後的 9 個起始年，存活率不能拿來和更長的歷史研究直接比較。過往表現不代表未來回報。</p>
+        <article class="research-block" id="annuity-main">
+          <h2>30 年結果</h2>
+          <p>這是主表。起始年由 1970 至 1996 年，共 27 組。金額是期末實質餘額，四捨五入至港元。過往表現不代表未來回報。</p>
           <div class="research-table-wrap">
             <table class="research-table">
               <thead>
@@ -50,55 +50,48 @@
           <p class="research-note" id="annuity-main-note"></p>
         </article>
         <article class="research-block">
-          <h2>20 年餘額路徑</h2>
-          <p>下圖是固定 3.5%、按通脹調整的 20 年實質餘額。三條線是 9 組的中位數、第 10 百分位，以及最差一組。最差一組由 2000 年開始。過往表現不代表未來回報。</p>
+          <h2>30 年餘額路徑</h2>
+          <p>下圖是固定 3.5%、按通脹調整的 30 年實質餘額。三條線是中位數、第 10 百分位，以及最差一組。過往表現不代表未來回報。</p>
           <div class="chart-frame" id="annuity-chart"></div>
         </article>
         <article class="research-block">
-          <h2>每一個 20 年起始年</h2>
+          <h2>每一個 30 年起始年</h2>
           <p>固定 3.5%、按通脹調整。期末和期間最低都是實質餘額。</p>
           <div class="research-table-wrap">
             <table class="research-table">
               <thead>
-                <tr><th>起始年</th><th>付滿 20 年</th><th>期末實質餘額</th><th>期間最低實質餘額</th></tr>
+                <tr><th>起始年</th><th>付滿 30 年</th><th>期末實質餘額</th><th>期間最低實質餘額</th></tr>
               </thead>
               <tbody id="annuity-cohorts"></tbody>
             </table>
           </div>
         </article>
-        <article class="research-block">
-          <h2>餘額百分比與 Guyton-Klinger</h2>
+        <article class="research-block" id="annuity-comparison">
+          <h2>30 年的三種提款方法</h2>
           <p id="gk-note">正在整理三種提款方法…</p>
-          <div class="chart-frame" id="gk-chart"></div>
-          <div class="research-table-wrap">
-            <table class="research-table">
-              <thead>
-                <tr><th>起始年</th><th>方法</th><th>首年提取</th><th>最後一年提取</th></tr>
-              </thead>
-              <tbody id="gk-table"></tbody>
-            </table>
-          </div>
-          <p class="research-note">上表是每年提取的實質金額，不是期末餘額。只列出 2000、2001 和 2002 這三個較困難、而且 20 年窗口完整的起始年。</p>
         </article>
         <article class="research-block">
-          <h2>25 年補充</h2>
-          <p>只有 4 個完整的 25 年起始年，由 1998 至 2001 年。這不是主表。30 年窗口不存在，下面沒有 30 年數字。</p>
+          <h2>20 年與 25 年</h2>
+          <p>這兩段不是主結果。20 年有 37 個起始年，由 1970 至 2006 年。25 年有 32 個起始年，由 1970 至 2001 年。下表只列固定 3.5%、按通脹調整。過往表現不代表未來回報。</p>
           <div class="research-table-wrap">
             <table class="research-table">
               <thead>
                 <tr>
-                  <th>提款方法</th><th>組數</th><th>起始年</th><th>仍有餘額</th><th>中位期末</th><th>第 10 百分位</th><th>最差期末</th><th>最差起始年</th>
+                  <th>年期</th><th>組數</th><th>起始年</th><th>仍有餘額</th><th>中位期末</th><th>第 10 百分位</th><th>最差期末</th><th>最差起始年</th>
                 </tr>
               </thead>
-              <tbody id="annuity-summary-25"></tbody>
+              <tbody id="annuity-summary-shorter"></tbody>
             </table>
           </div>
+          <h3>20 年餘額路徑</h3>
+          <div class="chart-frame" id="annuity-chart-20"></div>
+          <h3>25 年餘額路徑</h3>
           <div class="chart-frame" id="annuity-chart-25"></div>
         </article>
         <article class="research-block">
           <h2>債券與資料限度</h2>
-          <p>債券不是 IEF 自己的完整價格歷史。它用美國聯儲局 7 年期與 10 年期固定期限收益率，線性插值到 8.5 年，再按固定到期的方法估算年度總回報，然後每年減 0.10%。與 IEF 在 2003 至 2025 年重疊的 23 年相比，相關係數是 0.977，模型平均回報 2.97%，IEF 平均 3.68%。</p>
-          <p>股票年度回報由 1998 年開始、至 2025 年結束，所以 30 年窗口是 0 個。沒有用其他指數補歷史。過往表現不代表未來回報。</p>
+          <p>債券用美國聯儲局 7 年期與 10 年期固定期限收益率，線性插值到 8.5 年，再按固定到期的方法估算年度總回報，然後每年減 0.10%。與 IEF 在 2003 至 2025 年重疊的 23 年相比，相關係數是 0.977，模型平均回報 2.97%，IEF 平均 3.68%。它模擬 IEF，不是 IEF 自己的完整價格歷史。</p>
+          <p>MSCI World 不含小型股和新興市場，所以這次回測不是 VALU 的實際持倉歷史。1986 年 3 月 31 日之前是回測數據。過往表現不代表未來回報。</p>
         </article>
       </section>
     </main>
