@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>基斯的理財投資筆記｜回測</title>
+    <link rel="stylesheet" href="./styles.css?v=20261216-review">
+    <script src="./research.js?v=20261216-review" defer></script>
+    <script src="./backtest.js?v=20261216-review" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
+        <span>基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES</span></span>
+      </a>
+      <nav aria-label="主導覽">
+        <a href="./index.html#compare">ETF 比較</a>
+        <a href="./index.html#method">閱讀指引</a>
+        <a href="./index.html#allocation">範例組合</a>
+        <a href="./index.html#sources">資料來源</a>
+        <a href="./backtest.html" aria-current="page">回測</a>
+        <a href="./annuity.html">年金</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">BACKTEST · NOT THE ETF TABLE</p>
+        <h1>美國與美國以外。</h1>
+        <p>這一頁只用隨附的研究檔，不使用比較表裡的 1、3、5 年 ETF 回報，也不補算檔案沒有的組合。全球小型價值股比較不在這些檔案內。過往表現不代表未來回報。獨立整理，不構成投資建議。</p>
+        <p id="backtest-status">正在讀取研究檔…</p>
+      </section>
+      <section class="research section-shell">
+        <article class="research-block">
+          <h2>累積表現</h2>
+          <p>us 與 ex 由 1974-12 的 1 累積。chart.json 沒有寫明指數全名和計價貨幣，兩者都是待核實。</p>
+          <div class="chart-frame" id="cumulative-chart"></div>
+        </article>
+        <article class="research-block">
+          <h2>六段區間</h2>
+          <p>us-vs-intl-periods.json 有 <strong id="periods-count">—</strong> 段，例如 2002-01 至 2007-11。研究簡述把這些區間稱為橫行時期。表內是檔案記載的累積與年化回報，不是另算的橫盤報酬。小數已乘 100 顯示為百分比。acwixus 與 em 只在檔案有該欄時顯示。計價貨幣待核實。過往表現不代表未來回報。</p>
+          <div class="research-table-wrap">
+            <table class="research-table">
+              <thead>
+                <tr>
+                  <th>區間</th><th>月數</th><th>us 累積</th><th>ex 累積</th><th>us 年化</th><th>ex 年化</th><th>年化差距</th><th>acwixus</th><th>em</th>
+                </tr>
+              </thead>
+              <tbody id="periods-table"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="research-block">
+          <h2>回撤深度與回到前高</h2>
+          <p>回撤序列來自 us-vs-intl-dd.json。0 代表回到前高，負數是當時離開前高的百分點。回復時間按谷底到下一次回到 0 的月數計算。計價貨幣待核實。過往表現不代表未來回報。</p>
+          <div class="chart-frame" id="drawdown-chart"></div>
+        </article>
+        <article class="research-block" id="small-cap">
+          <h2>全球小型價值</h2>
+          <p id="smallcap-note">全球小型價值股比較不在隨附檔案內。us-vs-intl-regions.json 只有 <span id="regions-count">—</span> 個指數代碼和名稱，沒有回報，因此這頁不提供該比較。</p>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>資料只作教育及研究用途，不構成投資建議。過往表現不代表未來回報。</p>
+      <a class="back-top" href="./index.html">返回比較頁</a>
+    </footer>
+  </body>
+</html>

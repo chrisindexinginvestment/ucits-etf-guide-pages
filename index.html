@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#f5f7f4">
     <meta name="description" content="比較全球股票及債券 UCITS ETF：1、3、5 年年化回報、基金規模、IB Gateway bid/ask spread、TER、債券有效存續期與資產配置範例。">
     <title>基斯的理財投資筆記｜UCITS ETF 比較</title>
-    <link rel="stylesheet" href="./styles.css?v=20261216-compare">
-    <script src="./app.js?v=20261216-compare" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261216-review">
+    <script src="./app.js?v=20261216-review" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -20,6 +20,8 @@
         <a href="#method">閱讀指引</a>
         <a href="#allocation">範例組合</a>
         <a href="#sources">資料來源</a>
+        <a href="./backtest.html">回測</a>
+        <a href="./annuity.html">年金</a>
       </nav>
       <div class="header-social-links" aria-label="社交媒體聯絡方式">
         <a href="https://www.threads.com/@chrisindexinginvestment" target="_blank" rel="noreferrer">Threads ↗</a>
@@ -58,7 +60,7 @@
               <p class="eyebrow">FOR HONG KONG INVESTORS</p>
               <h2 id="hk-investor-title">香港投資者持有UCITS ETF的優勢</h2>
             </div>
-            <p>選擇基金時，可一併了解基金註冊地、股息預扣稅、遺產稅及交易渠道；不同基金和個人情況可能有不同結果。</p>
+            <p>選擇基金時，可一併了解基金註冊地、股息預扣稅、遺產稅及交易渠道；不同基金和個人情況可能有不同結果。各基金註冊地見比較表的 <a href="#domicile-col">註冊地</a> 欄。</p>
           </div>
           <div class="hk-investor-cards">
             <article class="hk-investor-card">
@@ -86,6 +88,45 @@
             </article>
           </div>
           <p class="hk-investor-caveat">一般教育資訊，不構成稅務、法律或投資建議。基金所在地、投資者稅務居民身份、協定資格、持倉結構及法規變動均可能影響實際結果；投資前請核對基金文件及諮詢合資格專業人士。</p>
+        </section>
+        <section class="us-ucits" id="us-ucits" aria-labelledby="us-ucits-title">
+          <div class="hk-investor-heading">
+            <div>
+              <p class="eyebrow">US-LISTED AND UCITS</p>
+              <h2 id="us-ucits-title">美國上市 ETF 與 UCITS ETF</h2>
+            </div>
+            <p>下面只重用本頁已列出的 IRS、稅務局及 IBKR 來源，不構成稅務建議。例子用一隻美國上市國庫債券 ETF，對照本站的 UCITS 國庫債券 ETF（例如 CBU0 或 VDTA）；以及一隻美國上市全球股票 ETF，對照本站的 UCITS 全球股票 ETF（例如 VWRA 或 VALU）。早前年金說明用過的 VGIT 是美國上市產品，不在本站清單。</p>
+          </div>
+          <div class="hk-investor-cards">
+            <article class="hk-investor-card">
+              <h3>股息預扣稅</h3>
+              <p>美國來源股息向非美國人士支付時，通常以 30% 作為預扣基準，適用稅務協定可降低稅率。美國上市股票 ETF 的分派直接面對這個框架。部分愛爾蘭註冊 UCITS 持有美股時，基金層面或可按美愛稅務協定使用較低稅率（常見為 15%）；預扣稅由基金承擔並反映於資產淨值，並不代表投資者個人派息免稅。國庫債券 ETF 的收入分配可能屬於利息而非股息，本頁既有 IRS 摘錄沒有寫明該項待遇，標示待核實。</p>
+              <div class="hk-source-links">
+                <a href="https://www.irs.gov/individuals/international-taxpayers/nra-withholding" target="_blank" rel="noreferrer">IRS：非居民預扣稅 ↗</a>
+                <a href="https://www.irs.gov/businesses/international-businesses/ireland-tax-treaty-documents" target="_blank" rel="noreferrer">美愛稅務協定 ↗</a>
+              </div>
+            </article>
+            <article class="hk-investor-card">
+              <h3>美國遺產稅</h3>
+              <p>香港已取消遺產稅（適用於 2006 年 2 月 11 日或之後的死亡個案）；但這不會自動排除美國遺產稅。美國 IRS 指出，非美國公民／居民的美國所在地資產可能需要申報；Form 706-NA 的一般申報門檻為 US$60,000，這不是簡單的免稅額。美國上市 ETF 與 UCITS ETF 的註冊地不同，基金註冊地會影響資產所在地分析，應按個人情況核實，不能單憑上市地或 ISIN 字首下結論。</p>
+              <div class="hk-source-links">
+                <a href="https://www.ird.gov.hk/eng/tax/edu.htm" target="_blank" rel="noreferrer">香港稅務局：取消遺產稅 ↗</a>
+                <a href="https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax-for-nonresidents-not-citizens-of-the-united-states" target="_blank" rel="noreferrer">IRS：非居民遺產稅 ↗</a>
+              </div>
+            </article>
+            <article class="hk-investor-card">
+              <h3>累積型與派息型</h3>
+              <p>本站多數 UCITS 份額為累積型，收入留在基金內再投資；派息型則按基金政策分派。美國上市 ETF 很多以分派形式支付收入，持有人因此較常直接碰到預扣程序。累積型並不自動等於個人免稅，分派頻率和金額也不是保證。收益處理以各基金文件為準。</p>
+            </article>
+            <article class="hk-investor-card">
+              <h3>IBKR 交易渠道</h3>
+              <p>香港投資者可在 IBKR 搜尋美國上市 ETF 和 UCITS ETF，並查看可用交易所及報價貨幣。能否交易特定基金，仍取決於帳戶所屬實體、交易權限、產品限制及當地規定。下單前請在 TWS 或 Client Portal 以代號或 ISIN 核對，本頁不保證某一代號已經開通。</p>
+              <div class="hk-source-links">
+                <a href="https://www.interactivebrokers.com/en/trading/products-exchanges.php" target="_blank" rel="noreferrer">IBKR：交易所及產品 ↗</a>
+              </div>
+            </article>
+          </div>
+          <p class="hk-investor-caveat">不構成稅務建議。實際結果視乎基金註冊地、投資者身份、收入性質和當時規則。</p>
         </section>
         <div class="hero-bottom">
           <span>從大中小型公司，到成熟及新興市場</span>
@@ -178,7 +219,26 @@
           </div>
         </div>
         <p class="filter-note" id="quote-filter-note">正在讀取報價日期…</p>
-        <p class="filter-note" id="sort-note">排序只作用於目前篩選結果：按一下由高至低，再按由低至高，第三次恢復預設次序。沒有數據的列會排在最後。IB bid / ask 欄按差價 bps 排序。</p>
+        <p class="filter-note" id="sort-note">排序只作用於目前篩選結果：按一下由高至低，再按由低至高，第三次恢復預設次序。沒有數據的列會排在最後。IB bid / ask 欄按差價 bps 排序。800px 或以下改用卡片，排序改用下方選單，次序與桌面相同。</p>
+        <label class="mobile-sort">排序
+          <select id="mobile-sort">
+            <option value="default">預設次序</option>
+            <option value="ter:desc">費用由高至低</option>
+            <option value="ter:asc">費用由低至高</option>
+            <option value="aum:desc">規模由高至低</option>
+            <option value="aum:asc">規模由低至高</option>
+            <option value="spread:desc">差價由高至低</option>
+            <option value="spread:asc">差價由低至高</option>
+            <option value="inception:desc">成立日期由新至舊</option>
+            <option value="inception:asc">成立日期由舊至新</option>
+            <option value="oneYear:desc">1年回報由高至低</option>
+            <option value="oneYear:asc">1年回報由低至高</option>
+            <option value="threeYear:desc">3年回報由高至低</option>
+            <option value="threeYear:asc">3年回報由低至高</option>
+            <option value="fiveYear:desc">5年回報由高至低</option>
+            <option value="fiveYear:asc">5年回報由低至高</option>
+          </select>
+        </label>
 
         <div id="comparison-panel" class="comparison-panel" hidden>
           <div class="comparison-panel-head">
@@ -192,37 +252,41 @@
               <tbody id="comparison-body"></tbody>
             </table>
           </div>
+          <div class="comparison-cards" id="comparison-cards"></div>
         </div>
 
+        <div class="etf-cards" id="etf-cards" aria-label="ETF 卡片"></div>
         <div class="table-scroll" tabindex="0" aria-label="ETF 比較表，可左右捲動">
           <table class="etf-table" id="etf-table">
             <thead>
               <tr>
                 <th scope="col">基金 / 指數</th>
                 <th scope="col">ISIN</th>
-                <th scope="col">收益處理</th>
+                <th scope="col" id="domicile-col">註冊地</th>
+                <th scope="col"><a class="header-term" href="#term-income">收益處理</a></th>
                 <th scope="col" id="sort-aum" aria-sort="none"><button type="button" class="sort-button" data-sort-key="aum" title="按一下由高至低，再按由低至高，第三次恢復預設次序">資產規模（USD）<span class="sort-indicator" aria-hidden="true"></span></button></th>
-                <th scope="col" id="sort-spread" aria-sort="none"><button type="button" class="sort-button" data-sort-key="spread" title="按差價 bps 排序。按一下由高至低，再按由低至高，第三次恢復預設次序">IB bid / ask<span class="sort-key-hint">差價 bps</span><span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" id="sort-spread" aria-sort="none"><button type="button" class="sort-button" data-sort-key="spread" title="按差價 bps 排序。按一下由高至低，再按由低至高，第三次恢復預設次序">IB bid / ask<span class="sort-key-hint">差價 bps</span><span class="sort-indicator" aria-hidden="true"></span></button><a class="header-term" href="#term-bid-ask">報價</a><a class="header-term" href="#term-bps">bps</a></th>
                 <th scope="col">計價 / 上市貨幣</th>
                 <th scope="col">投資市場</th>
-                <th scope="col">有效存續期（年；* 平均存續期）</th>
+                <th scope="col"><a class="header-term" href="#term-effective-duration">有效存續期（年；* 平均存續期）</a><a class="header-term" href="#term-average-duration">平均存續期</a></th>
                 <th scope="col">加權方式</th>
-                <th scope="col">複製方式</th>
+                <th scope="col"><a class="header-term" href="#term-swap">複製方式</a></th>
                 <th scope="col">Fama-French 因子曝險</th>
-                <th scope="col" id="sort-ter" aria-sort="none"><button type="button" class="sort-button" data-sort-key="ter" title="按一下由高至低，再按由低至高，第三次恢復預設次序">TER / OCF 等年度費用<span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" id="sort-ter" aria-sort="none"><button type="button" class="sort-button" data-sort-key="ter" title="按一下由高至低，再按由低至高，第三次恢復預設次序">TER / OCF 等年度費用<span class="sort-indicator" aria-hidden="true"></span></button><a class="header-term" href="#term-ter">詞彙</a></th>
                 <th scope="col" id="sort-inception" aria-sort="none"><button type="button" class="sort-button" data-sort-key="inception" title="按一下由高至低，再按由低至高，第三次恢復預設次序">份額類別成立日期<span class="sort-indicator" aria-hidden="true"></span></button></th>
                 <th scope="col" id="sort-one-year" aria-sort="none"><button type="button" class="sort-button" data-sort-key="oneYear" title="按一下由高至低，再按由低至高，第三次恢復預設次序">1年年化<span class="sort-indicator" aria-hidden="true"></span></button></th>
                 <th scope="col" id="sort-three-year" aria-sort="none"><button type="button" class="sort-button" data-sort-key="threeYear" title="按一下由高至低，再按由低至高，第三次恢復預設次序">3年年化<span class="sort-indicator" aria-hidden="true"></span></button></th>
                 <th scope="col" id="sort-five-year" aria-sort="none"><button type="button" class="sort-button" data-sort-key="fiveYear" title="按一下由高至低，再按由低至高，第三次恢復預設次序">5年年化<span class="sort-indicator" aria-hidden="true"></span></button></th>
-                <th scope="col">追蹤誤差</th>
+                <th scope="col"><a class="header-term" href="#term-tracking-error">追蹤誤差</a></th>
               </tr>
             </thead>
             <tbody id="etf-rows"></tbody>
           </table>
-          <p class="empty-state" id="empty-state" hidden>找不到符合條件的 ETF。</p>
         </div>
+        <p class="empty-state" id="empty-state" hidden>找不到符合條件的 ETF。</p>
         <div class="table-footnote">
           <span>* 債券 ETF 未披露有效存續期時，以官方 factsheet 的平均存續期顯示並加星號；兩者口徑不同，並非到期年限。</span>
+          <span>註冊地只採用發行商 factsheet、產品頁或 KIID 的表述，不以 ISIN 字首推斷。未能核對的基金顯示待核實。</span>
           <span>年化回報以 Yahoo Finance 調整後收市價計算，採用最新可用收市價及回溯年期前最近交易日；顯示 — 代表年期不足或來源沒有可用歷史價格。過往表現不代表未來回報。</span>
           <span><span class="live-indicator"></span> 完整報價快照日期：<strong id="quote-snapshot-date">尚未匯入 IB 報價</strong></span>
           <span>完整快照時間：<strong id="quote-updated">尚未匯入 IB 報價</strong></span>
@@ -271,6 +335,56 @@
           </article>
         </div>
         <p class="allocation-caveat">這是配置比例示例，並非回測、回報預測或最佳化結果。股票及債券均可能下跌；CBU0 持有 7–10 年期美國國庫債券，仍有利率與價格風險，並非現金替代品。AVGS 為主動管理基金，小型價值股傾斜不保證帶來額外回報；實際因子曝險會隨持倉改變。實際權重會隨市場變動，亦須考慮再平衡、費用及個人風險承受能力。</p>
+        <div class="tool-stack" id="tools">
+          <article class="tool-card" id="allocation-calculator" aria-labelledby="alloc-tool-title">
+            <p class="eyebrow">SHARE ESTIMATE</p>
+            <h3 id="alloc-tool-title">配置計算器</h3>
+            <p>輸入港元金額，用快照賣價估算整數股，餘額留作現金。預設是上面兩個例子，也可以自己選 ETF 和權重。</p>
+            <div class="tool-controls">
+              <label>金額（港元）<input id="alloc-amount" type="number" min="0" step="1000" value="100000"></label>
+              <div class="tool-presets">
+                <button class="filter-reset" id="alloc-preset-80" type="button">VALU 80% + CBU0 20%</button>
+                <button class="filter-reset" id="alloc-preset-60" type="button">VALU 60% + AVGS 20% + CBU0 20%</button>
+                <button class="filter-reset" id="alloc-add" type="button">新增一隻</button>
+              </div>
+            </div>
+            <div id="alloc-legs"></div>
+            <div id="alloc-result" class="tool-result"></div>
+          </article>
+          <article class="tool-card" id="holding-cost" aria-labelledby="holding-tool-title">
+            <p class="eyebrow">HOLDING COST</p>
+            <h3 id="holding-tool-title">持有成本估算</h3>
+            <p>年費＝金額 × 發行商標示的年度費用。買入成本＝金額 × 差價百分比 ÷ 2，假設從中間價買入、只付一半差價。可選的賣出成本是另一半。未計佣金及稅項。</p>
+            <div class="tool-controls">
+              <label>ETF<select id="holding-etf"></select></label>
+              <label>金額<input id="holding-amount" type="number" min="0" step="1000" value="100000"></label>
+              <label>持有年數<input id="holding-years" type="number" min="1" step="1" value="10"></label>
+              <label class="filter-check"><input id="holding-sell" type="checkbox"><span>計入賣出時的另一半差價</span></label>
+            </div>
+            <div id="holding-result" class="tool-result"></div>
+          </article>
+          <article class="tool-card" id="rebalance-tool" aria-labelledby="rebalance-tool-title">
+            <p class="eyebrow">REBALANCE LIST</p>
+            <h3 id="rebalance-tool-title">年度再平衡清單</h3>
+            <p>輸入每隻持倉的現值或單位，以及目標權重。清單顯示現時權重、漂移（百分點）和建議買入或賣出。可選門檻，例如只標示漂移超過 5 個百分點的持倉。只列出，不會下單。</p>
+            <div class="tool-controls">
+              <label>輸入方式
+                <select id="rebalance-mode">
+                  <option value="value">現值（同一貨幣）</option>
+                  <option value="units">單位（用快照換成美元）</option>
+                </select>
+              </label>
+              <label>漂移門檻（百分點，可留空）<input id="rebalance-threshold" type="number" min="0" step="0.1" placeholder="例如 5"></label>
+              <div class="tool-presets">
+                <button class="filter-reset" id="rebalance-preset-80" type="button">目標 VALU 80 / CBU0 20</button>
+                <button class="filter-reset" id="rebalance-preset-60" type="button">目標 VALU 60 / AVGS 20 / CBU0 20</button>
+                <button class="filter-reset" id="rebalance-add" type="button">新增一隻</button>
+              </div>
+            </div>
+            <div id="rebalance-legs"></div>
+            <div id="rebalance-result" class="tool-result"></div>
+          </article>
+        </div>
       </section>
 
       <section class="method section-shell" id="method">
@@ -309,6 +423,70 @@
             <div><h3>累積型與派息型的收入處理不同</h3><p>累積型會把收入留在基金內再投資；派息型則按基金政策分派。派息金額和頻率並非保證，選擇應配合現金流需要及個人情況。</p></div>
           </article>
         </div>
+        <div class="glossary" id="glossary">
+          <h3>詞彙</h3>
+          <details class="term" id="term-ter">
+            <summary>TER / OCF</summary>
+            <p>TER 是基金年度經常性費用指標。發行商也可能稱為 OCF、All-in fee 或經常性費用，本表保留文件上的名稱和日期。</p>
+            <p>它不是佣金、買賣差價和稅項的總和。交易時另付的成本不會自動算進這個百分比。</p>
+          </details>
+          <details class="term" id="term-tracking-error">
+            <summary>追蹤誤差</summary>
+            <p>追蹤誤差反映基金回報與指數回報差異的波動程度，要看計算期間和算法。它和 TER 不是同一件事。</p>
+            <p>本表只在文件給出可核實百分比時才填數字，不用回報差距、波動率或預期上限代替。沒有這個數字時會標明原因。</p>
+          </details>
+          <details class="term" id="term-effective-duration">
+            <summary>有效存續期</summary>
+            <p>有效存續期用來理解債券基金對利率變動的敏感度。它不是債券或指數的到期年限。</p>
+            <p>比較債券 ETF 時，還要看貨幣、信用類別和投資年期範圍。股票 ETF 這欄不適用。</p>
+          </details>
+          <details class="term" id="term-average-duration">
+            <summary>平均存續期</summary>
+            <p>平均存續期是另一個存續期口徑。文件沒有有效存續期、但列明 Average duration 時，本表才顯示該數字並加星號。</p>
+            <p>星號數字不應當作有效存續期，也不應當作到期年限。兩個口徑都沒有可核實數字時，仍顯示待核實。</p>
+          </details>
+          <details class="term" id="term-income">
+            <summary>收益處理</summary>
+            <p>這欄只採用已核對的文件表述，不會單憑基金名稱裡的 Acc 或 Dist 推測。</p>
+          </details>
+          <details class="term" id="term-accumulating">
+            <summary>累積型</summary>
+            <p>累積型會把收入留在基金內再投資，而不是定期把現金派給持有人。派息因此不會以現金分派的形式出現。</p>
+            <p>這不自動等於個人免稅。選擇時仍要配合自己的現金流需要和稅務情況。</p>
+          </details>
+          <details class="term" id="term-distributing">
+            <summary>派息型</summary>
+            <p>派息型按基金政策把收入分配出去。派息金額和頻率並非保證，基金文件可以更改分派安排。</p>
+            <p>本表的派息型只代表已核對的收益處理，不代表未來每期都有相同金額。</p>
+          </details>
+          <details class="term" id="term-swap">
+            <summary>SWAP</summary>
+            <p>實物複製的 ETF 持有相關證券。SWAP 式 ETF 透過掉期合約取得指數回報，並涉及交易對手及抵押品風險。</p>
+            <p>文件沒有寫明複製方式時標示待核實，不會推測成 SWAP。篩選可以先按複製方式收窄清單。</p>
+          </details>
+          <details class="term" id="term-bid-ask">
+            <summary>Bid / ask</summary>
+            <p>Bid 是買入價，ask 是賣出價。兩者之差會隨流動性和市況改變。</p>
+            <p>表格用的是某一時點的快照，不是全天平均，也不是保證成交價。每隻 ETF 顯示自己的報價時間；部分更新時，未更新的標的沿用原來的快照。</p>
+          </details>
+          <details class="term" id="term-bps">
+            <summary>bps</summary>
+            <p>bps 是基點。1 個基點等於 0.01 個百分點，所以 5 bps 等於 0.05%。</p>
+            <p>差價欄同時列出金額、bps 和百分比。差價篩選用的是 bps，門檻是 5 bps。排序這欄時也按差價 bps，而不是按報價本身。</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="changelog section-shell" id="changelog" aria-labelledby="changelog-title">
+        <div>
+          <p class="eyebrow">CHANGELOG</p>
+          <h2 id="changelog-title">更新紀錄</h2>
+        </div>
+        <ul class="changelog-list">
+          <li><time datetime="2026-10-21">2026-10-21</time>：核對原有 46 個代號，並加入 AVEM.L、AVGC 及 DTLA。</li>
+          <li><time datetime="2026-12-01">2026-12-01</time>：把 IWRL 加到清單頂端。</li>
+          <li><time datetime="2026-12-16">2026-12-16</time>：加入最多 3 隻並列比較、欄位排序，以及差價、流動性、發行商和收益處理篩選；此審閱版另加入註冊地、手機卡片、配置與費用工具、回測及年金頁，尚未發佈。</li>
+        </ul>
       </section>
 
       <section class="sources section-shell" id="sources">
@@ -325,6 +503,17 @@
         </div>
       </section>
     </main>
+
+    <section class="about-author section-shell" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">ABOUT</p>
+      <h2 id="about-title">關於作者</h2>
+      <p>90後、香港、理財知識普及；全球分散、資產配置、指數化投資。</p>
+      <p>獨立整理、不構成投資建議。</p>
+      <p class="about-links">
+        <a href="https://www.threads.com/@chrisindexinginvestment" target="_blank" rel="noreferrer">Threads ↗</a>
+        <a href="https://www.instagram.com/chrisindexinginvestment/" target="_blank" rel="noreferrer">Instagram ↗</a>
+      </p>
+    </section>
 
     <footer class="site-footer">
       <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">U</span><span>UCITS ETF 指數投資指南<span class="brand-subtitle">PERSONAL RESEARCH, SHARED CLEARLY</span></span></a>

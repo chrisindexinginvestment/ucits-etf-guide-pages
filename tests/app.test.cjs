@@ -61,7 +61,7 @@ const createApp = async () => {
     }),
   });
   vm.runInContext(script.replace(/load\(\);\s*$/, "globalThis.ready = load();"), context);
-  vm.runInContext("globalThis.api = { renderRows, renderSources, incomeTreatmentMarkup, toggleComparison, compareBySort, comparisonTickers, incomeClass };", context);
+  vm.runInContext("globalThis.api = { renderRows, renderSources, incomeTreatmentMarkup, toggleComparison, compareBySort, comparisonTickers, incomeClass, resolveHkdPerUsd, allocationEstimate, holdingCostEstimate, rebalanceEstimate };", context);
   await context.ready;
   assert.deepEqual(errors, []);
   return { document, api: context.api };
@@ -298,17 +298,17 @@ test("USD AUM is not labelled as EUR conversion; EUR AUM uses the actual FX snap
   assert.match(document.querySelector("#etf-rows").innerHTML, /等待 FX 換算/);
 });
 
-test("comparison table has 17 aligned columns including ISIN and no personal rating column", async () => {
+test("comparison table has 18 aligned columns including ISIN, domicile and no personal rating column", async () => {
   const { document } = await createApp();
   const header = html.match(/<table class="etf-table"[\s\S]*?<thead>[\s\S]*?<\/thead>/)[0];
   const headerCells = [...header.matchAll(/<th\b[^>]*>/g)];
-  assert.equal(headerCells.length, 17);
+  assert.equal(headerCells.length, 18);
   assert.equal(headerCells.filter((match) => match[0].includes('aria-sort="none"')).length, 7);
   assert.match(header, /<th scope="col">ISIN<\/th>/);
   assert.doesNotMatch(html, /我的評分|個人評分/);
   const rows = document.querySelector("#etf-rows").innerHTML;
   for (const row of rows.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
-    assert.equal((row[1].match(/<td(?:\s|>)/g) || []).length, 17);
+    assert.equal((row[1].match(/<td(?:\s|>)/g) || []).length, 18);
   }
   assert.doesNotMatch(rows, /rating|待評分|個人評分/);
   assert.match(rows, /1年 <strong>19\.60%<\/strong>/);
@@ -621,4 +621,124 @@ test("header links to example portfolios between the field guide and sources", (
   const readingGuideIndex = links.findIndex((link) => link.href === "#method");
   assert.deepEqual(links[readingGuideIndex + 1], { href: "#allocation", label: "範例組合" });
   assert.equal(links[readingGuideIndex + 2].href, "#sources");
+  assert.deepEqual(links.slice(readingGuideIndex + 3), [
+    { href: "./backtest.html", label: "回測" },
+    { href: "./annuity.html", label: "年金" },
+  ]);
+});
+
+test("domicile comes from a recorded source and is not filled from the ISIN prefix", async () => {
+  assert.equal(etfs.filter((etf) => etf.domicileVerified && etf.domicile).length, 50);
+  assert.equal(etfs.filter((etf) => !etf.domicileVerified).length, 0);
+  assert.equal(byTicker("LVWC").domicile, "法國");
+  assert.equal(byTicker("LEMA").domicile, "盧森堡");
+  assert.match(byTicker("LVWC").domicileNote, /French law/);
+  assert.match(byTicker("LEMA").domicileNote, /Luxembourg/);
+  assert.match(byTicker("LVWC").domicileNote, /不以 ISIN 字首/);
+  assert.match(byTicker("LEMA").domicileNote, /不以 ISIN 字首/);
+  assert.equal(byTicker("IWRL").domicile, "愛爾蘭");
+  assert.match(byTicker("IWRL").domicileNote, /keyFundFacts/);
+  assert.match(byTicker("JPGL").domicileSource, /KIID/);
+  assert.match(byTicker("BB3M").domicileSource, /KIID/);
+  assert.equal(byTicker("AVEM.L").isin.startsWith("IE"), true);
+  assert.match(byTicker("AVEM.L").domicileNote, /IE000K975W13/);
+  const { document } = await createApp();
+  const row = document.querySelector("#etf-rows").innerHTML;
+  assert.match(row, /class="domicile-cell"/);
+  assert.match(row, />法國</);
+  assert.match(row, />盧森堡</);
+  const cards = document.querySelector("#etf-cards").innerHTML;
+  assert.equal((cards.match(/更多資料/g) || []).length, 50);
+  assert.match(cards, /class="etf-card/);
+  assert.match(cards, /data-ticker="IWRL"/);
+});
+
+test("allocation, holding cost and rebalance use snapshot inputs without inventing HKD", async () => {
+  const { api } = await createApp();
+  assert.equal(api.resolveHkdPerUsd(marketData.fxRates), null);
+  const blocked = api.allocationEstimate({
+    amountHkd: 100000,
+    legs: [{ ticker: "VALU", weight: 80 }, { ticker: "CBU0", weight: 20 }],
+    quotes: marketData.quotes,
+    fxRates: marketData.fxRates,
+  });
+  assert.equal(blocked.convertible, false);
+  assert.equal(blocked.lines[0].budgetHkd, 80000);
+  assert.equal(blocked.lines[0].shares, null);
+  assert.equal(blocked.leftoverHkd, null);
+
+  const rate = 7.8;
+  const ask = marketData.quotes.VALU.ask;
+  const fxToUsd = marketData.quotes.VALU.fxRateToUsd;
+  const priceHkd = ask * fxToUsd * rate;
+  const valued = api.allocationEstimate({
+    amountHkd: 100000,
+    legs: [{ ticker: "VALU", weight: 100 }],
+    quotes: marketData.quotes,
+    fxRates: { USDHKD: { mid: rate } },
+  });
+  assert.equal(valued.convertible, true);
+  assert.equal(valued.lines[0].shares, Math.floor(100000 / priceHkd));
+  assert.ok(valued.leftoverHkd >= 0);
+  assert.ok(valued.leftoverHkd < priceHkd);
+
+  const cost = api.holdingCostEstimate({
+    amount: 10000,
+    years: 10,
+    terPercent: 0.2,
+    spreadPercent: 0.1,
+    includeSell: false,
+  });
+  assert.equal(cost.annualFee, 20);
+  assert.equal(cost.buyCost, 5);
+  assert.equal(cost.sellCost, 0);
+  assert.equal(cost.total, 205);
+  assert.equal(cost.averageAnnual, 20.5);
+  const withSell = api.holdingCostEstimate({
+    amount: 10000,
+    years: 10,
+    terPercent: byTicker("CBU0").ter,
+    spreadPercent: marketData.quotes.CBU0.spreadPct,
+    includeSell: true,
+  });
+  assert.equal(withSell.sellCost, withSell.buyCost);
+  assert.equal(withSell.annualFee, 10000 * (byTicker("CBU0").ter / 100));
+
+  const drift = api.rebalanceEstimate({
+    rows: [
+      { ticker: "VALU", targetPct: 60, value: 8000 },
+      { ticker: "CBU0", targetPct: 40, value: 2000 },
+    ],
+    thresholdPp: 5,
+  });
+  assert.equal(drift[0].currentPct, 80);
+  assert.equal(drift[0].driftPp, 20);
+  assert.equal(drift[0].trade, -2000);
+  assert.equal(drift[0].flagged, true);
+  assert.equal(drift[1].driftPp, -20);
+  assert.equal(drift[1].trade, 2000);
+  assert.match(html, /id="allocation-calculator"/);
+  assert.match(html, /id="holding-cost"/);
+  assert.match(html, /id="rebalance-tool"/);
+  assert.match(html, /不會下單/);
+});
+
+test("glossary, changelog, tax comparison and author stay in the existing voice", () => {
+  for (const id of ["term-ter", "term-tracking-error", "term-effective-duration", "term-average-duration", "term-accumulating", "term-distributing", "term-swap", "term-bid-ask", "term-bps"]) {
+    assert.match(html, new RegExp(`id="${id}"`));
+  }
+  assert.match(html, /href="#term-ter"/);
+  assert.match(html, /2026-10-21/);
+  assert.match(html, /核對原有 46 個代號，並加入 AVEM\.L、AVGC 及 DTLA/);
+  assert.match(html, /2026-12-01/);
+  assert.match(html, /把 IWRL 加到清單頂端/);
+  assert.match(html, /2026-12-16/);
+  assert.match(html, /最多 3 隻並列比較/);
+  assert.match(html, /id="us-ucits"/);
+  assert.match(html, /不構成稅務建議/);
+  assert.match(html, /90後、香港、理財知識普及/);
+  assert.match(html, /獨立整理、不構成投資建議/);
+  assert.match(html, /https:\/\/www\.threads\.com\/@chrisindexinginvestment/);
+  assert.match(html, /https:\/\/www\.instagram\.com\/chrisindexinginvestment\//);
+  assert.ok(html.indexOf('id="changelog"') < html.indexOf('id="sources"'));
 });
