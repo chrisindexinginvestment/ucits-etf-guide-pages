@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>基斯的理財投資筆記｜自己做年金</title>
+    <link rel="stylesheet" href="./styles.css?v=20261216-notes">
+    <script src="./research.js?v=20261216-notes" defer></script>
+    <script src="./annuity.js?v=20261216-notes" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
+        <span>基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES</span></span>
+      </a>
+      <nav aria-label="主導覽">
+        <a href="./index.html#compare">ETF 比較</a>
+        <a href="./index.html#method">閱讀指引</a>
+        <a href="./index.html#allocation">範例組合</a>
+        <a href="./index.html#sources">資料來源</a>
+        <a href="./backtest.html">回測</a>
+        <a href="./annuity.html" aria-current="page">年金</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">DIY ANNUITY · EDUCATION ONLY</p>
+        <h1>自己做年金。</h1>
+        <p>起點是港元 1,000,000。股票與債券各半，每年再平衡，一年大約 5 至 10 分鐘。主要提款是固定 3.5%、按通脹調整，第一年是港元 35,000。另外對照餘額百分比，以及 Guyton-Klinger。這不是下單指示，也不構成投資建議。</p>
+        <p>股票用 MSCI World 美元總回報，1970 至 2025 年，每年減 0.07%，當作 VALU 的費用。MSCI World 是 23 個已發展市場的大型和中型股，沒有小型股，也沒有新興市場，和 VALU 追蹤的富時全球全市場不一樣。指數在 1986 年 3 月 31 日推出，之前的數字是回測。1970 至 2025 年的年度回報，和 MSCI 公布的 2001 至 2025 年總回報一致。</p>
+        <p>債券用 7 至 10 年期美國國庫債收益率來估算，7 年期和 10 年期插值到 8.5 年，每年再減 0.10%，當作 IEF 的費用，不是 IEF 自己的價格。2003 至 2025 年跟 IEF 比，相關係數 0.977，模型平均 2.97%，IEF 平均 3.68%。美元回報直接用在港元本金上，沒有換匯。</p>
+        <p id="annuity-status">正在讀取研究結果…</p>
+      </section>
+      <section class="research section-shell">
+        <article class="research-block" id="annuity-main">
+          <h2>30 年</h2>
+          <p>起始年 1970 至 1996，共 27 組。數字是扣除通脹後的期末餘額，四捨五入至港元。</p>
+          <div class="research-table-wrap">
+            <table class="research-table">
+              <thead>
+                <tr>
+                  <th>提款方法</th><th>組數</th><th>起始年</th><th>仍有餘額</th><th>中位期末</th><th>第 10 百分位</th><th>最差期末</th><th>最差起始年</th>
+                </tr>
+              </thead>
+              <tbody id="annuity-summary"></tbody>
+            </table>
+          </div>
+          <p class="research-note" id="annuity-main-note"></p>
+        </article>
+        <article class="research-block">
+          <h2>30 年餘額</h2>
+          <p>固定 3.5%，按通脹調整。三條線是中位數、第 10 百分位和最差一組。</p>
+          <div class="chart-frame" id="annuity-chart"></div>
+        </article>
+        <article class="research-block">
+          <h2>每一個 30 年起始年</h2>
+          <p>固定 3.5%、按通脹調整。期末和期間最低都是實質餘額。</p>
+          <div class="research-table-wrap">
+            <table class="research-table">
+              <thead>
+                <tr><th>起始年</th><th>付滿 30 年</th><th>期末實質餘額</th><th>期間最低實質餘額</th></tr>
+              </thead>
+              <tbody id="annuity-cohorts"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="research-block" id="annuity-comparison">
+          <h2>三種 3.5% 提款</h2>
+          <p id="gk-note">正在整理三種提款方法…</p>
+        </article>
+        <article class="research-block">
+          <h2>20 年與 25 年</h2>
+          <p>20 年有 37 個起始年，1970 至 2006。25 年有 32 個，1970 至 2001。下表是固定 3.5%，按通脹調整。</p>
+          <div class="research-table-wrap">
+            <table class="research-table">
+              <thead>
+                <tr>
+                  <th>年期</th><th>組數</th><th>起始年</th><th>仍有餘額</th><th>中位期末</th><th>第 10 百分位</th><th>最差期末</th><th>最差起始年</th>
+                </tr>
+              </thead>
+              <tbody id="annuity-summary-shorter"></tbody>
+            </table>
+          </div>
+          <h3>20 年餘額路徑</h3>
+          <div class="chart-frame" id="annuity-chart-20"></div>
+          <h3>25 年餘額路徑</h3>
+          <div class="chart-frame" id="annuity-chart-25"></div>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>資料只作教育及研究用途，不構成投資、稅務或法律建議。過往表現不代表未來回報。實際提款還要考慮費用、稅項、匯率和壽命。</p>
+      <a class="back-top" href="./index.html">返回比較頁</a>
+    </footer>
+  </body>
+</html>

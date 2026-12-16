@@ -1,0 +1,378 @@
+{
+ "label": "Fama-French 已發展市場小型價值",
+ "description": "之前研究頁已計算、並已用每月序列重新計出的 Fama-French 已發展市場小型價值比較數字。不包括新興市場。",
+ "ending_wealth": {
+  "from": "1990-06",
+  "to": "2026-10",
+  "sv_1usd_became": 40.950595,
+  "sv_annualized": 0.107578,
+  "us_1usd_became": 41.948425,
+  "us_annualized": 0.108312,
+  "ex_1usd_became": 9.511586,
+  "ex_annualized": 0.063958
+ },
+ "us_drawdown_episodes": [
+  {
+   "peak": "1980-11",
+   "trough": "1982-07",
+   "us": -0.163364,
+   "us_underwater_months": 23,
+   "sv_return_peak_to_trough": null,
+   "sv_deepest_drawdown_within_window": null,
+   "sv_months_to_regain_peak_level": null,
+   "sv_covered": false,
+   "note": "無數據（高峰早於 1990-06，序列由 1990-07 才開始）"
+  },
+  {
+   "peak": "1987-08",
+   "trough": "1987-11",
+   "us": -0.298527,
+   "us_underwater_months": 21,
+   "sv_return_peak_to_trough": null,
+   "sv_deepest_drawdown_within_window": null,
+   "sv_months_to_regain_peak_level": null,
+   "sv_covered": false,
+   "note": "無數據（高峰早於 1990-06，序列由 1990-07 才開始）"
+  },
+  {
+   "peak": "1990-05",
+   "trough": "1990-10",
+   "us": -0.169237,
+   "us_underwater_months": 9,
+   "sv_return_peak_to_trough": null,
+   "sv_deepest_drawdown_within_window": null,
+   "sv_months_to_regain_peak_level": null,
+   "sv_covered": false,
+   "note": "無數據（高峰早於 1990-06，序列由 1990-07 才開始）"
+  },
+  {
+   "peak": "1998-06",
+   "trough": "1998-08",
+   "us": -0.173246,
+   "us_underwater_months": 5,
+   "sv_return_peak_to_trough": -0.168378,
+   "sv_deepest_drawdown_within_window": -0.168378,
+   "sv_months_to_regain_peak_level": 10,
+   "sv_covered": true
+  },
+  {
+   "peak": "2000-08",
+   "trough": "2002-09",
+   "us": -0.468843,
+   "us_underwater_months": 76,
+   "sv_return_peak_to_trough": -0.028082,
+   "sv_deepest_drawdown_within_window": -0.162522,
+   "sv_months_to_regain_peak_level": 5,
+   "sv_covered": true
+  },
+  {
+   "peak": "2007-10",
+   "trough": "2009-02",
+   "us": -0.50646,
+   "us_underwater_months": 53,
+   "sv_return_peak_to_trough": -0.529651,
+   "sv_deepest_drawdown_within_window": -0.529651,
+   "sv_months_to_regain_peak_level": 40,
+   "sv_covered": true
+  },
+  {
+   "peak": "2020-01",
+   "trough": "2020-03",
+   "us": -0.198038,
+   "us_underwater_months": 6,
+   "sv_return_peak_to_trough": -0.279741,
+   "sv_deepest_drawdown_within_window": -0.279741,
+   "sv_months_to_regain_peak_level": 10,
+   "sv_covered": true
+  },
+  {
+   "peak": "2021-12",
+   "trough": "2022-09",
+   "us": -0.24814,
+   "us_underwater_months": 24,
+   "sv_return_peak_to_trough": -0.189742,
+   "sv_deepest_drawdown_within_window": -0.189742,
+   "sv_months_to_regain_peak_level": 19,
+   "sv_covered": true
+  }
+ ],
+ "ex_drawdown_episodes": [
+  {
+   "peak": "1981-04",
+   "trough": "1982-07",
+   "ex": -0.21311,
+   "ex_underwater_months": 24,
+   "sv_return_peak_to_trough": null,
+   "sv_deepest_drawdown_within_window": null,
+   "sv_months_to_regain_peak_level": null,
+   "sv_covered": false,
+   "note": "無數據（高峰早於 1990-06，序列由 1990-07 才開始）"
+  },
+  {
+   "peak": "1984-03",
+   "trough": "1984-07",
+   "ex": -0.17546,
+   "ex_underwater_months": 12,
+   "sv_return_peak_to_trough": null,
+   "sv_deepest_drawdown_within_window": null,
+   "sv_months_to_regain_peak_level": null,
+   "sv_covered": false,
+   "note": "無數據（高峰早於 1990-06，序列由 1990-07 才開始）"
+  },
+  {
+   "peak": "1987-08",
+   "trough": "1987-10",
+   "ex": -0.160472,
+   "ex_underwater_months": 7,
+   "sv_return_peak_to_trough": null,
+   "sv_deepest_drawdown_within_window": null,
+   "sv_months_to_regain_peak_level": null,
+   "sv_covered": false,
+   "note": "無數據（高峰早於 1990-06，序列由 1990-07 才開始）"
+  },
+  {
+   "peak": "1989-12",
+   "trough": "1990-09",
+   "ex": -0.2939,
+   "ex_underwater_months": 44,
+   "sv_return_peak_to_trough": null,
+   "sv_deepest_drawdown_within_window": null,
+   "sv_months_to_regain_peak_level": null,
+   "sv_covered": false,
+   "note": "無數據（高峰早於 1990-06，序列由 1990-07 才開始）"
+  },
+  {
+   "peak": "2000-03",
+   "trough": "2003-03",
+   "ex": -0.47374,
+   "ex_underwater_months": 65,
+   "sv_return_peak_to_trough": 0.033504,
+   "sv_deepest_drawdown_within_window": -0.166626,
+   "sv_months_to_regain_peak_level": 3,
+   "sv_covered": true
+  },
+  {
+   "peak": "2007-10",
+   "trough": "2009-02",
+   "ex": -0.563958,
+   "ex_underwater_months": 76,
+   "sv_return_peak_to_trough": -0.529651,
+   "sv_deepest_drawdown_within_window": -0.529651,
+   "sv_months_to_regain_peak_level": 40,
+   "sv_covered": true
+  },
+  {
+   "peak": "2014-06",
+   "trough": "2016-02",
+   "ex": -0.175563,
+   "ex_underwater_months": 34,
+   "sv_return_peak_to_trough": -0.181814,
+   "sv_deepest_drawdown_within_window": -0.183936,
+   "sv_months_to_regain_peak_level": 29,
+   "sv_covered": true
+  },
+  {
+   "peak": "2018-01",
+   "trough": "2018-12",
+   "ex": -0.175001,
+   "ex_underwater_months": 23,
+   "sv_return_peak_to_trough": -0.203965,
+   "sv_deepest_drawdown_within_window": -0.203965,
+   "sv_months_to_regain_peak_level": 37,
+   "sv_covered": true
+  },
+  {
+   "peak": "2019-12",
+   "trough": "2020-03",
+   "ex": -0.227179,
+   "ex_underwater_months": 11,
+   "sv_return_peak_to_trough": -0.314889,
+   "sv_deepest_drawdown_within_window": -0.314889,
+   "sv_months_to_regain_peak_level": 12,
+   "sv_covered": true
+  },
+  {
+   "peak": "2021-08",
+   "trough": "2022-09",
+   "ex": -0.268775,
+   "ex_underwater_months": 28,
+   "sv_return_peak_to_trough": -0.187844,
+   "sv_deepest_drawdown_within_window": -0.195181,
+   "sv_months_to_regain_peak_level": 2,
+   "sv_covered": true
+  }
+ ],
+ "sv_own_drawdown_episodes_15pct": [
+  {
+   "peak": "1990-07",
+   "trough": "1990-11",
+   "depth": -0.192035,
+   "recovery": "1992-01",
+   "underwater_months": 18
+  },
+  {
+   "peak": "1998-04",
+   "trough": "1998-09",
+   "depth": -0.194693,
+   "recovery": "1999-04",
+   "underwater_months": 12
+  },
+  {
+   "peak": "2002-05",
+   "trough": "2002-10",
+   "depth": -0.166626,
+   "recovery": "2003-05",
+   "underwater_months": 12
+  },
+  {
+   "peak": "2007-06",
+   "trough": "2009-02",
+   "depth": -0.533072,
+   "recovery": "2011-02",
+   "underwater_months": 44
+  },
+  {
+   "peak": "2011-04",
+   "trough": "2011-09",
+   "depth": -0.197025,
+   "recovery": "2013-01",
+   "underwater_months": 21
+  },
+  {
+   "peak": "2014-06",
+   "trough": "2016-01",
+   "depth": -0.183936,
+   "recovery": "2016-11",
+   "underwater_months": 29
+  },
+  {
+   "peak": "2018-01",
+   "trough": "2020-03",
+   "depth": -0.361977,
+   "recovery": "2021-02",
+   "underwater_months": 37
+  },
+  {
+   "peak": "2021-10",
+   "trough": "2022-09",
+   "depth": -0.195181,
+   "recovery": "2023-07",
+   "underwater_months": 21
+  }
+ ],
+ "sv_relative_to_us_deepest_drawdown": {
+  "value": -0.563336,
+  "month": "2025-01"
+ },
+ "co_movement": {
+  "us_months_down_5pct_or_more_all": 53,
+  "of_which_sv_has_data": 40,
+  "sv_also_down_same_month": 36,
+  "sv_fell_less_than_us": 20,
+  "sv_annualized_volatility": 0.15296,
+  "us_annualized_volatility_same_months": 0.149242
+ },
+ "rolling": {
+  "5y": {
+   "windows": 377,
+   "share_sv_beat_us": 0.350133,
+   "mean_annualized_gap": 0.001606,
+   "worst_gap": -0.160013,
+   "worst_window_end": "1999-03"
+  },
+  "10y": {
+   "windows": 317,
+   "share_sv_beat_us": 0.488959,
+   "mean_annualized_gap": 0.012868,
+   "worst_gap": -0.080837,
+   "worst_window_end": "2020-08"
+  }
+ },
+ "us_sideways_periods_from_earlier_page": [
+  {
+   "start": "1968-11",
+   "end": "1983-03",
+   "kind": "實質計橫盤",
+   "months": 172,
+   "sv_total": null,
+   "sv_annualized": null,
+   "sv_real_total": null
+  },
+  {
+   "start": "1974-12",
+   "end": "1983-03",
+   "kind": "上一段其中",
+   "months": 99,
+   "sv_total": null,
+   "sv_annualized": null,
+   "sv_real_total": null
+  },
+  {
+   "start": "1999-12",
+   "end": "2009-12",
+   "kind": "失落十年",
+   "months": 120,
+   "sv_total": 2.05223,
+   "sv_annualized": 0.118051,
+   "sv_real_total": 1.378757
+  },
+  {
+   "start": "2000-08",
+   "end": "2006-11",
+   "kind": "名義計橫盤",
+   "months": 75,
+   "sv_total": 2.060697,
+   "sv_annualized": 0.196,
+   "sv_real_total": 1.624756
+  },
+  {
+   "start": "2000-03",
+   "end": "2013-06",
+   "kind": "實質計橫盤",
+   "months": 159,
+   "sv_total": 3.05593,
+   "sv_annualized": 0.111459,
+   "sv_real_total": 1.973719
+  },
+  {
+   "start": "2016-12",
+   "end": "2020-09",
+   "kind": "小型價值自身橫盤對照",
+   "months": 45,
+   "sv_total": 0.011601,
+   "sv_annualized": 0.003081,
+   "sv_real_total": -0.061653
+  }
+ ],
+ "chart_windows_from_2000_12_annualized": [
+  {
+   "start": "2000-12",
+   "end": "2006-11",
+   "months": 71,
+   "sv_total": 2.110743,
+   "sv_annualized": 0.211437
+  },
+  {
+   "start": "2000-12",
+   "end": "2009-12",
+   "months": 108,
+   "sv_total": 1.866745,
+   "sv_annualized": 0.124142
+  },
+  {
+   "start": "2000-12",
+   "end": "2013-06",
+   "months": 150,
+   "sv_total": 3.005396,
+   "sv_annualized": 0.117408
+  }
+ ],
+ "definitions": {
+  "episodes": "月底財富由高位回落 15% 或以上的回撤；高峰為回撤前最高月底，低谷為回到該高峰前的最低月底。",
+  "sv_return_peak_to_trough": "小型價值由參照序列（美股或非美）的高峰月底到低谷月底的累計回報。",
+  "sv_deepest_drawdown_within_window": "同一窗口內，小型價值相對窗口內自身最高位的最深跌幅。之前頁面在此值深於高峰至低谷回報時，以括號「窗口內最深」註明。",
+  "sv_months_to_regain_peak_level": "由參照序列的高峰月起計，小型價值首次回到（或超過）自己在該高峰月水平所需月數，即之前頁面的「回到同日水平」。",
+  "underwater_months": "由高峰到重回該高峰的月數。",
+  "ex_1987": "非美回撤清單另外計出 1987-08→1987-10（-16.0%），之前研究頁的非美大回撤表沒有列出這一次；該次高峰早於 1990-06，小型價值無數據。"
+ }
+}

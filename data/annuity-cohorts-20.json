@@ -1,0 +1,261 @@
+[
+ {
+  "start": 1970,
+  "survived": true,
+  "end_real": 942482.5727819788,
+  "min_real": 513686.3737891111,
+  "years_paid": 20
+ },
+ {
+  "start": 1971,
+  "survived": true,
+  "end_real": 863383.7809675826,
+  "min_real": 534138.9461762608,
+  "years_paid": 20
+ },
+ {
+  "start": 1972,
+  "survived": true,
+  "end_real": 790867.1266011373,
+  "min_real": 482089.96800120996,
+  "years_paid": 20
+ },
+ {
+  "start": 1973,
+  "survived": true,
+  "end_real": 623802.0137722555,
+  "min_real": 438755.4945886429,
+  "years_paid": 20
+ },
+ {
+  "start": 1974,
+  "survived": true,
+  "end_real": 1129373.992161556,
+  "min_real": 576219.8703256185,
+  "years_paid": 20
+ },
+ {
+  "start": 1975,
+  "survived": true,
+  "end_real": 1832861.194739512,
+  "min_real": 821459.661158689,
+  "years_paid": 20
+ },
+ {
+  "start": 1976,
+  "survived": true,
+  "end_real": 1871360.8852715036,
+  "min_real": 752183.4088791858,
+  "years_paid": 20
+ },
+ {
+  "start": 1977,
+  "survived": true,
+  "end_real": 1707716.1545565086,
+  "min_real": 699174.2929536975,
+  "years_paid": 20
+ },
+ {
+  "start": 1978,
+  "survived": true,
+  "end_real": 2131401.090176544,
+  "min_real": 763482.4834942146,
+  "years_paid": 20
+ },
+ {
+  "start": 1979,
+  "survived": true,
+  "end_real": 2628290.9389528134,
+  "min_real": 796181.9562569213,
+  "years_paid": 20
+ },
+ {
+  "start": 1980,
+  "survived": true,
+  "end_real": 3223130.9066753276,
+  "min_real": 880453.4300751932,
+  "years_paid": 20
+ },
+ {
+  "start": 1981,
+  "survived": true,
+  "end_real": 3253654.9511190187,
+  "min_real": 911494.5121276876,
+  "years_paid": 20
+ },
+ {
+  "start": 1982,
+  "survived": true,
+  "end_real": 3455542.989353176,
+  "min_real": 1125636.666501472,
+  "years_paid": 20
+ },
+ {
+  "start": 1983,
+  "survived": true,
+  "end_real": 2726421.713204944,
+  "min_real": 1054470.3174093128,
+  "years_paid": 20
+ },
+ {
+  "start": 1984,
+  "survived": true,
+  "end_real": 2881663.1190964966,
+  "min_real": 1016383.7262894184,
+  "years_paid": 20
+ },
+ {
+  "start": 1985,
+  "survived": true,
+  "end_real": 2943141.760092025,
+  "min_real": 1238359.7395418645,
+  "years_paid": 20
+ },
+ {
+  "start": 1986,
+  "survived": true,
+  "end_real": 2165797.704550557,
+  "min_real": 1253989.3787297604,
+  "years_paid": 20
+ },
+ {
+  "start": 1987,
+  "survived": true,
+  "end_real": 1578626.7796021842,
+  "min_real": 983541.211868518,
+  "years_paid": 20
+ },
+ {
+  "start": 1988,
+  "survived": true,
+  "end_real": 1667544.9905811558,
+  "min_real": 1002452.4345517319,
+  "years_paid": 20
+ },
+ {
+  "start": 1989,
+  "survived": true,
+  "end_real": 1283955.1029571278,
+  "min_real": 933024.3990074401,
+  "years_paid": 20
+ },
+ {
+  "start": 1990,
+  "survived": true,
+  "end_real": 1182756.0045456984,
+  "min_real": 862650.2273216973,
+  "years_paid": 20
+ },
+ {
+  "start": 1991,
+  "survived": true,
+  "end_real": 1609040.0279625803,
+  "min_real": 1051189.4426537016,
+  "years_paid": 20
+ },
+ {
+  "start": 1992,
+  "survived": true,
+  "end_real": 1351893.9898422933,
+  "min_real": 955126.1188594839,
+  "years_paid": 20
+ },
+ {
+  "start": 1993,
+  "survived": true,
+  "end_real": 1544317.9579194353,
+  "min_real": 1034119.5820182961,
+  "years_paid": 20
+ },
+ {
+  "start": 1994,
+  "survived": true,
+  "end_real": 1363116.97377713,
+  "min_real": 929628.8451986444,
+  "years_paid": 20
+ },
+ {
+  "start": 1995,
+  "survived": true,
+  "end_real": 1589047.5007011658,
+  "min_real": 1144458.6103688173,
+  "years_paid": 20
+ },
+ {
+  "start": 1996,
+  "survived": true,
+  "end_real": 1222105.1649003683,
+  "min_real": 991525.2390578547,
+  "years_paid": 20
+ },
+ {
+  "start": 1997,
+  "survived": true,
+  "end_real": 1195647.231581696,
+  "min_real": 983406.8270157703,
+  "years_paid": 20
+ },
+ {
+  "start": 1998,
+  "survived": true,
+  "end_real": 1128540.5436091637,
+  "min_real": 910097.8784809366,
+  "years_paid": 20
+ },
+ {
+  "start": 1999,
+  "survived": true,
+  "end_real": 785324.1564517331,
+  "min_real": 784184.8306233203,
+  "years_paid": 20
+ },
+ {
+  "start": 2000,
+  "survived": true,
+  "end_real": 818824.8819503655,
+  "min_real": 737319.0258128247,
+  "years_paid": 20
+ },
+ {
+  "start": 2001,
+  "survived": true,
+  "end_real": 1022220.4329546123,
+  "min_real": 821167.3728414262,
+  "years_paid": 20
+ },
+ {
+  "start": 2002,
+  "survived": true,
+  "end_real": 1235798.175784399,
+  "min_real": 911067.2385624325,
+  "years_paid": 20
+ },
+ {
+  "start": 2003,
+  "survived": true,
+  "end_real": 1124987.1449771246,
+  "min_real": 1053141.8841606395,
+  "years_paid": 20
+ },
+ {
+  "start": 2004,
+  "survived": true,
+  "end_real": 966485.5063745092,
+  "min_real": 921203.9120157178,
+  "years_paid": 20
+ },
+ {
+  "start": 2005,
+  "survived": true,
+  "end_real": 958001.6256797274,
+  "min_real": 885750.8083280404,
+  "years_paid": 20
+ },
+ {
+  "start": 2006,
+  "survived": true,
+  "end_real": 1053116.9144657408,
+  "min_real": 906739.2419782885,
+  "years_paid": 20
+ }
+]

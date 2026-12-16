@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>基斯的理財投資筆記｜回測</title>
+    <link rel="stylesheet" href="./styles.css?v=20261216-notes">
+    <script src="./research.js?v=20261216-notes" defer></script>
+    <script src="./backtest.js?v=20261216-notes" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
+        <span>基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES</span></span>
+      </a>
+      <nav aria-label="主導覽">
+        <a href="./index.html#compare">ETF 比較</a>
+        <a href="./index.html#method">閱讀指引</a>
+        <a href="./index.html#allocation">範例組合</a>
+        <a href="./index.html#sources">資料來源</a>
+        <a href="./backtest.html" aria-current="page">回測</a>
+        <a href="./annuity.html">年金</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">BACKTEST · NOT THE ETF TABLE</p>
+        <h1>美國、美國以外，以及已發展市場小型價值。</h1>
+        <p>三條線是美國、美國以外，以及 Fama-French 已發展市場小型價值。小型價值包括美國和其他已發展市場，不包括新興市場，由 1990 年 7 月開始。它是研究組合，未扣買賣差價、費用和稅，不能直接買。沒有數字的月份留空。美國和美國以外兩條線的指數名稱和貨幣，資料裡沒有寫。</p>
+        <p id="backtest-status">正在讀取研究結果…</p>
+      </section>
+      <section class="research section-shell">
+        <article class="research-block" id="small-cap">
+          <h2>累積表現</h2>
+          <p>美國和美國以外由 1974 年 12 月的 1 起計。小型價值由 1990 年 6 月的 1 美元起計。</p>
+          <div class="chart-frame" id="cumulative-chart"></div>
+          <p class="research-note" id="wealth-note"></p>
+        </article>
+        <article class="research-block">
+          <h2>六段區間</h2>
+          <p>共 <strong id="periods-count">—</strong> 段，是美國跑輸美國以外的時候，例如 2002 年 1 月至 2007 年 11 月。1990 年 7 月之前，小型價值一欄是無數據。</p>
+          <div class="research-table-wrap">
+            <table class="research-table">
+              <thead>
+                <tr>
+                  <th>區間</th><th>月數</th><th>美國累積</th><th>美國以外累積</th><th>美國年化</th><th>美國以外年化</th><th>年化差距</th><th>已發展市場小型價值</th>
+                </tr>
+              </thead>
+              <tbody id="periods-table"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="research-block">
+          <h2>回撤深度與回到前高</h2>
+          <p>0 是回到之前高位，負數是當時跌離高位多少。回撤用月底價，看不到月內更深的跌幅。</p>
+          <div class="chart-frame" id="drawdown-chart"></div>
+          <h3>小型價值的回撤</h3>
+          <p>只列跌超過大約 15% 的月份。回到高位是指回到那段開始前的價位。</p>
+          <div class="research-table-wrap">
+            <table class="research-table">
+              <thead>
+                <tr><th>高位</th><th>谷底</th><th>深度</th><th>回到高位</th><th>水下月數</th></tr>
+              </thead>
+              <tbody id="sv-drawdown-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>資料只作教育及研究用途，不構成投資建議。過往表現不代表未來回報。</p>
+      <a class="back-top" href="./index.html">返回比較頁</a>
+    </footer>
+  </body>
+</html>

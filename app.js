@@ -39,6 +39,9 @@ const comparisonBody = document.querySelector("#comparison-body");
 const compareLimitElement = document.querySelector("#compare-limit");
 const clearComparisonButton = document.querySelector("#clear-comparison");
 const etfTable = document.querySelector("#etf-table");
+const cardsElement = document.querySelector("#etf-cards");
+const comparisonCards = document.querySelector("#comparison-cards");
+const mobileSort = document.querySelector("#mobile-sort");
 
 const comparisonTickers = [];
 let compareLimitMessage = "";
@@ -219,6 +222,24 @@ const trackingMarkup = (etf) => {
   return `<span class="data-main">${displayValue(trackingError, etf.trackingErrorNote ? "未提供可核實百分比" : "待核實")}</span>${etf.trackingErrorNote ? `<span class="data-sub">${etf.trackingErrorNote}</span>` : ""}`;
 };
 
+const domicileMarkup = (etf) => {
+  if (!etf.domicileVerified || !etf.domicile) {
+    const note = etf.domicileNote ? `<span class="data-sub">${escapeHtml(etf.domicileNote)}</span>` : "";
+    return `<span class="pending">待核實</span>${note}`;
+  }
+  const note = escapeHtml(etf.domicileNote || "");
+  const source = etf.domicileSource
+    ? `<a class="data-sub" href="${escapeHtml(etf.domicileSource)}" target="_blank" rel="noreferrer">核對來源 ↗</a>`
+    : "";
+  return `<span class="data-main" title="${note}">${escapeHtml(etf.domicile)}</span><span class="data-sub">${note}</span>${source}`;
+};
+
+const spreadFaceMarkup = (quote) => {
+  if (!quote || !Number.isFinite(quote.spreadBps)) return `<span class="pending">待核實</span>`;
+  const pct = Number.isFinite(quote.spreadPct) ? `<span class="data-sub">${quote.spreadPct.toFixed(3)}%</span>` : "";
+  return `<span class="data-main">${quote.spreadBps.toFixed(1)} bps</span>${pct}`;
+};
+
 const returnValueMarkup = (label, value) =>
   `<span class="data-main">${label} <strong>${Number.isFinite(value) ? `${value.toFixed(2)}%` : "—"}</strong></span>`;
 
@@ -285,6 +306,10 @@ const renderSortHeaders = () => {
     const active = sortKey === key && (sortDirection === "asc" || sortDirection === "desc");
     header.setAttribute("aria-sort", !active ? "none" : sortDirection === "asc" ? "ascending" : "descending");
   }
+  if (mobileSort) {
+    const next = sortKey && sortDirection ? `${sortKey}:${sortDirection}` : "default";
+    if (mobileSort.value !== next) mobileSort.value = next;
+  }
 };
 
 const renderIssuerOptions = (etfs) => {
@@ -337,6 +362,7 @@ const renderComparison = (etfs, marketData, performanceData) => {
     comparisonSummary.textContent = "";
     comparisonHead.innerHTML = "";
     comparisonBody.innerHTML = "";
+    if (comparisonCards) comparisonCards.innerHTML = "";
     return;
   }
 
@@ -353,6 +379,7 @@ const renderComparison = (etfs, marketData, performanceData) => {
   const metrics = [
     ["名稱", (etf) => `<span class="data-main">${etf.name}</span>`],
     ["ISIN", (etf) => `<span class="data-main">${displayValue(etf.isin, "待核實")}</span>`],
+    ["註冊地", (etf) => domicileMarkup(etf)],
     ["收益處理", (etf) => incomeTreatmentMarkup(etf)],
     ["資產規模", (etf) => aumMarkup(etf, fxRates)],
     ["TER", (etf) => terMarkup(etf)],
@@ -368,12 +395,22 @@ const renderComparison = (etfs, marketData, performanceData) => {
   comparisonBody.innerHTML = metrics.map(([label, renderCell]) =>
     `<tr><th scope="row">${label}</th>${selected.map((etf) => `<td><div class="compare-value">${renderCell(etf)}</div></td>`).join("")}</tr>`,
   ).join("");
+  if (comparisonCards) {
+    comparisonCards.innerHTML = selected.map((etf) => {
+      const ticker = etf.displayTicker || etf.ticker;
+      const rows = metrics.map(([label, renderCell]) =>
+        `<div><dt>${label}</dt><dd>${renderCell(etf)}</dd></div>`,
+      ).join("");
+      return `<article class="compare-card"><header><span class="ticker-badge">${ticker}</span><button type="button" class="compare-remove" data-remove-ticker="${etf.ticker}" aria-label="移除 ${ticker}">移除</button></header><dl>${rows}</dl></article>`;
+    }).join("");
+  }
 };
 
 const renderRows = (etfs, marketData, performanceData = {}) => {
   const query = searchElement.value.trim().toLocaleLowerCase();
   const quotes = marketData.quotes || {};
   const fxRates = marketData.fxRates || {};
+  const cards = [];
   const visibleEtfs = etfs.filter((etf) => {
     const haystack = `${etf.ticker} ${etf.displayTicker || ""} ${(etf.ibSearchTickers || []).join(" ")} ${etf.name} ${etf.index} ${etf.issuer} ${etf.marketScope} ${etf.weighting} ${etf.factorTags || []}`.toLocaleLowerCase();
     if (!haystack.includes(query)) return false;
@@ -418,16 +455,48 @@ const renderRows = (etfs, marketData, performanceData = {}) => {
     const compared = comparisonTickers.includes(etf.ticker);
     const compareBlocked = !compared && comparisonTickers.length >= MAX_COMPARE;
     const tickerLabel = etf.displayTicker || etf.ticker;
+    const compareBox = `<label class="compare-check"><input class="compare-toggle" type="checkbox" data-ticker="${etf.ticker}" aria-label="比較 ${tickerLabel}，最多 ${MAX_COMPARE} 隻" aria-describedby="compare-limit"${compared ? " checked" : ""}${compareBlocked ? ' aria-disabled="true"' : ""}></label>`;
+    const card = `<article class="etf-card${compared ? " is-compared" : ""}">
+      <div class="etf-card-head">${compareBox}<span class="ticker-badge">${tickerLabel}</span><div><strong>${fundName}</strong>${ibSearchTickers}</div></div>
+      <dl class="etf-card-face">
+        <div><dt>TER</dt><dd>${terMarkup(etf)}</dd></div>
+        <div><dt>資產規模</dt><dd>${aumMarkup(etf, fxRates)}</dd></div>
+        <div><dt>差價</dt><dd>${spreadFaceMarkup(quote)}</dd></div>
+        <div><dt>1年年化</dt><dd>${returnValueMarkup("1年", performance?.oneYear)}</dd></div>
+      </dl>
+      <details class="etf-card-more">
+        <summary>更多資料</summary>
+        <dl>
+          <div><dt>ISIN</dt><dd><span class="data-main">${displayValue(etf.isin, "待核實")}</span></dd></div>
+          <div><dt>註冊地</dt><dd>${domicileMarkup(etf)}</dd></div>
+          <div><dt>收益處理</dt><dd>${incomeTreatmentMarkup(etf)}</dd></div>
+          <div><dt>Bid / ask</dt><dd>${quoteMarkup(quote, marketData.updatedAt)}</dd></div>
+          <div><dt>計價 / 上市貨幣</dt><dd><span class="data-main">${currencyDescription}</span><span class="data-sub">${listingCurrencyDescription}</span></dd></div>
+          <div><dt>投資市場</dt><dd><span class="market-main">${etf.marketScope}</span></dd></div>
+          <div><dt>有效存續期</dt><dd>${durationMarkup(etf)}</dd></div>
+          <div><dt>加權方式</dt><dd><span class="data-main">${etf.weighting}</span>${warning}</dd></div>
+          <div><dt>複製方式</dt><dd>${replicationMarkup(etf)}</dd></div>
+          <div><dt>因子曝險</dt><dd>${factorMarkup(etf)}</dd></div>
+          <div><dt>成立日期</dt><dd><span class="data-main">${displayValue(inception, "待核實")}</span>${etf.inceptionDateLabel ? `<span class="data-sub">${etf.inceptionDateLabel}</span>` : ""}</dd></div>
+          <div><dt>3年年化</dt><dd>${returnValueMarkup("3年", performance?.threeYear)}</dd></div>
+          <div><dt>5年年化</dt><dd>${returnValueMarkup("5年", performance?.fiveYear)}</dd></div>
+          <div><dt>追蹤誤差</dt><dd>${trackingMarkup(etf)}</dd></div>
+          <div><dt>來源</dt><dd>${performanceSource}<a class="fund-meta" href="${etf.factsheetUrl || etf.sourceUrl}" target="_blank" rel="noreferrer">${etf.factsheetLabel || "官方 factsheet"} · ${etf.factsheetAsOf || "日期待核實"} ↗</a>${etf.verificationNote ? `<span class="fund-meta verification-warning">${etf.verificationNote}</span>` : ""}</dd></div>
+        </dl>
+      </details>
+    </article>`;
+    cards.push(card);
 
     return `<tr${compared ? ' class="is-compared"' : ""}>
       <td class="fund-cell">
         <div class="fund-name">
-          <label class="compare-check"><input class="compare-toggle" type="checkbox" data-ticker="${etf.ticker}" aria-label="比較 ${tickerLabel}，最多 ${MAX_COMPARE} 隻" aria-describedby="compare-limit"${compared ? " checked" : ""}${compareBlocked ? ' aria-disabled="true"' : ""}></label>
+          ${compareBox}
           <span class="ticker-badge">${tickerLabel}</span>
           <span><strong>${fundName}</strong>${ibSearchTickers}<span class="fund-meta">${etf.index}</span><a class="fund-meta" href="${etf.factsheetUrl || etf.sourceUrl}" target="_blank" rel="noreferrer">${etf.factsheetLabel || "官方 factsheet"} · ${etf.factsheetAsOf || "日期待核實"} ↗</a>${etf.verificationNote ? `<span class="fund-meta verification-warning">${etf.verificationNote}</span>` : ""}</span>
         </div>
       </td>
       <td class="isin-cell"><span class="data-main">${displayValue(etf.isin, "待核實")}</span></td>
+      <td class="domicile-cell">${domicileMarkup(etf)}</td>
       <td>${incomeTreatmentMarkup(etf)}</td>
       <td class="aum-cell">${aumMarkup(etf, fxRates)}</td>
       <td>${quoteMarkup(quote, marketData.updatedAt)}</td>
@@ -445,6 +514,7 @@ const renderRows = (etfs, marketData, performanceData = {}) => {
       <td class="tracking-cell">${trackingMarkup(etf)}</td>
     </tr>`;
   }).join("");
+  if (cardsElement) cardsElement.innerHTML = cards.join("");
 
   emptyStateElement.hidden = visibleEtfs.length > 0;
   filterCountElement.textContent = `顯示 ${visibleEtfs.length} / ${etfs.length} 隻`;
@@ -498,6 +568,270 @@ const renderQuoteStatus = (marketData) => {
   renderQuoteFilterNote(marketData);
 };
 
+const resolveHkdPerUsd = (fxRates = {}) => {
+  const usdHkd = fxRates.USDHKD?.mid ?? fxRates.USDHKD?.ask;
+  if (Number.isFinite(usdHkd) && usdHkd > 0) return { hkdPerUsd: usdHkd, method: "快照 USDHKD" };
+  const hkdUsd = fxRates.HKDUSD?.mid ?? fxRates.HKDUSD?.ask;
+  if (Number.isFinite(hkdUsd) && hkdUsd > 0) return { hkdPerUsd: 1 / hkdUsd, method: "1 ÷ 快照 HKDUSD" };
+  return null;
+};
+
+const allocationEstimate = ({ amountHkd, legs, quotes, fxRates }) => {
+  const fx = resolveHkdPerUsd(fxRates);
+  const usable = (legs || []).filter((leg) => leg.ticker && Number.isFinite(Number(leg.weight)));
+  const weightSum = usable.reduce((sum, leg) => sum + Number(leg.weight), 0);
+  const weightsOk = Math.abs(weightSum - 100) < 0.05;
+  const lines = usable.map((leg) => {
+    const quote = quotes?.[leg.ticker];
+    const budgetHkd = Number.isFinite(amountHkd) ? amountHkd * (Number(leg.weight) / 100) : null;
+    const ask = quote?.ask;
+    const fxToUsd = quote?.fxRateToUsd;
+    const priceHkd = fx && Number.isFinite(ask) && ask > 0 && Number.isFinite(fxToUsd)
+      ? ask * fxToUsd * fx.hkdPerUsd
+      : null;
+    const shares = weightsOk && priceHkd && Number.isFinite(budgetHkd) && budgetHkd > 0
+      ? Math.floor(budgetHkd / priceHkd)
+      : null;
+    const spentHkd = shares === null ? null : shares * priceHkd;
+    return {
+      ticker: leg.ticker,
+      weight: Number(leg.weight),
+      budgetHkd,
+      ask,
+      currency: quote?.currency || null,
+      askUsd: quote?.askUsd,
+      fxToUsd,
+      updatedAt: quote?.updatedAt || null,
+      priceHkd,
+      shares,
+      spentHkd,
+    };
+  });
+  const convertible = Boolean(fx) && weightsOk && lines.length > 0 && lines.every((line) => line.spentHkd !== null);
+  const spent = convertible ? lines.reduce((sum, line) => sum + line.spentHkd, 0) : null;
+  return {
+    fx,
+    weightSum,
+    weightsOk,
+    convertible,
+    lines,
+    leftoverHkd: spent === null || !Number.isFinite(amountHkd) ? null : amountHkd - spent,
+    fxPairs: Object.keys(fxRates || {}),
+  };
+};
+
+const rebalanceEstimate = ({ rows, thresholdPp }) => {
+  const usable = (rows || []).map((row) => ({
+    ticker: row.ticker,
+    targetPct: Number(row.targetPct),
+    value: Number(row.value),
+  }));
+  const total = usable.reduce((sum, row) => sum + (Number.isFinite(row.value) ? row.value : 0), 0);
+  return usable.map((row) => {
+    const currentPct = total > 0 && Number.isFinite(row.value) ? (row.value / total) * 100 : null;
+    const driftPp = currentPct === null || !Number.isFinite(row.targetPct) ? null : currentPct - row.targetPct;
+    const targetValue = total > 0 && Number.isFinite(row.targetPct) ? total * (row.targetPct / 100) : null;
+    const trade = targetValue === null || !Number.isFinite(row.value) ? null : targetValue - row.value;
+    const flagged = Number.isFinite(thresholdPp) && driftPp !== null && Math.abs(driftPp) > thresholdPp;
+    return { ...row, currentPct, driftPp, trade, flagged };
+  });
+};
+
+const formatPlain = (value) => Number.isFinite(value)
+  ? value.toLocaleString("en-HK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  : "待核實";
+
+const signedAmount = (value, currency) => {
+  if (!Number.isFinite(value)) return "待核實";
+  const prefix = value > 0 ? "買入 " : value < 0 ? "賣出 " : "不變 ";
+  const amount = currency === "USD" ? formatMoney(Math.abs(value), "USD", 2) : formatPlain(Math.abs(value));
+  return `${prefix}${amount}`;
+};
+
+const initTools = (etfs, marketData) => {
+  const amountInput = document.querySelector("#alloc-amount");
+  const legsElement = document.querySelector("#alloc-legs");
+  const resultElement = document.querySelector("#alloc-result");
+  const addLegButton = document.querySelector("#alloc-add");
+  const presetBalanced = document.querySelector("#alloc-preset-80");
+  const presetTilt = document.querySelector("#alloc-preset-60");
+  const rebalanceLegs = document.querySelector("#rebalance-legs");
+  const rebalanceMode = document.querySelector("#rebalance-mode");
+  const rebalanceThreshold = document.querySelector("#rebalance-threshold");
+  const rebalanceResult = document.querySelector("#rebalance-result");
+  const rebalanceAdd = document.querySelector("#rebalance-add");
+  const rebalancePreset80 = document.querySelector("#rebalance-preset-80");
+  const rebalancePreset60 = document.querySelector("#rebalance-preset-60");
+  if (!amountInput || !legsElement || !resultElement || !rebalanceLegs) return;
+
+  const tickerOptions = (selected) => etfs.map((etf) => {
+    const label = etf.displayTicker || etf.ticker;
+    return `<option value="${escapeHtml(etf.ticker)}"${etf.ticker === selected ? " selected" : ""}>${escapeHtml(label)}</option>`;
+  }).join("");
+
+  let legs = [
+    { ticker: "VALU", weight: 80 },
+    { ticker: "CBU0", weight: 20 },
+  ];
+  let holdings = [
+    { ticker: "VALU", target: 80, amount: "" },
+    { ticker: "CBU0", target: 20, amount: "" },
+  ];
+
+  const renderAllocation = (rebuildLegs = true) => {
+    if (rebuildLegs) legsElement.innerHTML = legs.map((leg, index) => `<div class="tool-leg">
+      <label>ETF<select data-index="${index}" data-field="ticker">${tickerOptions(leg.ticker)}</select></label>
+      <label>權重 %<input data-index="${index}" data-field="weight" type="number" min="0" max="100" step="1" value="${leg.weight}"></label>
+      ${legs.length > 1 ? `<button type="button" class="filter-reset" data-remove-leg="${index}">移除</button>` : ""}
+    </div>`).join("");
+    const amountHkd = Number(amountInput.value);
+    const outcome = allocationEstimate({
+      amountHkd,
+      legs,
+      quotes: marketData.quotes || {},
+      fxRates: marketData.fxRates || {},
+    });
+    const blocked = !outcome.fx
+      ? `這次報價沒有港元匯率，只有美元、歐元兌美元和英鎊兌美元，不能把港元換成股數，也不會自己填一個匯率。`
+      : "";
+    const weightText = outcome.weightsOk
+      ? ""
+      : `權重合計現為 ${outcome.weightSum.toFixed(1)}%，須為 100% 才估算股數。`;
+    const lines = outcome.lines.map((line) => {
+      const quoteDate = formatQuoteTime(line.updatedAt);
+      const askText = Number.isFinite(line.ask)
+        ? `${line.currency || ""} ${line.ask}${Number.isFinite(line.askUsd) ? `，約 ${formatMoney(line.askUsd, "USD", 4)}` : ""}`
+        : "未有快照賣價";
+      const budget = Number.isFinite(line.budgetHkd) ? formatMoney(line.budgetHkd, "HKD", 2) : "—";
+      const shares = line.shares === null ? "未能換算" : `${line.shares} 股`;
+      const spent = line.spentHkd === null ? "—" : formatMoney(line.spentHkd, "HKD", 2);
+      return `<li><strong>${escapeHtml(line.ticker)}</strong> ${line.weight}% · 目標 ${budget} · 賣價 ${askText} · 整數股 ${shares} · 估用 ${spent}${quoteDate ? ` · 報價 ${quoteDate}（香港時間）` : ""}</li>`;
+    }).join("");
+    const leftover = outcome.leftoverHkd === null
+      ? ""
+      : `<p>未用現金（港元）：${formatMoney(outcome.leftoverHkd, "HKD", 2)}。股數用賣價向下取整。</p>`;
+    resultElement.innerHTML = `<p>${blocked || (outcome.fx ? `港元匯率：${outcome.fx.method} ${outcome.fx.hkdPerUsd}。` : "")}</p><p>${weightText}</p><ul>${lines}</ul>${leftover}<p class="tool-note">報價是快照賣價，不是即時可成交價；實際交易價格會不同。未計佣金。</p>`;
+  };
+
+  const valueFromHolding = (row) => {
+    const amount = Number(row.amount);
+    if (!Number.isFinite(amount) || amount < 0 || row.amount === "") return { ok: false, reason: "未輸入" };
+    if (rebalanceMode.value !== "units") return { ok: true, value: amount, currency: "同一貨幣" };
+    const quote = marketData.quotes?.[row.ticker];
+    if (!quote || !Number.isFinite(quote.ask) || !Number.isFinite(quote.fxRateToUsd)) {
+      return { ok: false, reason: "未有快照賣價或兌美元匯率" };
+    }
+    return { ok: true, value: amount * quote.ask * quote.fxRateToUsd, currency: "USD" };
+  };
+
+  const renderRebalance = (rebuildLegs = true) => {
+    if (rebuildLegs) rebalanceLegs.innerHTML = holdings.map((row, index) => `<div class="tool-leg">
+      <label>ETF<select data-index="${index}" data-field="ticker">${tickerOptions(row.ticker)}</select></label>
+      <label>目標權重 %<input data-index="${index}" data-field="target" type="number" min="0" max="100" step="1" value="${row.target}"></label>
+      <label>${rebalanceMode.value === "units" ? "單位" : "現值"}<input data-index="${index}" data-field="amount" type="number" min="0" step="any" value="${escapeHtml(row.amount)}"></label>
+      ${holdings.length > 1 ? `<button type="button" class="filter-reset" data-remove-holding="${index}">移除</button>` : ""}
+    </div>`).join("");
+    const thresholdRaw = rebalanceThreshold.value.trim();
+    const thresholdPp = thresholdRaw === "" ? null : Number(thresholdRaw);
+    const valued = holdings.map((row) => ({ row, priced: valueFromHolding(row) }));
+    if (valued.some((item) => !item.priced.ok)) {
+      const problems = valued.filter((item) => !item.priced.ok).map((item) => `${item.row.ticker}：${item.priced.reason}`).join("、");
+      const missingNote = rebalanceMode.value === "units"
+        ? "用單位計算時，賣價乘快照匯率，得到美元。快照沒有港元匯率。"
+        : "請為每一列輸入同一種貨幣的現值。";
+      rebalanceResult.innerHTML = `<p>${escapeHtml(problems)}。未能計算漂移。</p><p class="tool-note">這是清單，不會下單。${missingNote}</p>`;
+      return;
+    }
+    const currency = valued[0]?.priced.currency || "同一貨幣";
+    const targetSum = holdings.reduce((sum, row) => sum + Number(row.target || 0), 0);
+    const estimated = rebalanceEstimate({
+      rows: valued.map((item) => ({ ticker: item.row.ticker, targetPct: Number(item.row.target), value: item.priced.value })),
+      thresholdPp: Number.isFinite(thresholdPp) ? thresholdPp : null,
+    });
+    const body = estimated.map((row) => {
+      const flag = row.flagged ? "超過門檻" : (Number.isFinite(thresholdPp) ? "未超過門檻" : "未設門檻");
+      return `<tr><td>${escapeHtml(row.ticker)}</td><td>${row.currentPct === null ? "—" : `${row.currentPct.toFixed(2)}%`}</td><td>${Number.isFinite(row.targetPct) ? `${row.targetPct.toFixed(2)}%` : "—"}</td><td>${row.driftPp === null ? "—" : `${row.driftPp > 0 ? "+" : ""}${row.driftPp.toFixed(2)} 個百分點`}</td><td>${signedAmount(row.trade, currency === "USD" ? "USD" : "")}</td><td>${flag}</td></tr>`;
+    }).join("");
+    const currencyNote = currency === "USD"
+      ? "用單位計算時，金額是美元。快照沒有港元匯率。"
+      : "現值請用同一種貨幣，這裡不會換成港元。";
+    rebalanceResult.innerHTML = `<p>目標權重合計 ${targetSum.toFixed(1)}%。</p>
+      <div class="table-scroll"><table class="tool-table"><thead><tr><th>ETF</th><th>現時權重</th><th>目標權重</th><th>漂移</th><th>建議</th><th>門檻</th></tr></thead><tbody>${body}</tbody></table></div>
+      <p class="tool-note">${currencyNote}正數漂移表示現時權重高於目標，建議賣出；負數表示低於目標，建議買入。只列出，不會下單。差價與報價會變。</p>`;
+  };
+
+  const onLegInput = (event) => {
+    const index = Number(event.target?.dataset?.index ?? event.target?.getAttribute?.("data-index"));
+    const field = event.target?.dataset?.field || event.target?.getAttribute?.("data-field");
+    if (!Number.isInteger(index) || !legs[index] || !field) return;
+    legs[index][field] = field === "weight" ? Number(event.target.value) : event.target.value;
+    renderAllocation(false);
+  };
+  amountInput.addEventListener("input", renderAllocation);
+  legsElement.addEventListener("input", onLegInput);
+  legsElement.addEventListener("change", onLegInput);
+  legsElement.addEventListener("click", (event) => {
+    const target = event.target;
+    const index = target?.dataset?.removeLeg ?? target?.getAttribute?.("data-remove-leg");
+    if (index === undefined || index === null || index === "") return;
+    legs.splice(Number(index), 1);
+    renderAllocation();
+  });
+  if (addLegButton) addLegButton.addEventListener("click", () => {
+    if (legs.length >= 8) return;
+    legs.push({ ticker: etfs[0]?.ticker || "", weight: 0 });
+    renderAllocation();
+  });
+  if (presetBalanced) presetBalanced.addEventListener("click", () => {
+    legs = [{ ticker: "VALU", weight: 80 }, { ticker: "CBU0", weight: 20 }];
+    renderAllocation();
+  });
+  if (presetTilt) presetTilt.addEventListener("click", () => {
+    legs = [{ ticker: "VALU", weight: 60 }, { ticker: "AVGS", weight: 20 }, { ticker: "CBU0", weight: 20 }];
+    renderAllocation();
+  });
+
+  const onHoldingInput = (event) => {
+    const index = Number(event.target?.dataset?.index ?? event.target?.getAttribute?.("data-index"));
+    const field = event.target?.dataset?.field || event.target?.getAttribute?.("data-field");
+    if (!Number.isInteger(index) || !holdings[index] || !field) return;
+    holdings[index][field] = field === "amount" ? event.target.value : field === "target" ? Number(event.target.value) : event.target.value;
+    renderRebalance(false);
+  };
+  rebalanceLegs.addEventListener("input", onHoldingInput);
+  rebalanceLegs.addEventListener("change", onHoldingInput);
+  rebalanceLegs.addEventListener("click", (event) => {
+    const target = event.target;
+    const index = target?.dataset?.removeHolding ?? target?.getAttribute?.("data-remove-holding");
+    if (index === undefined || index === null || index === "") return;
+    holdings.splice(Number(index), 1);
+    renderRebalance();
+  });
+  rebalanceMode.addEventListener("change", renderRebalance);
+  rebalanceThreshold.addEventListener("input", () => renderRebalance(false));
+  if (rebalanceAdd) rebalanceAdd.addEventListener("click", () => {
+    if (holdings.length >= 8) return;
+    holdings.push({ ticker: etfs[0]?.ticker || "", target: 0, amount: "" });
+    renderRebalance();
+  });
+  const applyRebalancePreset = (next) => {
+    holdings = next;
+    renderRebalance();
+  };
+  if (rebalancePreset80) rebalancePreset80.addEventListener("click", () => applyRebalancePreset([
+    { ticker: "VALU", target: 80, amount: "" },
+    { ticker: "CBU0", target: 20, amount: "" },
+  ]));
+  if (rebalancePreset60) rebalancePreset60.addEventListener("click", () => applyRebalancePreset([
+    { ticker: "VALU", target: 60, amount: "" },
+    { ticker: "AVGS", target: 20, amount: "" },
+    { ticker: "CBU0", target: 20, amount: "" },
+  ]));
+
+  renderAllocation();
+  renderRebalance();
+};
+
 const load = async () => {
   try {
     const [etfsResponse, quotesResponse, performanceResponse] = await Promise.all([
@@ -545,14 +879,30 @@ const load = async () => {
         rerender();
       });
     }
-    rowsElement.addEventListener("change", (event) => {
+    const onCompareToggle = (event) => {
       const input = event.target;
       if (!input?.classList?.contains("compare-toggle")) return;
       const ticker = input.dataset?.ticker || input.getAttribute?.("data-ticker");
       if (!ticker) return;
       if (!toggleComparison(ticker, Boolean(input.checked))) input.checked = false;
       rerender();
-    });
+    };
+    rowsElement.addEventListener("change", onCompareToggle);
+    if (cardsElement) cardsElement.addEventListener("change", onCompareToggle);
+    if (mobileSort) {
+      mobileSort.addEventListener("change", () => {
+        if (!mobileSort.value || mobileSort.value === "default") {
+          sortKey = null;
+          sortDirection = null;
+        } else {
+          const [key, direction] = mobileSort.value.split(":");
+          sortKey = key;
+          sortDirection = direction;
+        }
+        rerender();
+      });
+    }
+    initTools(etfs, marketData);
     clearComparisonButton.addEventListener("click", () => {
       comparisonTickers.splice(0, comparisonTickers.length);
       compareLimitMessage = "";
@@ -570,13 +920,27 @@ const load = async () => {
     });
   } catch (error) {
     console.error(error);
-    quoteStatusElement.textContent = "資料載入失敗，請檢查 data/ 內的 JSON 檔案。";
+    quoteStatusElement.textContent = "資料暫時載入不到，請重新整理。";
     quoteUpdatedElement.textContent = "資料載入失敗";
     if (quoteFilterNote) quoteFilterNote.textContent = "報價日期未能載入。";
     rowsElement.innerHTML = "";
     emptyStateElement.hidden = false;
-    emptyStateElement.textContent = "暫時無法載入基金資料。請重新整理，或檢查網頁的 data/ 檔案。";
+    emptyStateElement.textContent = "資料暫時載入不到，請重新整理。";
   }
 };
+
+if (typeof document.getElementById === "function" && typeof location !== "undefined" && typeof window !== "undefined") {
+  const openHashedTerm = () => {
+    const id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    let el = document.getElementById(id);
+    while (el) {
+      if (el.tagName === "DETAILS") el.open = true;
+      el = el.parentElement;
+    }
+  };
+  window.addEventListener("hashchange", openHashedTerm);
+  openHashedTerm();
+}
 
 load();
