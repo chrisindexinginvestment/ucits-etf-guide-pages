@@ -225,20 +225,10 @@ const trackingMarkup = (etf) => {
   const comparison = etf.benchmarkComparison;
   if (
     comparison
-    && comparison.benchmarkName
-    && Number.isFinite(comparison.oneYear?.fund)
-    && Number.isFinite(comparison.oneYear?.benchmark)
     && Number.isFinite(comparison.sinceInception?.fund)
     && Number.isFinite(comparison.sinceInception?.benchmark)
   ) {
-    const asOf = comparison.asOf ? `截至 ${formatDate(comparison.asOf)}` : "";
-    return [
-      `<span class="data-main">1年 ${signedPointDiff(comparison.oneYear.fund, comparison.oneYear.benchmark)} 個百分點</span>`,
-      `<span class="data-main">成立至今 ${signedPointDiff(comparison.sinceInception.fund, comparison.sinceInception.benchmark)} 個百分點（年化）</span>`,
-      `<span class="data-sub">${asOf || "日期待核實"}</span>`,
-      `<span class="data-sub">基準：${escapeHtml(comparison.benchmarkName)}</span>`,
-      `<span class="data-sub">相對基準的回報差距，並非統計追蹤誤差</span>`,
-    ].join("");
+    return `<span class="data-main">${signedPointDiff(comparison.sinceInception.fund, comparison.sinceInception.benchmark)}%</span>`;
   }
   const trackingError = etf.trackingError === null || etf.trackingError === undefined
     ? null
@@ -274,16 +264,14 @@ const yearsBetween = (from, to) => {
 
 const missingReturnLabel = (yearsNeeded, etf, performance) => {
   const elapsed = yearsBetween(etf?.inceptionDate, performance?.asOf);
-  if (elapsed !== null && elapsed < yearsNeeded) {
-    if (yearsNeeded === 1) return "未滿一年";
-    if (yearsNeeded === 3) return "未滿三年";
-    return "未滿五年";
-  }
+  if (elapsed !== null && elapsed < yearsNeeded) return "";
   return performance?.note || "來源未有足夠歷史價格";
 };
 
-const returnValueMarkup = (label, value, missingLabel = "—") =>
-  `<span class="data-main">${label} <strong>${Number.isFinite(value) ? `${value.toFixed(2)}%` : missingLabel}</strong></span>`;
+const returnValueMarkup = (value, missingLabel = "") => {
+  if (Number.isFinite(value)) return `<span class="data-main"><strong>${value.toFixed(2)}%</strong></span>`;
+  return missingLabel ? `<span class="data-main"><strong>${missingLabel}</strong></span>` : "";
+};
 
 const sortValue = (etf, key, marketData, performanceData) => {
   if (key === "ter") return Number.isFinite(etf.ter) ? etf.ter : null;
@@ -428,9 +416,9 @@ const renderComparison = (etfs, marketData, performanceData) => {
     ["Bid / ask 及差價", (etf) => quoteMarkup(marketData.quotes?.[etf.ticker], marketData.updatedAt)],
     ["複製方式", (etf) => replicationMarkup(etf)],
     ["因子曝險", (etf) => factorMarkup(etf)],
-    ["1年年化", (etf) => returnValueMarkup("1年", performanceData.returns?.[etf.ticker]?.oneYear, missingReturnLabel(1, etf, performanceData.returns?.[etf.ticker]))],
-    ["3年年化", (etf) => returnValueMarkup("3年", performanceData.returns?.[etf.ticker]?.threeYear, missingReturnLabel(3, etf, performanceData.returns?.[etf.ticker]))],
-    ["5年年化", (etf) => returnValueMarkup("5年", performanceData.returns?.[etf.ticker]?.fiveYear, missingReturnLabel(5, etf, performanceData.returns?.[etf.ticker]))],
+    ["1年年化", (etf) => returnValueMarkup(performanceData.returns?.[etf.ticker]?.oneYear, missingReturnLabel(1, etf, performanceData.returns?.[etf.ticker]))],
+    ["3年年化", (etf) => returnValueMarkup(performanceData.returns?.[etf.ticker]?.threeYear, missingReturnLabel(3, etf, performanceData.returns?.[etf.ticker]))],
+    ["5年年化", (etf) => returnValueMarkup(performanceData.returns?.[etf.ticker]?.fiveYear, missingReturnLabel(5, etf, performanceData.returns?.[etf.ticker]))],
     ["追蹤/基準誤差", (etf) => trackingMarkup(etf)],
   ];
   if (showDuration) metrics.push(["有效存續期", (etf) => durationMarkup(etf)]);
@@ -504,7 +492,7 @@ const renderRows = (etfs, marketData, performanceData = {}) => {
         <div><dt>TER</dt><dd>${terMarkup(etf)}</dd></div>
         <div><dt>資產規模</dt><dd>${aumMarkup(etf, fxRates)}</dd></div>
         <div><dt>差價</dt><dd>${spreadFaceMarkup(quote)}</dd></div>
-        <div><dt>1年年化</dt><dd>${returnValueMarkup("1年", performance?.oneYear, missingReturnLabel(1, etf, performance))}</dd></div>
+        <div><dt>1年年化</dt><dd>${returnValueMarkup(performance?.oneYear, missingReturnLabel(1, etf, performance))}</dd></div>
       </dl>
       <details class="etf-card-more">
         <summary>更多資料</summary>
@@ -520,8 +508,8 @@ const renderRows = (etfs, marketData, performanceData = {}) => {
           <div><dt>複製方式</dt><dd>${replicationMarkup(etf)}</dd></div>
           <div><dt>因子曝險</dt><dd>${factorMarkup(etf)}</dd></div>
           <div><dt>成立日期</dt><dd><span class="data-main">${displayValue(inception, "待核實")}</span>${etf.inceptionDateLabel ? `<span class="data-sub">${etf.inceptionDateLabel}</span>` : ""}</dd></div>
-          <div><dt>3年年化</dt><dd>${returnValueMarkup("3年", performance?.threeYear, missingReturnLabel(3, etf, performance))}</dd></div>
-          <div><dt>5年年化</dt><dd>${returnValueMarkup("5年", performance?.fiveYear, missingReturnLabel(5, etf, performance))}</dd></div>
+          <div><dt>3年年化</dt><dd>${returnValueMarkup(performance?.threeYear, missingReturnLabel(3, etf, performance))}</dd></div>
+          <div><dt>5年年化</dt><dd>${returnValueMarkup(performance?.fiveYear, missingReturnLabel(5, etf, performance))}</dd></div>
           <div><dt>追蹤/基準誤差</dt><dd>${trackingMarkup(etf)}</dd></div>
           <div><dt>來源</dt><dd>${performanceSource}<a class="fund-meta" href="${etf.factsheetUrl || etf.sourceUrl}" target="_blank" rel="noreferrer">${etf.factsheetLabel || "官方 factsheet"} · ${etf.factsheetAsOf || "日期待核實"} ↗</a>${etf.verificationNote ? `<span class="fund-meta verification-warning">${etf.verificationNote}</span>` : ""}</dd></div>
         </dl>
@@ -550,9 +538,9 @@ const renderRows = (etfs, marketData, performanceData = {}) => {
       <td class="factor-cell">${factorMarkup(etf)}</td>
       <td class="cost-cell">${terMarkup(etf)}</td>
       <td class="date-cell"><span class="data-main">${displayValue(inception, "待核實")}</span>${etf.inceptionDateLabel ? `<span class="data-sub">${etf.inceptionDateLabel}</span>` : ""}</td>
-      <td class="returns-cell">${returnValueMarkup("1年", performance?.oneYear, missingReturnLabel(1, etf, performance))}${performanceSource}</td>
-      <td class="returns-cell">${returnValueMarkup("3年", performance?.threeYear, missingReturnLabel(3, etf, performance))}</td>
-      <td class="returns-cell">${returnValueMarkup("5年", performance?.fiveYear, missingReturnLabel(5, etf, performance))}</td>
+      <td class="returns-cell">${returnValueMarkup(performance?.oneYear, missingReturnLabel(1, etf, performance))}${performanceSource}</td>
+      <td class="returns-cell">${returnValueMarkup(performance?.threeYear, missingReturnLabel(3, etf, performance))}</td>
+      <td class="returns-cell">${returnValueMarkup(performance?.fiveYear, missingReturnLabel(5, etf, performance))}</td>
       <td class="tracking-cell">${trackingMarkup(etf)}</td>
     </tr>`;
   }).join("");
