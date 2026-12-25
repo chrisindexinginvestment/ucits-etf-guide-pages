@@ -124,7 +124,7 @@ test("IWRL is the first row, with the accumulating swap share class and a partia
   assert.equal(etfs.filter((item) => item.isin === "IE0000ZUYO74").length, 1);
   assert.equal(etfs.some((item) => item.isin === "IE000AXZGHD3" || item.ticker === "IWLR"), false);
   assert.equal(performanceData.returns.IWRL.symbol, "IWRL.L");
-  assert.equal(performanceData.returns.IWRL.asOf, "2026-12-01");
+  assert.equal(performanceData.returns.IWRL.asOf, "2026-12-24");
   assert.equal(performanceData.returns.IWRL.oneYear, null);
   assert.equal(performanceData.returns.IWRL.threeYear, null);
   assert.equal(performanceData.returns.IWRL.fiveYear, null);
@@ -150,7 +150,7 @@ test("IWRL is the first row, with the accumulating swap share class and a partia
   assert.match(rows, /2026年11月20日/);
   assert.match(rows, /合成複製（掉期）/);
   assert.match(rows, /SWAP 式/);
-  assert.match(rows, /1年 <strong>—<\/strong>/);
+  assert.match(rows, /1年 <strong>未滿一年<\/strong>/);
   api.renderRows([etf], marketData, performanceData);
   const row = document.querySelector("#etf-rows").innerHTML;
   assert.match(row, /2026年11月20日/);
@@ -188,8 +188,12 @@ test("annualized returns have a dated Yahoo source for every listed fund", () =>
     }
   }
   assert.equal(performanceData.returns["AVEM.L"].threeYear, null);
-  assert.equal(performanceData.returns.AVGC.oneYear, 19.6);
-  assert.equal(performanceData.returns.DTLA.fiveYear, -7.52);
+  assert.equal(performanceData.returns.AVGC.oneYear, 9.55);
+  assert.equal(performanceData.returns.DTLA.fiveYear, -8.25);
+  assert.equal(performanceData.returns.ESAN.oneYear, 17.96);
+  assert.equal(performanceData.returns.AGAC.symbol, "AGAC.AS");
+  assert.equal(performanceData.returns.AGAC.oneYear, -2.6);
+  assert.equal(performanceData.source, "Yahoo Finance");
 });
 
 test("missing disclosures and the older LVWC factsheet remain explicit", () => {
@@ -311,7 +315,7 @@ test("comparison table has 18 aligned columns including ISIN, domicile and no pe
     assert.equal((row[1].match(/<td(?:\s|>)/g) || []).length, 18);
   }
   assert.doesNotMatch(rows, /rating|待評分|個人評分/);
-  assert.match(rows, /1年 <strong>19\.60%<\/strong>/);
+  assert.match(rows, /1年 <strong>9\.55%<\/strong>/);
   assert.match(rows, /Yahoo Finance/);
 });
 
@@ -511,11 +515,11 @@ test("sortable columns cycle high-to-low, low-to-high, then the default order", 
   click("#sort-one-year");
   assert.equal(document.querySelector("#sort-ter").getAttribute("aria-sort"), "none");
   assert.equal(document.querySelector("#sort-one-year").getAttribute("aria-sort"), "descending");
-  assert.deepEqual(tickers().slice(-4), ["IWRL", "VALU", "ESAN", "AGAC"]);
+  assert.deepEqual(tickers().slice(-2), ["IWRL", "VALU"]);
   click("#sort-one-year");
   assert.equal(document.querySelector("#sort-one-year").getAttribute("aria-sort"), "ascending");
-  assert.deepEqual(tickers().slice(-4), ["IWRL", "VALU", "ESAN", "AGAC"]);
-  const ascendingReturns = tickers().slice(0, -4).map((ticker) => performanceData.returns[ticker].oneYear);
+  assert.deepEqual(tickers().slice(-2), ["IWRL", "VALU"]);
+  const ascendingReturns = tickers().slice(0, -2).map((ticker) => performanceData.returns[ticker].oneYear);
   assert.ok(ascendingReturns.every((value, index) => index === 0 || value >= ascendingReturns[index - 1]));
 
   click("#sort-aum");
@@ -612,19 +616,27 @@ test("spread, liquidity, issuer and income filters are computed from the data an
   assert.equal(rowTickers(document.querySelector("#etf-rows").innerHTML)[0], "IWRL");
 });
 
-test("header links to example portfolios between the field guide and sources", () => {
+test("header links follow the order a reader meets the sections", () => {
   assert.match(html, /<title>基斯的理財投資筆記｜UCITS ETF 比較<\/title>/);
   assert.match(html, /<a class="brand" href="#top" aria-label="基斯的理財投資筆記首頁">[\s\S]*?<span>基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES<\/span><\/span>/);
   const navigation = html.match(/<nav aria-label="主導覽">([\s\S]*?)<\/nav>/)[1];
   const links = [...navigation.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)]
     .map(([, href, label]) => ({ href, label }));
-  const readingGuideIndex = links.findIndex((link) => link.href === "#method");
-  assert.deepEqual(links[readingGuideIndex + 1], { href: "#allocation", label: "範例組合" });
-  assert.equal(links[readingGuideIndex + 2].href, "#sources");
-  assert.deepEqual(links.slice(readingGuideIndex + 3), [
+  assert.deepEqual(links, [
+    { href: "#compare", label: "ETF 比較" },
+    { href: "#allocation", label: "範例組合" },
+    { href: "#method", label: "閱讀指引" },
+    { href: "#sources", label: "資料來源" },
     { href: "./backtest.html", label: "全球分散回測" },
     { href: "./annuity.html", label: "自製年金" },
   ]);
+  assert.ok(html.indexOf('id="compare"') < html.indexOf('id="allocation"'));
+  assert.ok(html.indexOf('id="allocation"') < html.indexOf('id="method"'));
+  assert.ok(html.indexOf('id="method"') < html.indexOf('id="sources"'));
+  assert.match(html, /基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES<\/span>/);
+  assert.doesNotMatch(html, /UCITS ETF 指數投資指南/);
+  assert.match(html, /數據來自基金官網以及justETF.com/);
+  assert.doesNotMatch(html, /來至/);
 });
 
 test("domicile comes from a recorded source and is not filled from the ISIN prefix", async () => {
@@ -632,15 +644,15 @@ test("domicile comes from a recorded source and is not filled from the ISIN pref
   assert.equal(etfs.filter((etf) => !etf.domicileVerified).length, 0);
   assert.equal(byTicker("LVWC").domicile, "法國");
   assert.equal(byTicker("LEMA").domicile, "盧森堡");
-  assert.match(byTicker("LVWC").domicileNote, /French law/);
-  assert.match(byTicker("LEMA").domicileNote, /Luxembourg/);
-  assert.equal(etfs.some((etf) => /不以 ISIN 字首|資料檔|下載端點|404|invent|keyFundFacts/.test(`${etf.domicileNote || ""} ${etf.verificationNote || ""}`)), false);
+  assert.match(byTicker("LVWC").domicileNote, /法國法律/);
+  assert.match(byTicker("LEMA").domicileNote, /盧森堡/);
+  assert.equal(etfs.some((etf) => /不以 ISIN 字首|資料檔|下載端點|404|invent|keyFundFacts|Domicile|DOMICILE|Fund structure/.test(`${etf.domicileNote || ""} ${etf.verificationNote || ""}`)), false);
   assert.equal(byTicker("IWRL").domicile, "愛爾蘭");
-  assert.match(byTicker("IWRL").domicileNote, /官方產品頁寫明 Domicile Ireland/);
+  assert.match(byTicker("IWRL").domicileNote, /官方產品頁寫明註冊地是愛爾蘭/);
   assert.match(byTicker("IWRL").verificationNote, /尚未找到獨立 factsheet PDF，所以用產品頁/);
-  assert.match(byTicker("DTLA").domicileNote, /較早的 factsheet 連結打不開/);
-  assert.match(byTicker("JPGL").domicileNote, /authorised in Ireland/);
-  assert.match(byTicker("BB3M").domicileNote, /authorised in Ireland/);
+  assert.match(byTicker("DTLA").domicileNote, /較早的資料連結打不開/);
+  assert.match(byTicker("JPGL").domicileNote, /愛爾蘭註冊成立/);
+  assert.match(byTicker("BB3M").domicileNote, /愛爾蘭註冊成立/);
   assert.match(byTicker("JPGL").domicileSource, /KIID/);
   assert.match(byTicker("BB3M").domicileSource, /KIID/);
   assert.equal(byTicker("AVEM.L").isin.startsWith("IE"), true);
@@ -657,18 +669,33 @@ test("domicile comes from a recorded source and is not filled from the ISIN pref
 });
 
 test("allocation and rebalance use snapshot inputs without inventing HKD", async () => {
-  const { api } = await createApp();
-  assert.equal(api.resolveHkdPerUsd(marketData.fxRates), null);
-  const blocked = api.allocationEstimate({
+  const { api, document } = await createApp();
+  const fx = api.resolveHkdPerUsd(marketData.fxRates);
+  assert.equal(fx.source, "歐洲中央銀行");
+  assert.equal(fx.asOf, "2026-12-24");
+  assert.equal(Number(fx.hkdPerUsd.toFixed(4)), 7.8378);
+  const valuedDefault = api.allocationEstimate({
     amountHkd: 100000,
     legs: [{ ticker: "VALU", weight: 80 }, { ticker: "CBU0", weight: 20 }],
     quotes: marketData.quotes,
     fxRates: marketData.fxRates,
   });
+  assert.equal(valuedDefault.convertible, true);
+  assert.equal(valuedDefault.lines[0].budgetHkd, 80000);
+  assert.ok(valuedDefault.lines[0].shares > 0);
+  assert.ok(valuedDefault.leftoverHkd >= 0);
+  assert.match(document.querySelector("#alloc-result").innerHTML, /歐洲中央銀行/);
+  assert.match(document.querySelector("#alloc-result").innerHTML, /2026年12月24日/);
+  assert.doesNotMatch(document.querySelector("#alloc-result").innerHTML, /沒有港元匯率/);
+
+  const blocked = api.allocationEstimate({
+    amountHkd: 100000,
+    legs: [{ ticker: "VALU", weight: 80 }, { ticker: "CBU0", weight: 20 }],
+    quotes: marketData.quotes,
+    fxRates: { USD: { mid: 1 } },
+  });
   assert.equal(blocked.convertible, false);
-  assert.equal(blocked.lines[0].budgetHkd, 80000);
   assert.equal(blocked.lines[0].shares, null);
-  assert.equal(blocked.leftoverHkd, null);
 
   const rate = 7.8;
   const ask = marketData.quotes.VALU.ask;

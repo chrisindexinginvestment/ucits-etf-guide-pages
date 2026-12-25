@@ -8,7 +8,9 @@
   "partialUpdatedAt": "2026-12-01T12:43:00+00:00",
   "partialMarketDataType": 3,
   "partialMarketDataTypeLabel": "延遲報價",
-  "partialTickers": ["IWRL"],
+  "partialTickers": [
+    "IWRL"
+  ],
   "fxRates": {
     "USD": {
       "bid": 1.0,
@@ -26,6 +28,14 @@
       "ask": 1.34661,
       "mid": 1.3465950000000002,
       "marketDataType": 1
+    },
+    "USDHKD": {
+      "mid": 7.83777466105657,
+      "source": "歐洲中央銀行",
+      "asOf": "2026-12-24",
+      "method": "ECB euro reference rates: HKD per EUR divided by USD per EUR",
+      "eurHkd": 8.3825,
+      "eurUsd": 1.0695
     }
   },
   "fxErrors": {},
@@ -1212,8 +1222,8 @@
       "bid": 3.8525,
       "ask": 3.859,
       "spread": 0.0065,
-      "spreadPct": 0.16857965324619075,
-      "spreadBps": 16.857965324619075,
+      "spreadPct": 0.16857965324619076,
+      "spreadBps": 16.857965324619077,
       "bidSize": 1368.0,
       "askSize": 1368.0,
       "currency": "GBP",
@@ -1233,5 +1243,8 @@
       "updatedAt": "2026-12-01T12:43:00+00:00"
     }
   },
-  "errors": {}
+  "errors": {},
+  "hkdFxUpdatedAt": "2026-12-24",
+  "hkdFxRateSource": "European Central Bank euro reference rates",
+  "hkdFxSourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
 }

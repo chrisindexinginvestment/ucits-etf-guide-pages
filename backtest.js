@@ -26,7 +26,8 @@ const renderBacktest = async () => {
       { name: "美國以外", color: "#8eb83f", values: chart.ex },
       { name: "已發展市場小型價值", color: "#88591c", values: wealth.sv },
     ];
-    document.querySelector("#cumulative-chart").innerHTML = `${svgLineChart({ series: cumulativeSeries, yDigits: 1 })}${legend(cumulativeSeries)}
+    const yearLabels = (drawdown.m || []).map((month) => String(month).slice(0, 4));
+    document.querySelector("#cumulative-chart").innerHTML = `${svgLineChart({ series: cumulativeSeries, yDigits: 1, xLabels: yearLabels })}${legend(cumulativeSeries)}
       <p class="research-note">終點：美國 ${formatGrouped(chart.us.at(-1), 1)}，美國以外 ${formatGrouped(chart.ex.at(-1), 1)}。小型價值到 ${wealth.m[wealth.sv.findLastIndex((value) => value != null)]} 是 ${formatGrouped(wealth.sv.findLast((value) => value != null), 2)} 美元。</p>`;
     const ending = recovery.ending_wealth;
     document.querySelector("#wealth-note").textContent = `若由 ${ending.from} 的 1 美元算到 ${ending.to}：小型價值 ${formatGrouped(ending.sv_1usd_became, 2)} 美元（年化 ${formatRatioPercent(ending.sv_annualized)}），美國 ${formatGrouped(ending.us_1usd_became, 2)}（年化 ${formatRatioPercent(ending.us_annualized)}），美國以外 ${formatGrouped(ending.ex_1usd_became, 2)}（年化 ${formatRatioPercent(ending.ex_annualized)}）。上面的線由 1974 年 12 月起計，起點不同。`;
@@ -55,7 +56,7 @@ const renderBacktest = async () => {
     ];
     const usEpisode = deepestEpisode(drawdownEpisodes(drawdown.m, drawdown.us));
     const exEpisode = deepestEpisode(drawdownEpisodes(drawdown.m, drawdown.ex));
-    document.querySelector("#drawdown-chart").innerHTML = `${svgLineChart({ series: drawdownSeries, yDigits: 0 })}${legend(drawdownSeries)}
+    document.querySelector("#drawdown-chart").innerHTML = `${svgLineChart({ series: drawdownSeries, yDigits: 0, xLabels: yearLabels })}${legend(drawdownSeries)}
       <p class="research-note">美國最深約 ${usEpisode ? usEpisode.depth : "—"} 個百分點，谷底在 ${usEpisode ? usEpisode.trough : "—"}。美國以外最深約 ${exEpisode ? exEpisode.depth : "—"} 個百分點，谷底在 ${exEpisode ? exEpisode.trough : "—"}。</p>`;
     document.querySelector("#sv-drawdown-table").innerHTML = (recovery.sv_own_drawdown_episodes_15pct || []).map((episode) => `<tr>
       <td>${episode.peak}</td>

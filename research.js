@@ -45,7 +45,7 @@ function deepestEpisode(episodes) {
   ), null);
 }
 
-function svgLineChart({ series, width = 760, height = 280, yDigits = 0 }) {
+function svgLineChart({ series, width = 760, height = 300, yDigits = 0, xLabels = [] }) {
   const finite = series.flatMap((item) => item.values.filter((value) => Number.isFinite(value)));
   if (!finite.length) return "";
   let min = Math.min(...finite);
@@ -58,9 +58,9 @@ function svgLineChart({ series, width = 760, height = 280, yDigits = 0 }) {
   const yMin = min - pad;
   const yMax = max + pad;
   const left = 72;
-  const right = 12;
+  const right = 16;
   const top = 14;
-  const bottom = 28;
+  const bottom = xLabels.length ? 42 : 28;
   const innerW = width - left - right;
   const innerH = height - top - bottom;
   const xOf = (index, count) => left + (count <= 1 ? 0 : (index / (count - 1)) * innerW);
@@ -86,5 +86,21 @@ function svgLineChart({ series, width = 760, height = 280, yDigits = 0 }) {
       `<polyline fill="none" stroke="${item.color}" stroke-width="1.7" points="${segment.join(" ")}" />`
     )).join("");
   }).join("");
-  return `<svg viewBox="0 0 ${width} ${height}" role="img">${grid}${lines}</svg>`;
+  const labelCount = xLabels.length;
+  const tickIndexes = [];
+  if (labelCount) {
+    const seen = new Set();
+    const step = Math.max(1, Math.round((labelCount - 1) / 6));
+    for (let index = 0; index < labelCount; index += step) {
+      tickIndexes.push(index);
+      seen.add(xLabels[index]);
+    }
+    if (tickIndexes.at(-1) !== labelCount - 1) tickIndexes.push(labelCount - 1);
+  }
+  const xAxis = tickIndexes.map((index) => {
+    const x = xOf(index, labelCount);
+    const anchor = index === 0 ? "start" : index === labelCount - 1 ? "end" : "middle";
+    return `<text x="${x.toFixed(1)}" y="${height - 14}" text-anchor="${anchor}" fill="#68736d" font-size="11">${xLabels[index]}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${width} ${height}" role="img">${grid}${lines}${xAxis}</svg>`;
 }

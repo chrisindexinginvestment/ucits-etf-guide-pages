@@ -4,10 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f7f4">
+    <meta name="description" content="比較美國、美國以外，以及 Fama-French 已發展市場小型價值的歷史累積表現與回撤。研究組合，不構成投資建議。">
     <title>基斯的理財投資筆記｜全球分散回測</title>
-    <link rel="stylesheet" href="./styles.css?v=20261216-notes">
-    <script src="./research.js?v=20261216-notes" defer></script>
-    <script src="./backtest.js?v=20261216-notes" defer></script>
+    <link rel="icon" href="./favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="stylesheet" href="./styles.css?v=20261225-review">
+    <script src="./research.js?v=20261225-review" defer></script>
+    <script src="./backtest.js?v=20261225-review" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -17,18 +20,22 @@
       </a>
       <nav aria-label="主導覽">
         <a href="./index.html#compare">ETF 比較</a>
-        <a href="./index.html#method">閱讀指引</a>
         <a href="./index.html#allocation">範例組合</a>
+        <a href="./index.html#method">閱讀指引</a>
         <a href="./index.html#sources">資料來源</a>
         <a href="./backtest.html" aria-current="page">全球分散回測</a>
         <a href="./annuity.html">自製年金</a>
       </nav>
+      <div class="header-social-links" aria-label="社交媒體聯絡方式">
+        <a href="https://www.threads.com/@chrisindexinginvestment" target="_blank" rel="noreferrer">Threads ↗</a>
+        <a href="https://www.instagram.com/chrisindexinginvestment/" target="_blank" rel="noreferrer">Instagram ↗</a>
+      </div>
     </header>
     <main>
       <section class="page-hero">
-        <p class="eyebrow">BACKTEST · NOT THE ETF TABLE</p>
+        <p class="eyebrow">歷史回測</p>
         <h1>美國、美國以外，以及已發展市場小型價值。</h1>
-        <p>三條線是美國、美國以外，以及 Fama-French 已發展市場小型價值。小型價值包括美國和其他已發展市場，不包括新興市場，由 1990 年 7 月開始。它是研究組合，未扣買賣差價、費用和稅，不能直接買。沒有數字的月份留空。美國和美國以外兩條線的指數名稱和貨幣，資料裡沒有寫。</p>
+        <p>三條線是美國、美國以外，以及 Fama-French 已發展市場小型價值。小型價值包括美國和其他已發展市場，不包括新興市場，由 1990 年 7 月開始。它是研究組合，未扣買賣差價、費用和稅，不能直接買。沒有數字的月份留空。</p>
         <p id="backtest-status">正在讀取研究結果…</p>
       </section>
       <section class="research section-shell">
