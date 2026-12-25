@@ -235,17 +235,19 @@ thead th:first-child { position: sticky; left: 0; z-index: 6; border-right: 1px 
   min-width: 320px;
   max-width: 320px;
 }
-.etf-table thead th:first-child::after,
-.etf-table .fund-cell::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: -24px;
-  bottom: 0;
-  width: 24px;
-  background: inherit;
-  pointer-events: none;
+.etf-table thead th:nth-child(2),
+.etf-table .isin-cell {
+  position: sticky;
+  left: 320px;
+  min-width: 145px;
+  border-right: 1px solid var(--line);
+  background: #fff;
 }
+.etf-table thead th:nth-child(2) {
+  z-index: 5;
+  background: #eff3ed;
+}
+.etf-table .isin-cell { z-index: 2; }
 .etf-table td:not(.fund-cell),
 .etf-table th:not(:first-child) {
   overflow: hidden;
@@ -254,15 +256,18 @@ th:first-child, td:first-child { padding-left: 19px; }
 td { padding: 17px 12px; border-top: 1px solid #edf0ed; vertical-align: middle; font-size: 13px; }
 tbody tr { transition: background-color .15s ease; }
 tbody tr:hover { background: #fbfcfa; }
-.fund-cell { position: sticky; left: 0; z-index: 3; min-width: 320px; border-right: 1px solid var(--line); background: #fff; box-shadow: 18px 0 0 0 #fff, 22px 0 12px -8px rgba(23, 36, 30, .22); }
-tbody tr:hover .fund-cell { background: #fbfcfa; box-shadow: 18px 0 0 0 #fbfcfa, 22px 0 12px -8px rgba(23, 36, 30, .22); }
+.fund-cell { position: sticky; left: 0; z-index: 3; min-width: 320px; border-right: 1px solid var(--line); background: #fff; box-shadow: 6px 0 8px -6px rgba(23, 36, 30, .18); }
+tbody tr:hover .fund-cell { background: #fbfcfa; box-shadow: 6px 0 8px -6px rgba(23, 36, 30, .18); }
+tbody tr:hover .isin-cell { background: #fbfcfa; }
 .fund-name { display: flex; align-items: center; gap: 10px; }
 .compare-check { display: inline-flex; flex: 0 0 auto; }
 .compare-toggle { width: 16px; height: 16px; margin: 0; accent-color: #536e3c; cursor: pointer; }
 tbody tr.is-compared { background: #f6faf3; }
-tbody tr.is-compared .fund-cell { background: #f6faf3; box-shadow: 18px 0 0 0 #f6faf3, 22px 0 12px -8px rgba(23, 36, 30, .22); }
+tbody tr.is-compared .fund-cell { background: #f6faf3; box-shadow: 6px 0 8px -6px rgba(23, 36, 30, .18); }
+tbody tr.is-compared .isin-cell { background: #f6faf3; }
 tbody tr.is-compared:hover, tbody tr.is-compared:hover .fund-cell { background: #eef5e8; }
-tbody tr.is-compared:hover .fund-cell { box-shadow: 18px 0 0 0 #eef5e8, 22px 0 12px -8px rgba(23, 36, 30, .22); }
+tbody tr.is-compared:hover .fund-cell { box-shadow: 6px 0 8px -6px rgba(23, 36, 30, .18); }
+tbody tr.is-compared:hover .isin-cell { background: #eef5e8; }
 .etf-table.is-compare-full .compare-toggle:not(:checked) { outline: 2px solid #e4be84; outline-offset: 1px; }
 .ticker-badge { display: grid; width: 38px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 3px; background: #edf3e6; color: #536e3c; font-family: var(--mono); font-size: 13px; }
 .fund-name strong { display: block; font-size: 13px; font-weight: 600; }
