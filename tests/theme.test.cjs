@@ -12,12 +12,12 @@ const pages = ["index.html", "annuity.html", "backtest.html"].map((name) => ({
 const themeScript = fs.readFileSync(path.join(root, "theme.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 
-test("every page keeps a named dark-mode control in the header", () => {
+test("every page keeps a named theme control and starts in dark mode", () => {
   for (const page of pages) {
-    assert.match(page.html, /<button class="theme-toggle" type="button" aria-pressed="false" aria-label="切換至深色模式">深色模式<\/button>/, page.name);
-    assert.match(page.html, /theme\.js\?v=20261225-dark/, page.name);
-    assert.match(page.html, /localStorage\.getItem\("ucits-etf-theme"\) === "dark"/, page.name);
-    assert.doesNotMatch(page.html, /data-theme="dark"/, page.name);
+    assert.match(page.html, /<html lang="zh-Hant" data-theme="dark">/, page.name);
+    assert.match(page.html, /<button class="theme-toggle" type="button" aria-pressed="true" aria-label="切換至淺色模式">淺色模式<\/button>/, page.name);
+    assert.match(page.html, /theme\.js\?v=20261225-dark-default/, page.name);
+    assert.match(page.html, /localStorage\.getItem\("ucits-etf-theme"\) === "light"/, page.name);
     const header = page.html.match(/<header class="site-header">([\s\S]*?)<\/header>/)[1];
     assert.ok(header.includes('class="theme-toggle"'), page.name);
     assert.ok(header.lastIndexOf("theme-toggle") > header.lastIndexOf("header-social-links"), page.name);
@@ -34,20 +34,20 @@ test("dark mode keeps the sticky fund-name and ISIN columns readable", () => {
 
 const createThemeRuntime = (stored) => {
   const store = new Map(stored ? [["ucits-etf-theme", stored]] : []);
-  const attributes = new Map();
+  const attributes = new Map([["data-theme", "dark"]]);
   const buttonAttributes = new Map([
-    ["aria-pressed", "false"],
-    ["aria-label", "切換至深色模式"],
+    ["aria-pressed", "true"],
+    ["aria-label", "切換至淺色模式"],
   ]);
   const button = {
-    textContent: "深色模式",
+    textContent: "淺色模式",
     handlers: {},
     setAttribute(name, value) { buttonAttributes.set(name, String(value)); },
     getAttribute(name) { return buttonAttributes.has(name) ? buttonAttributes.get(name) : null; },
     addEventListener(event, handler) { this.handlers[event] = handler; },
   };
   const themeColor = {
-    content: "#f5f7f4",
+    content: "#121814",
     setAttribute(name, value) { if (name === "content") this.content = value; },
   };
   const document = {
@@ -74,22 +74,30 @@ const createThemeRuntime = (stored) => {
   return { button, document, store, themeColor };
 };
 
-test("theme switch defaults to light, persists dark, and can return to light", () => {
+test("unsaved visits default to dark, and saved light or dark choices stay put", () => {
   const first = createThemeRuntime();
-  assert.equal(first.document.documentElement.getAttribute("data-theme"), null);
-  assert.equal(first.button.textContent, "深色模式");
-  first.button.handlers.click();
   assert.equal(first.document.documentElement.getAttribute("data-theme"), "dark");
-  assert.equal(first.store.get("ucits-etf-theme"), "dark");
-  assert.equal(first.button.getAttribute("aria-pressed"), "true");
-  assert.equal(first.button.getAttribute("aria-label"), "切換至淺色模式");
   assert.equal(first.button.textContent, "淺色模式");
-  assert.equal(first.themeColor.content, "#121814");
+  assert.equal(first.store.has("ucits-etf-theme"), false);
+  first.button.handlers.click();
+  assert.equal(first.document.documentElement.getAttribute("data-theme"), null);
+  assert.equal(first.store.get("ucits-etf-theme"), "light");
+  assert.equal(first.button.getAttribute("aria-pressed"), "false");
+  assert.equal(first.button.getAttribute("aria-label"), "切換至深色模式");
+  assert.equal(first.button.textContent, "深色模式");
+  assert.equal(first.themeColor.content, "#f5f7f4");
 
-  const restored = createThemeRuntime("dark");
-  assert.equal(restored.document.documentElement.getAttribute("data-theme"), "dark");
-  restored.button.handlers.click();
-  assert.equal(restored.document.documentElement.getAttribute("data-theme"), null);
-  assert.equal(restored.store.get("ucits-etf-theme"), "light");
-  assert.equal(restored.button.textContent, "深色模式");
+  const savedLight = createThemeRuntime("light");
+  assert.equal(savedLight.document.documentElement.getAttribute("data-theme"), null);
+  assert.equal(savedLight.button.textContent, "深色模式");
+  savedLight.button.handlers.click();
+  assert.equal(savedLight.document.documentElement.getAttribute("data-theme"), "dark");
+  assert.equal(savedLight.store.get("ucits-etf-theme"), "dark");
+
+  const savedDark = createThemeRuntime("dark");
+  assert.equal(savedDark.document.documentElement.getAttribute("data-theme"), "dark");
+  assert.equal(savedDark.button.textContent, "淺色模式");
+  savedDark.button.handlers.click();
+  assert.equal(savedDark.document.documentElement.getAttribute("data-theme"), null);
+  assert.equal(savedDark.store.get("ucits-etf-theme"), "light");
 });

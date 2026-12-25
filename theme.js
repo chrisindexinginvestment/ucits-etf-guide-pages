@@ -6,9 +6,9 @@
 
   const readStoredTheme = () => {
     try {
-      return localStorage.getItem(storageKey) === "dark" ? "dark" : "light";
+      return localStorage.getItem(storageKey) === "light" ? "light" : "dark";
     } catch (error) {
-      return "light";
+      return "dark";
     }
   };
 

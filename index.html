@@ -1,23 +1,26 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f7f4">
+    <meta name="theme-color" content="#121814">
     <meta name="description" content="比較全球股票及債券 UCITS ETF：1、3、5 年年化回報、基金規模、IB Gateway bid/ask spread、TER、債券有效存續期與資產配置範例。">
     <title>基斯的理財投資筆記｜UCITS ETF 比較</title>
     <link rel="icon" href="./favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <script>
       try {
-        if (localStorage.getItem("ucits-etf-theme") === "dark") {
+        if (localStorage.getItem("ucits-etf-theme") === "light") {
+          document.documentElement.removeAttribute("data-theme");
+          document.documentElement.style.colorScheme = "light";
+        } else {
           document.documentElement.setAttribute("data-theme", "dark");
           document.documentElement.style.colorScheme = "dark";
         }
       } catch (error) {}
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261225-dark">
-    <script src="./theme.js?v=20261225-dark" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261225-dark-default">
+    <script src="./theme.js?v=20261225-dark-default" defer></script>
     <script src="./app.js?v=20261225-review" defer></script>
   </head>
   <body>
@@ -39,7 +42,7 @@
         <a href="https://www.instagram.com/chrisindexinginvestment/" target="_blank" rel="noreferrer">Instagram ↗</a>
       </div>
       <a class="header-link" href="#compare">開始比較 <span aria-hidden="true">↘</span></a>
-      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="切換至深色模式">深色模式</button>
+      <button class="theme-toggle" type="button" aria-pressed="true" aria-label="切換至淺色模式">淺色模式</button>
     </header>
 
     <main id="top">
@@ -486,7 +489,7 @@
           <li><time datetime="2026-10-21">2026-10-21</time>：核對原有 46 個代號，並加入 AVEM.L、AVGC 及 DTLA。</li>
           <li><time datetime="2026-12-01">2026-12-01</time>：把 IWRL 加到清單頂端。</li>
           <li><time datetime="2026-12-16">2026-12-16</time>：加入最多 3 隻並列比較、欄位排序，以及差價、流動性、發行商和收益處理篩選。另加入註冊地、手機卡片、配置計算、再平衡清單、全球分散回測及自製年金頁。</li>
-          <li><time datetime="2026-12-25">2026-12-25</time>：更新 Yahoo Finance 年化回報，配置計算器改用歐洲中央銀行港元匯率。比較表加上可停留的欄名，並說明未滿年期的回報。同日亦把 50 隻基金的官方 factsheet 更新至 2026 年 11 月 30 日。頁首加上深色模式切換。</li>
+          <li><time datetime="2026-12-25">2026-12-25</time>：更新 Yahoo Finance 年化回報，配置計算器改用歐洲中央銀行港元匯率。比較表加上可停留的欄名，並說明未滿年期的回報。同日亦把 50 隻基金的官方 factsheet 更新至 2026 年 11 月 30 日。頁首加上深色模式切換，未選擇時預設以深色模式顯示。</li>
         </ul>
       </section>
 
