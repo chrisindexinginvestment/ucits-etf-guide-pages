@@ -8,9 +8,18 @@
     <title>基斯的理財投資筆記｜全球分散回測</title>
     <link rel="icon" href="./favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-    <link rel="stylesheet" href="./styles.css?v=20261225-review">
-    <script src="./research.js?v=20261225-review" defer></script>
-    <script src="./backtest.js?v=20261225-review" defer></script>
+    <script>
+      try {
+        if (localStorage.getItem("ucits-etf-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.style.colorScheme = "dark";
+        }
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261225-dark">
+    <script src="./theme.js?v=20261225-dark" defer></script>
+    <script src="./research.js?v=20261225-dark" defer></script>
+    <script src="./backtest.js?v=20261225-dark" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -30,6 +39,7 @@
         <a href="https://www.threads.com/@chrisindexinginvestment" target="_blank" rel="noreferrer">Threads ↗</a>
         <a href="https://www.instagram.com/chrisindexinginvestment/" target="_blank" rel="noreferrer">Instagram ↗</a>
       </div>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="切換至深色模式">深色模式</button>
     </header>
     <main>
       <section class="page-hero">
