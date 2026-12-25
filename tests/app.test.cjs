@@ -150,7 +150,8 @@ test("IWRL is the first row, with the accumulating swap share class and a partia
   assert.match(rows, /2026年11月20日/);
   assert.match(rows, /合成複製（掉期）/);
   assert.match(rows, /SWAP 式/);
-  assert.match(rows, /1年 <strong>未滿一年<\/strong>/);
+  assert.doesNotMatch(rows, /未滿一年|未滿三年|未滿五年/);
+  assert.match(rows, /Yahoo Finance/);
   api.renderRows([etf], marketData, performanceData);
   const row = document.querySelector("#etf-rows").innerHTML;
   assert.match(row, /2026年11月20日/);
@@ -210,6 +211,94 @@ test("missing disclosures and the LVWC source note remain explicit", () => {
   assert.match(byTicker("ESAN").trackingErrorNote, /單位/);
   assert.equal(byTicker("SPYL").trackingError, 0.02);
   assert.equal(byTicker("AVGS").trackingError, null);
+});
+
+test("Avantis funds show benchmark return gaps instead of tracking error", async () => {
+  const expected = {
+    AVGS: {
+      isin: "IE0003R87OG3",
+      name: "Avantis Global Small Cap Value UCITS ETF USD Acc",
+      benchmarkName: "MSCI World Small Cap Value Index",
+      oneYear: { fund: 18.37, benchmark: 11.74, diff: "+6.63" },
+      sinceInception: { fund: 16.85, benchmark: 12.91, diff: "+3.94" },
+    },
+    AVGC: {
+      isin: "IE000RJECXS5",
+      name: "Avantis Global Equity UCITS ETF USD Acc",
+      benchmarkName: "MSCI World IMI Index",
+      oneYear: { fund: 12.10, benchmark: 8.60, diff: "+3.50" },
+      sinceInception: { fund: 14.96, benchmark: 13.14, diff: "+1.82" },
+    },
+    "AVEM.L": {
+      isin: "IE000K975W13",
+      name: "Avantis Emerging Markets Equity UCITS ETF USD Acc",
+      benchmarkName: "MSCI Emerging Markets IMI Index",
+      oneYear: { fund: 10.89, benchmark: 12.20, diff: "-1.31" },
+      sinceInception: { fund: 18.97, benchmark: 18.12, diff: "+0.85" },
+    },
+  };
+  assert.deepEqual(etfs.filter((etf) => etf.issuer === "Avantis").map((etf) => etf.ticker), ["AVGS", "AVEM.L", "AVGC"]);
+  assert.equal(etfs.some((etf) => /America|Europe|Pacific/.test(etf.name) && etf.issuer === "Avantis"), false);
+  for (const [ticker, spec] of Object.entries(expected)) {
+    const etf = byTicker(ticker);
+    assert.equal(etf.isin, spec.isin, ticker);
+    assert.equal(etf.name, spec.name, ticker);
+    assert.equal(etf.shareClassCurrency, "USD", ticker);
+    assert.equal(etf.incomeTreatment, "Accumulation", ticker);
+    assert.equal(etf.trackingError, null, ticker);
+    assert.equal(etf.benchmarkComparison.benchmarkName, spec.benchmarkName, ticker);
+    assert.equal(etf.benchmarkComparison.asOf, "2026-11-30", ticker);
+    assert.deepEqual(etf.benchmarkComparison.oneYear, { fund: spec.oneYear.fund, benchmark: spec.oneYear.benchmark }, ticker);
+    assert.deepEqual(etf.benchmarkComparison.sinceInception, { fund: spec.sinceInception.fund, benchmark: spec.sinceInception.benchmark }, ticker);
+    assert.equal(performanceData.returns[ticker].threeYear, null, ticker);
+  }
+  assert.match(html, /追蹤\/基準誤差/);
+  assert.doesNotMatch(html, /<a class="header-term" href="#term-tracking-error">追蹤誤差<\/a>/);
+  assert.match(html, /不是統計追蹤誤差/);
+  assert.match(html, /成立至今年化回報減基準年化回報的差距/);
+  const { document, api } = await createApp();
+  api.renderRows([byTicker("AVGS"), byTicker("AVGC"), byTicker("AVEM.L"), byTicker("SPYL")], marketData, performanceData);
+  const rows = document.querySelector("#etf-rows").innerHTML;
+  const cards = document.querySelector("#etf-cards").innerHTML;
+  for (const htmlChunk of [rows, cards]) {
+    assert.match(htmlChunk, /\+3\.94%/);
+    assert.match(htmlChunk, /\+1\.82%/);
+    assert.match(htmlChunk, /\+0\.85%/);
+    assert.match(htmlChunk, /0\.02%/);
+    assert.doesNotMatch(htmlChunk, /1年 \+|成立至今|個百分點|（年化）|相對基準的回報差距|MSCI World Small Cap Value Index|MSCI World IMI Index|MSCI Emerging Markets IMI Index/);
+    assert.doesNotMatch(htmlChunk, /\+6\.63|\+3\.50|-1\.31/);
+    assert.doesNotMatch(htmlChunk, /未滿一年|未滿三年|未滿五年/);
+    assert.doesNotMatch(htmlChunk, /<dt>追蹤誤差<\/dt>/);
+  }
+  assert.match(cards, /<dt>追蹤\/基準誤差<\/dt>/);
+  api.toggleComparison("AVGS", true);
+  api.toggleComparison("SPYL", true);
+  api.renderRows(etfs, marketData, performanceData);
+  const comparison = document.querySelector("#comparison-body").innerHTML;
+  const comparisonCards = document.querySelector("#comparison-cards").innerHTML;
+  assert.match(comparison, /追蹤\/基準誤差/);
+  assert.match(comparison, /\+3\.94%/);
+  assert.match(comparison, /0\.02%/);
+  assert.doesNotMatch(comparison, /1年 \+|成立至今|個百分點|相對基準的回報差距|未滿三年|未滿五年|\+6\.63/);
+  assert.match(comparisonCards, /追蹤\/基準誤差/);
+  assert.match(comparisonCards, /\+3\.94%/);
+  assert.doesNotMatch(comparisonCards, /成立至今|\+6\.63/);
+});
+
+test("a missing return that is not due to fund age keeps its own note", async () => {
+  const { document, api } = await createApp();
+  const etf = { ...byTicker("SPYL"), inceptionDate: "2010-01-01" };
+  api.renderRows([etf], marketData, {
+    ...performanceData,
+    returns: {
+      ...performanceData.returns,
+      SPYL: { ...performanceData.returns.SPYL, fiveYear: null, note: "來源未有足夠歷史價格" },
+    },
+  });
+  const rows = document.querySelector("#etf-rows").innerHTML;
+  assert.match(rows, /來源未有足夠歷史價格/);
+  assert.doesNotMatch(rows, /5年 <strong>/);
+  assert.doesNotMatch(rows, /未滿五年/);
 });
 
 test("verified fund assets do not get confused with share-class assets", () => {
@@ -319,7 +408,10 @@ test("comparison table has 18 aligned columns including ISIN, domicile and no pe
     assert.equal((row[1].match(/<td(?:\s|>)/g) || []).length, 18);
   }
   assert.doesNotMatch(rows, /rating|待評分|個人評分/);
-  assert.match(rows, /1年 <strong>9\.55%<\/strong>/);
+  assert.match(rows, /<strong>9\.55%<\/strong>/);
+  assert.doesNotMatch(rows, /1年 <strong>/);
+  assert.doesNotMatch(rows, /3年 <strong>/);
+  assert.doesNotMatch(rows, /5年 <strong>/);
   assert.match(rows, /Yahoo Finance/);
 });
 

@@ -307,6 +307,8 @@ tbody tr.is-compared:hover .isin-cell { background: #eef5e8; }
 .factor-pill { display: inline-block; margin: 0 4px 4px 0; padding: 4px 6px; border-radius: 2px; background: #eff3ed; color: #56664f; font-size: 11px; white-space: nowrap; }
 .factor-cell .data-sub { white-space: normal; }
 .aum-cell, .cost-cell, .date-cell, .tracking-cell { min-width: 160px; max-width: 230px; }
+.tracking-cell { min-width: 190px; max-width: 260px; }
+.tracking-cell .data-main { white-space: normal; }
 .aum-cell .data-sub, .cost-cell .data-sub, .date-cell .data-sub, .tracking-cell .data-sub, .duration-cell .data-sub { white-space: normal; line-height: 1.5; }
 .duration-cell > .pending { display: block; max-width: 200px; line-height: 1.5; }
 .verification-warning { max-width: 260px; color: #88591c; }
