@@ -6,8 +6,10 @@
     <meta name="theme-color" content="#f5f7f4">
     <meta name="description" content="比較全球股票及債券 UCITS ETF：1、3、5 年年化回報、基金規模、IB Gateway bid/ask spread、TER、債券有效存續期與資產配置範例。">
     <title>基斯的理財投資筆記｜UCITS ETF 比較</title>
-    <link rel="stylesheet" href="./styles.css?v=20261216-notes">
-    <script src="./app.js?v=20261216-notes" defer></script>
+    <link rel="icon" href="./favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="stylesheet" href="./styles.css?v=20261225-review">
+    <script src="./app.js?v=20261225-review" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -17,8 +19,8 @@
       </a>
       <nav aria-label="主導覽">
         <a href="#compare">ETF 比較</a>
-        <a href="#method">閱讀指引</a>
         <a href="#allocation">範例組合</a>
+        <a href="#method">閱讀指引</a>
         <a href="#sources">資料來源</a>
         <a href="./backtest.html">全球分散回測</a>
         <a href="./annuity.html">自製年金</a>
@@ -34,7 +36,7 @@
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> GLOBAL MARKETS · UCITS</p>
-          <h1>全球投資，<br><em>由一隻 ETF 開始。</em></h1>
+          <h1>全球投資，<br><em class="hero-keep">由一隻 ETF 開始。</em></h1>
           <p class="hero-intro">用清楚、可核對的資料，認識全球股票及債券 UCITS ETF。按市場、成本、交易價差與基金特色，瀏覽可篩選的比較清單。</p>
           <a class="button button-dark" href="#compare">瀏覽 ETF 清單 <span aria-hidden="true">↓</span></a>
           <p class="hero-note">獨立整理 · 不構成投資建議</p>
@@ -95,22 +97,20 @@
               <p class="eyebrow">US-LISTED AND UCITS</p>
               <h2 id="us-ucits-title">美國上市 ETF 與 UCITS ETF</h2>
             </div>
-            <p>下面只用本頁已列出的 IRS、稅務局及 IBKR 來源，不構成稅務建議。例子是一隻美國上市國庫債券 ETF，對照本站的 UCITS 國庫債券 ETF（例如 CBU0 或 VDTA）；以及一隻美國上市全球股票 ETF，對照本站的 UCITS 全球股票 ETF（例如 VWRA 或 VALU）。</p>
+            <p>預扣稅、遺產稅和 IBKR 的基本說明見上面三張卡片。這裡只補美國上市 ETF 與 UCITS ETF 的分別。例子是一隻美國上市國庫債券 ETF，對照本站的 UCITS 國庫債券 ETF（例如 CBU0 或 VDTA）；以及一隻美國上市全球股票 ETF，對照本站的 UCITS 全球股票 ETF（例如 VWRA 或 VALU）。不構成稅務建議。</p>
           </div>
           <div class="hk-investor-cards">
             <article class="hk-investor-card">
               <h3>股息預扣稅</h3>
-              <p>美國來源股息向非美國人士支付時，通常以 30% 作為預扣基準，適用稅務協定可降低稅率。美國上市股票 ETF 的分派直接面對這個框架。部分愛爾蘭註冊 UCITS 持有美股時，基金層面或可按美愛稅務協定使用較低稅率（常見為 15%）；預扣稅由基金承擔並反映於資產淨值，並不代表投資者個人派息免稅。國庫債券 ETF 的收入分配可能屬於利息而非股息，本頁既有 IRS 摘錄沒有寫明該項待遇，標示待核實。</p>
+              <p>美國上市股票 ETF 的分派直接面對非美國人士的預扣框架。愛爾蘭註冊 UCITS 持有美股時，基金層面的稅率可能不同，細節見上卡。國庫債券 ETF 的收入分配可能屬於利息而非股息，本頁既有 IRS 摘錄沒有寫明該項待遇，標示待核實。</p>
               <div class="hk-source-links">
                 <a href="https://www.irs.gov/individuals/international-taxpayers/nra-withholding" target="_blank" rel="noreferrer">IRS：非居民預扣稅 ↗</a>
-                <a href="https://www.irs.gov/businesses/international-businesses/ireland-tax-treaty-documents" target="_blank" rel="noreferrer">美愛稅務協定 ↗</a>
               </div>
             </article>
             <article class="hk-investor-card">
               <h3>美國遺產稅</h3>
-              <p>香港已取消遺產稅（適用於 2006 年 2 月 11 日或之後的死亡個案）；但這不會自動排除美國遺產稅。美國 IRS 指出，非美國公民／居民的美國所在地資產可能需要申報；Form 706-NA 的一般申報門檻為 US$60,000，這不是簡單的免稅額。美國上市 ETF 與 UCITS ETF 的註冊地不同，基金註冊地會影響資產所在地分析，應按個人情況核實，不能單憑上市地或 ISIN 字首下結論。</p>
+              <p>美國上市 ETF 與 UCITS ETF 的註冊地不同，基金註冊地會影響資產所在地分析。香港已取消遺產稅，也不等於排除美國遺產稅，說明見上卡。不能單憑上市地或 ISIN 字首下結論，應按個人情況核實。</p>
               <div class="hk-source-links">
-                <a href="https://www.ird.gov.hk/eng/tax/edu.htm" target="_blank" rel="noreferrer">香港稅務局：取消遺產稅 ↗</a>
                 <a href="https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax-for-nonresidents-not-citizens-of-the-united-states" target="_blank" rel="noreferrer">IRS：非居民遺產稅 ↗</a>
               </div>
             </article>
@@ -120,7 +120,7 @@
             </article>
             <article class="hk-investor-card">
               <h3>IBKR 交易渠道</h3>
-              <p>香港投資者可在 IBKR 搜尋美國上市 ETF 和 UCITS ETF，並查看可用交易所及報價貨幣。能否交易特定基金，仍取決於帳戶所屬實體、交易權限、產品限制及當地規定。下單前請在 TWS 或 Client Portal 以代號或 ISIN 核對，本頁不保證某一代號已經開通。</p>
+              <p>IBKR 可搜尋美國上市 ETF 和 UCITS ETF。帳戶能否交易某一隻，仍要在平台核對，細節見上卡。本頁不保證某一代號已經開通。</p>
               <div class="hk-source-links">
                 <a href="https://www.interactivebrokers.com/en/trading/products-exchanges.php" target="_blank" rel="noreferrer">IBKR：交易所及產品 ↗</a>
               </div>
@@ -256,6 +256,7 @@
         </div>
 
         <div class="etf-cards" id="etf-cards" aria-label="ETF 卡片"></div>
+        <p class="table-scroll-hint">表格較寬，可左右捲動查看其餘欄位。向下捲動時，欄名和基金名稱會留在原位。</p>
         <div class="table-scroll" tabindex="0" aria-label="ETF 比較表，可左右捲動">
           <table class="etf-table" id="etf-table">
             <thead>
@@ -287,10 +288,11 @@
         <div class="table-footnote">
           <span>* 債券 ETF 未披露有效存續期時，以官方 factsheet 的平均存續期顯示並加星號；兩者口徑不同，並非到期年限。</span>
           <span>註冊地只採用發行商 factsheet、產品頁或 KIID 的表述，不以 ISIN 字首推斷。未能核對的基金顯示待核實。</span>
-          <span>年化回報以 Yahoo Finance 調整後收市價計算，採用最新可用收市價及回溯年期前最近交易日；顯示 — 代表年期不足或來源沒有可用歷史價格。過往表現不代表未來回報。</span>
+          <span>年化回報以 Yahoo Finance 調整後收市價計算，採用最新可用收市價及回溯年期前最近交易日。成立未滿一年、三年或五年會直接寫明；來源沒有可用歷史價格時會另註。過往表現不代表未來回報。</span>
           <span><span class="live-indicator"></span> 完整報價快照日期：<strong id="quote-snapshot-date">尚未匯入 IB 報價</strong></span>
           <span>完整快照時間：<strong id="quote-updated">尚未匯入 IB 報價</strong></span>
-          <span>FX 匯率：<strong id="fx-source">來源未標示</strong> · <strong id="fx-updated">尚未更新</strong></span>
+          <span>IB FX 匯率：<strong id="fx-source">來源未標示</strong> · <strong id="fx-updated">尚未更新</strong></span>
+          <span>港元匯率：<strong id="hkd-fx">尚未取得港元匯率</strong></span>
         </div>
       </section>
 
@@ -339,7 +341,7 @@
           <article class="tool-card" id="allocation-calculator" aria-labelledby="alloc-tool-title">
             <p class="eyebrow">SHARE ESTIMATE</p>
             <h3 id="alloc-tool-title">配置計算器</h3>
-            <p>輸入港元金額，用快照賣價估算整數股，餘額留作現金。預設是上面兩個例子，也可以自己選 ETF 和權重。</p>
+            <p>輸入港元金額，用快照賣價和已標日期的港元匯率估算整數股，餘額留作現金。預設是上面兩個例子，也可以自己選 ETF 和權重。</p>
             <div class="tool-controls">
               <label>金額（港元）<input id="alloc-amount" type="number" min="0" step="1000" value="100000"></label>
               <div class="tool-presets">
@@ -474,16 +476,17 @@
           <li><time datetime="2026-10-21">2026-10-21</time>：核對原有 46 個代號，並加入 AVEM.L、AVGC 及 DTLA。</li>
           <li><time datetime="2026-12-01">2026-12-01</time>：把 IWRL 加到清單頂端。</li>
           <li><time datetime="2026-12-16">2026-12-16</time>：加入最多 3 隻並列比較、欄位排序，以及差價、流動性、發行商和收益處理篩選。另加入註冊地、手機卡片、配置計算、再平衡清單、全球分散回測及自製年金頁。</li>
+          <li><time datetime="2026-12-25">2026-12-25</time>：更新 Yahoo Finance 年化回報，配置計算器改用歐洲中央銀行港元匯率。比較表加上可停留的欄名，並說明未滿年期的回報。</li>
         </ul>
       </section>
 
       <section class="sources section-shell" id="sources">
         <div>
           <p class="eyebrow">DATA NOTES</p>
-          <h2>數據源來至基金官網以及justETF.com，<br>將不定期更新。</h2>
+          <h2>數據來自基金官網以及justETF.com，<br>將不定期更新。</h2>
         </div>
         <div class="source-copy">
-          <p>2026 年 10 月 21 日逐項核對原有 46 個上市代號的官方 factsheet，新增 AVEM.L、AVGC、DTLA 及 IWRL（ISIN IE0000ZUYO74）；每項均附來源連結。大部分原有文件截至 2026 年 9 月 30 日；LVWC 官網連結仍提供 2025 年 11 月 30 日文件，未能確認更新版本，已明確標示資料較舊。AVEM.L、AVGC 及 DTLA 未核實的 factsheet 日期及資產規模會標示待核實。IWRL 於 2026 年 12 月 1 日按官方 iShares 產品頁核對（尚未找到獨立 factsheet PDF，來源及 factsheet 連結均用產品頁）；整隻基金資產為 USD 2,515,903（截至 2026 年 11 月 30 日），份額類別成立日期為 2026 年 11 月 20 日，LSE、Euronext Amsterdam 及 Xetra 上市日期為 2026 年 11 月 30 日，未有可核實追蹤誤差。資產規模優先採用整隻基金數字；文件只列 AUM 而未分份額類別時會另行註明，不以份額類別規模冒充整隻基金規模。非美元規模按 IB FX 快照換算；美元原值不再換算。部分文件只公布四捨五入金額，已保留原始精度說明。IWRL 報價為 2026 年 12 月 1 日 LSE 英鎊延遲報價的部分更新，其餘標的仍沿用 2026 年 11 月 5 日完整快照及當時的全球匯率。</p>
+          <p>2026 年 10 月 21 日逐項核對原有 46 個上市代號的官方 factsheet，新增 AVEM.L、AVGC、DTLA 及 IWRL（ISIN IE0000ZUYO74）；每項均附來源連結。大部分原有文件截至 2026 年 9 月 30 日；LVWC 官網連結仍提供 2025 年 11 月 30 日文件，未能確認更新版本，已明確標示資料較舊。AVEM.L、AVGC 及 DTLA 未核實的 factsheet 日期及資產規模會標示待核實。IWRL 於 2026 年 12 月 1 日按官方 iShares 產品頁核對（尚未找到獨立 factsheet PDF，來源及 factsheet 連結均用產品頁）；整隻基金資產為 USD 2,515,903（截至 2026 年 11 月 30 日），份額類別成立日期為 2026 年 11 月 20 日，LSE、Euronext Amsterdam 及 Xetra 上市日期為 2026 年 11 月 30 日，未有可核實追蹤誤差。資產規模優先採用整隻基金數字；文件只列 AUM 而未分份額類別時會另行註明，不以份額類別規模冒充整隻基金規模。非美元規模按 IB FX 快照換算；美元原值不再換算。部分文件只公布四捨五入金額，已保留原始精度說明。IWRL 報價為 2026 年 12 月 1 日 LSE 英鎊延遲報價的部分更新，其餘標的仍沿用 2026 年 11 月 5 日完整快照及當時的 IB 匯率。這次未能重新取得 IB 買賣報價，因為公開來源沒有同一口徑的延遲 bid / ask。年化回報已於 2026 年 12 月 25 日按 Yahoo Finance 調整後收市價重算，多數截至 2026 年 12 月 24 日；德國上市基金截至 2026 年 12 月 23 日。AGAC 改用阿姆斯特丹上市的同一基金價格，因為原先的倫敦代號在 Yahoo Finance 沒有歷史價格。配置計算器的港元匯率來自歐洲中央銀行 2026 年 12 月 24 日參考匯率：1 美元兌 7.8378 港元，由歐元兌港元 8.3825 除以歐元兌美元 1.0695 得出。</p>
           <p>年度費用保留發行商原有口徑（TER、OCF、All-in fee 或經常性費用），各列標示名稱及日期，不能視為所有交易成本的總和。日期欄使用官方 factsheet 的份額類別成立／launch date，並非交易所上市日期；文件標籤有差異時會另註。追蹤誤差只填有明確期間及可核實百分比的數值，不以回報差距、波動率或預期追蹤誤差代替。ESAN 文件列 ex-post tracking error 0.04，但未明確標示單位，故百分比仍待核實。</p>
           <p>基金規模會因匯率換算日不同而變化；本網站同時顯示換算匯率時間。LVWC 是每日 2 倍槓桿 ETF，已特別標註，不應與普通未槓桿 ETF 直接比較。SWAP 式 ETF 會以掉期合約取得指數回報，承受交易對手及抵押品相關風險。</p>
           <p>因子欄以基金/指數方法描述預期曝險，並非基金回報的統計回歸結果。SMB、HML、RMW、CMA 分別為 Fama-French 五因子模型中的規模、價值、盈利能力及投資因子；動能（UMD）屬 Carhart 延伸因子，低波動亦非 FF3/FF5 標準因子。複製方式未有基金文件支持時會標示待核實，不會推測為 SWAP。債券欄優先顯示 effective duration；未披露時使用 average duration 並加 *，目前包括 VAGU、VDTA、VDST 及 BB3M。星號數字為平均存續期，不應當作有效存續期或到期年限；兩者皆無可核實數字時仍顯示待核實。iShares 文件另註明其他資料截至 2026 年 10 月 5 日，欄位日期按文件標示。</p>
@@ -504,7 +507,7 @@
     </section>
 
     <footer class="site-footer">
-      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">U</span><span>UCITS ETF 指數投資指南<span class="brand-subtitle">PERSONAL RESEARCH, SHARED CLEARLY</span></span></a>
+      <a class="brand footer-brand" href="#top"><img class="brand-avatar" src="./siri%20cartoon.jpg" alt=""><span>基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES</span></span></a>
       <p>資料只作教育及研究用途，不構成投資、稅務或法律建議。投資涉及風險，基金資料及報價可能延遲或有誤，請以基金公司及交易平台最新資訊為準。</p>
       <a class="back-top" href="#top">返回頁首 ↑</a>
     </footer>

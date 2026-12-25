@@ -27,7 +27,8 @@ const chartBlock = (chart, caption) => {
     { name: "第 10 百分位", color: "#8eb83f", values: chart.p10 },
     { name: "最差一組", color: "#88591c", values: chart.worst },
   ];
-  return `${svgLineChart({ series, yDigits: 0 })}
+  const xLabels = (chart.years || []).map((year) => `${year}年`);
+  return `${svgLineChart({ series, yDigits: 0, xLabels })}
     <p class="chart-legend">${series.map((item) => `<span><i style="background:${item.color}"></i>${item.name}</span>`).join("")}</p>
     <p class="research-note">${caption}最差由 ${chart.worst_start} 年開始。</p>`;
 };

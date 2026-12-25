@@ -108,6 +108,7 @@ a { color: inherit; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { margin-bottom: 19px; font-size: clamp(40px, 5.7vw, 70px); font-weight: 500; letter-spacing: -.065em; line-height: 1.12; }
 h1 em { color: #688544; font-style: normal; }
+.hero-keep { white-space: nowrap; }
 .hero-intro { max-width: 420px; margin-bottom: 26px; color: #58645d; font-size: 14px; line-height: 1.9; }
 .button { display: inline-flex; align-items: center; gap: 28px; padding: 13px 17px; border-radius: 3px; font-size: 12px; font-weight: 600; text-decoration: none; }
 .button-dark { color: white; background: var(--ink); }
@@ -208,7 +209,8 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.6vw, 46px); font-weight: 500; le
 .comparison-table .ticker-badge { width: auto; min-width: 48px; padding: 0 6px; }
 .compare-remove { display: block; margin: 6px auto 0; padding: 0; border: 0; background: transparent; color: #59655f; font: inherit; font-size: 11px; text-decoration: underline; cursor: pointer; }
 .compare-remove:hover { color: #355245; }
-.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.table-scroll-hint { display: none; margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+.table-scroll { overflow: auto; max-height: min(72vh, 860px); border: 1px solid var(--line); border-radius: 4px; background: #fff; }
 table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
 .etf-table { min-width: 2680px; }
 .header-term { display: inline-block; margin-left: 6px; color: #526a45; font-size: 10px; font-weight: 600; text-decoration: none; }
@@ -217,6 +219,7 @@ table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: l
 .domicile-cell .data-sub { white-space: normal; line-height: 1.5; }
 .mobile-sort, .etf-cards, .comparison-cards { display: none; }
 thead { background: #eff3ed; }
+.etf-table thead th { position: sticky; top: 0; z-index: 4; background: #eff3ed; }
 th { padding: 13px 12px; color: #68766c; font-size: 11px; font-weight: 600; white-space: nowrap; }
 .sort-button { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .sort-button:hover { color: #355245; }
@@ -225,19 +228,41 @@ th { padding: 13px 12px; color: #68766c; font-size: 11px; font-weight: 600; whit
 th[aria-sort="descending"] .sort-button, th[aria-sort="ascending"] .sort-button { color: #294739; }
 th[aria-sort="descending"] .sort-indicator::before { content: "↓"; color: #355245; }
 th[aria-sort="ascending"] .sort-indicator::before { content: "↑"; color: #355245; }
-thead th:first-child { position: sticky; left: 0; z-index: 3; border-right: 1px solid var(--line); background: #eff3ed; }
+thead th:first-child { position: sticky; left: 0; z-index: 6; border-right: 1px solid var(--line); background: #eff3ed; }
+.etf-table thead th:first-child,
+.etf-table .fund-cell {
+  width: 320px;
+  min-width: 320px;
+  max-width: 320px;
+}
+.etf-table thead th:first-child::after,
+.etf-table .fund-cell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -24px;
+  bottom: 0;
+  width: 24px;
+  background: inherit;
+  pointer-events: none;
+}
+.etf-table td:not(.fund-cell),
+.etf-table th:not(:first-child) {
+  overflow: hidden;
+}
 th:first-child, td:first-child { padding-left: 19px; }
 td { padding: 17px 12px; border-top: 1px solid #edf0ed; vertical-align: middle; font-size: 13px; }
 tbody tr { transition: background-color .15s ease; }
 tbody tr:hover { background: #fbfcfa; }
-.fund-cell { position: sticky; left: 0; z-index: 2; min-width: 280px; border-right: 1px solid var(--line); background: #fff; }
-tbody tr:hover .fund-cell { background: #fbfcfa; }
+.fund-cell { position: sticky; left: 0; z-index: 3; min-width: 320px; border-right: 1px solid var(--line); background: #fff; box-shadow: 18px 0 0 0 #fff, 22px 0 12px -8px rgba(23, 36, 30, .22); }
+tbody tr:hover .fund-cell { background: #fbfcfa; box-shadow: 18px 0 0 0 #fbfcfa, 22px 0 12px -8px rgba(23, 36, 30, .22); }
 .fund-name { display: flex; align-items: center; gap: 10px; }
 .compare-check { display: inline-flex; flex: 0 0 auto; }
 .compare-toggle { width: 16px; height: 16px; margin: 0; accent-color: #536e3c; cursor: pointer; }
 tbody tr.is-compared { background: #f6faf3; }
-tbody tr.is-compared .fund-cell { background: #f6faf3; }
+tbody tr.is-compared .fund-cell { background: #f6faf3; box-shadow: 18px 0 0 0 #f6faf3, 22px 0 12px -8px rgba(23, 36, 30, .22); }
 tbody tr.is-compared:hover, tbody tr.is-compared:hover .fund-cell { background: #eef5e8; }
+tbody tr.is-compared:hover .fund-cell { box-shadow: 18px 0 0 0 #eef5e8, 22px 0 12px -8px rgba(23, 36, 30, .22); }
 .etf-table.is-compare-full .compare-toggle:not(:checked) { outline: 2px solid #e4be84; outline-offset: 1px; }
 .ticker-badge { display: grid; width: 38px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 3px; background: #edf3e6; color: #536e3c; font-family: var(--mono); font-size: 13px; }
 .fund-name strong { display: block; font-size: 13px; font-weight: 600; }
@@ -252,6 +277,7 @@ tbody tr.is-compared:hover, tbody tr.is-compared:hover .fund-cell { background: 
 .returns-cell { min-width: 108px; }
 .returns-cell strong { font-weight: 600; }
 .returns-cell .data-sub { white-space: nowrap; }
+.returns-cell strong { white-space: normal; }
 .factor-pill { display: inline-block; margin: 0 4px 4px 0; padding: 4px 6px; border-radius: 2px; background: #eff3ed; color: #56664f; font-size: 11px; white-space: nowrap; }
 .factor-cell .data-sub { white-space: normal; }
 .aum-cell, .cost-cell, .date-cell, .tracking-cell { min-width: 160px; max-width: 230px; }
@@ -314,6 +340,9 @@ tbody tr.is-compared:hover, tbody tr.is-compared:hover .fund-cell { background: 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .mobile-break { display: none; }
 
+@media (min-width: 801px) {
+  .table-scroll-hint { display: block; }
+}
 @media (min-width: 801px) and (max-width: 1000px) {
   .site-header nav { gap: 18px; }
   .header-link { display: none; }
@@ -355,7 +384,7 @@ tbody tr.is-compared:hover, tbody tr.is-compared:hover .fund-cell { background: 
 }
 @media (max-width: 600px) {
   .source-links { grid-template-columns: 1fr; }
-  .site-header nav { display: flex; flex-basis: 100%; }
+  .site-header nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex-basis: 100%; gap: 8px 10px; }
   .site-header { height: auto; min-height: 68px; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
   .site-header .brand-subtitle { display: none; }
   .header-social-links { gap: 9px; font-size: 11px; }
@@ -364,7 +393,7 @@ tbody tr.is-compared:hover, tbody tr.is-compared:hover .fund-cell { background: 
   .hk-investor-cards { grid-template-columns: 1fr; }
   .hk-investor-card:last-child { grid-column: auto; }
   .hero { display: flex; min-height: 0; flex-direction: column; gap: 0; padding: 50px 7% 24px; }
-  h1 { font-size: 50px; }
+  h1 { font-size: clamp(30px, 8vw, 40px); letter-spacing: -.04em; }
   .hero-intro { max-width: 350px; font-size: 13px; }
   .hero-art { position: relative; top: auto; right: auto; left: auto; height: 245px; min-height: 245px; margin: -2px 0 0; transform: scale(.82); }
   .hero-bottom { flex-wrap: wrap; margin-top: 18px; font-size: 11px; }
@@ -420,6 +449,8 @@ tbody tr.is-compared:hover, tbody tr.is-compared:hover .fund-cell { background: 
 .page-hero { padding: 48px 8.5% 28px; background: #e9efe7; }
 .page-hero h1 { margin-bottom: 12px; font-size: clamp(32px, 4vw, 52px); }
 .page-hero p { max-width: 720px; color: #58645d; font-size: 14px; line-height: 1.8; }
+.page-facts { max-width: 720px; margin: 0 0 16px; padding-left: 18px; color: #58645d; font-size: 14px; line-height: 1.8; line-break: strict; }
+.page-facts li { margin: 0 0 8px; }
 .research { display: grid; gap: 28px; padding-top: 36px; padding-bottom: 64px; }
 .research-block h2 { margin-bottom: 8px; font-size: clamp(26px, 3vw, 36px); }
 .research-block p, .research-note { color: #647068; font-size: 13px; line-height: 1.8; }

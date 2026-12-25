@@ -240,8 +240,26 @@ const spreadFaceMarkup = (quote) => {
   return `<span class="data-main">${quote.spreadBps.toFixed(1)} bps</span>${pct}`;
 };
 
-const returnValueMarkup = (label, value) =>
-  `<span class="data-main">${label} <strong>${Number.isFinite(value) ? `${value.toFixed(2)}%` : "—"}</strong></span>`;
+const yearsBetween = (from, to) => {
+  if (!from || !to) return null;
+  const start = new Date(`${from}T00:00:00`);
+  const end = new Date(`${to}T00:00:00`);
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end < start) return null;
+  return (end.getTime() - start.getTime()) / (365.25 * 24 * 60 * 60 * 1000);
+};
+
+const missingReturnLabel = (yearsNeeded, etf, performance) => {
+  const elapsed = yearsBetween(etf?.inceptionDate, performance?.asOf);
+  if (elapsed !== null && elapsed < yearsNeeded) {
+    if (yearsNeeded === 1) return "未滿一年";
+    if (yearsNeeded === 3) return "未滿三年";
+    return "未滿五年";
+  }
+  return performance?.note || "來源未有足夠歷史價格";
+};
+
+const returnValueMarkup = (label, value, missingLabel = "—") =>
+  `<span class="data-main">${label} <strong>${Number.isFinite(value) ? `${value.toFixed(2)}%` : missingLabel}</strong></span>`;
 
 const sortValue = (etf, key, marketData, performanceData) => {
   if (key === "ter") return Number.isFinite(etf.ter) ? etf.ter : null;
@@ -386,9 +404,9 @@ const renderComparison = (etfs, marketData, performanceData) => {
     ["Bid / ask 及差價", (etf) => quoteMarkup(marketData.quotes?.[etf.ticker], marketData.updatedAt)],
     ["複製方式", (etf) => replicationMarkup(etf)],
     ["因子曝險", (etf) => factorMarkup(etf)],
-    ["1年年化", (etf) => returnValueMarkup("1年", performanceData.returns?.[etf.ticker]?.oneYear)],
-    ["3年年化", (etf) => returnValueMarkup("3年", performanceData.returns?.[etf.ticker]?.threeYear)],
-    ["5年年化", (etf) => returnValueMarkup("5年", performanceData.returns?.[etf.ticker]?.fiveYear)],
+    ["1年年化", (etf) => returnValueMarkup("1年", performanceData.returns?.[etf.ticker]?.oneYear, missingReturnLabel(1, etf, performanceData.returns?.[etf.ticker]))],
+    ["3年年化", (etf) => returnValueMarkup("3年", performanceData.returns?.[etf.ticker]?.threeYear, missingReturnLabel(3, etf, performanceData.returns?.[etf.ticker]))],
+    ["5年年化", (etf) => returnValueMarkup("5年", performanceData.returns?.[etf.ticker]?.fiveYear, missingReturnLabel(5, etf, performanceData.returns?.[etf.ticker]))],
     ["追蹤誤差", (etf) => trackingMarkup(etf)],
   ];
   if (showDuration) metrics.push(["有效存續期", (etf) => durationMarkup(etf)]);
@@ -462,7 +480,7 @@ const renderRows = (etfs, marketData, performanceData = {}) => {
         <div><dt>TER</dt><dd>${terMarkup(etf)}</dd></div>
         <div><dt>資產規模</dt><dd>${aumMarkup(etf, fxRates)}</dd></div>
         <div><dt>差價</dt><dd>${spreadFaceMarkup(quote)}</dd></div>
-        <div><dt>1年年化</dt><dd>${returnValueMarkup("1年", performance?.oneYear)}</dd></div>
+        <div><dt>1年年化</dt><dd>${returnValueMarkup("1年", performance?.oneYear, missingReturnLabel(1, etf, performance))}</dd></div>
       </dl>
       <details class="etf-card-more">
         <summary>更多資料</summary>
@@ -478,8 +496,8 @@ const renderRows = (etfs, marketData, performanceData = {}) => {
           <div><dt>複製方式</dt><dd>${replicationMarkup(etf)}</dd></div>
           <div><dt>因子曝險</dt><dd>${factorMarkup(etf)}</dd></div>
           <div><dt>成立日期</dt><dd><span class="data-main">${displayValue(inception, "待核實")}</span>${etf.inceptionDateLabel ? `<span class="data-sub">${etf.inceptionDateLabel}</span>` : ""}</dd></div>
-          <div><dt>3年年化</dt><dd>${returnValueMarkup("3年", performance?.threeYear)}</dd></div>
-          <div><dt>5年年化</dt><dd>${returnValueMarkup("5年", performance?.fiveYear)}</dd></div>
+          <div><dt>3年年化</dt><dd>${returnValueMarkup("3年", performance?.threeYear, missingReturnLabel(3, etf, performance))}</dd></div>
+          <div><dt>5年年化</dt><dd>${returnValueMarkup("5年", performance?.fiveYear, missingReturnLabel(5, etf, performance))}</dd></div>
           <div><dt>追蹤誤差</dt><dd>${trackingMarkup(etf)}</dd></div>
           <div><dt>來源</dt><dd>${performanceSource}<a class="fund-meta" href="${etf.factsheetUrl || etf.sourceUrl}" target="_blank" rel="noreferrer">${etf.factsheetLabel || "官方 factsheet"} · ${etf.factsheetAsOf || "日期待核實"} ↗</a>${etf.verificationNote ? `<span class="fund-meta verification-warning">${etf.verificationNote}</span>` : ""}</dd></div>
         </dl>
@@ -508,9 +526,9 @@ const renderRows = (etfs, marketData, performanceData = {}) => {
       <td class="factor-cell">${factorMarkup(etf)}</td>
       <td class="cost-cell">${terMarkup(etf)}</td>
       <td class="date-cell"><span class="data-main">${displayValue(inception, "待核實")}</span>${etf.inceptionDateLabel ? `<span class="data-sub">${etf.inceptionDateLabel}</span>` : ""}</td>
-      <td class="returns-cell">${returnValueMarkup("1年", performance?.oneYear)}${performanceSource}</td>
-      <td class="returns-cell">${returnValueMarkup("3年", performance?.threeYear)}</td>
-      <td class="returns-cell">${returnValueMarkup("5年", performance?.fiveYear)}</td>
+      <td class="returns-cell">${returnValueMarkup("1年", performance?.oneYear, missingReturnLabel(1, etf, performance))}${performanceSource}</td>
+      <td class="returns-cell">${returnValueMarkup("3年", performance?.threeYear, missingReturnLabel(3, etf, performance))}</td>
+      <td class="returns-cell">${returnValueMarkup("5年", performance?.fiveYear, missingReturnLabel(5, etf, performance))}</td>
       <td class="tracking-cell">${trackingMarkup(etf)}</td>
     </tr>`;
   }).join("");
@@ -565,14 +583,37 @@ const renderQuoteStatus = (marketData) => {
   if (fxDateElement) fxDateElement.textContent = fxTimestamp ? `${fxTimestamp}（香港時間）` : "尚未更新";
   const fxSourceElement = document.querySelector("#fx-source");
   if (fxSourceElement) fxSourceElement.textContent = marketData.fxRateSource || "來源未標示";
+  const hkdFxElement = document.querySelector("#hkd-fx");
+  if (hkdFxElement) {
+    const hkd = resolveHkdPerUsd(marketData.fxRates || {});
+    hkdFxElement.textContent = hkd
+      ? `1 美元 = ${hkd.hkdPerUsd.toFixed(4)} 港元 · ${hkd.source || hkd.method}${hkd.asOf ? ` · ${formatDate(hkd.asOf)}` : ""}`
+      : "尚未取得港元匯率";
+  }
   renderQuoteFilterNote(marketData);
 };
 
 const resolveHkdPerUsd = (fxRates = {}) => {
-  const usdHkd = fxRates.USDHKD?.mid ?? fxRates.USDHKD?.ask;
-  if (Number.isFinite(usdHkd) && usdHkd > 0) return { hkdPerUsd: usdHkd, method: "快照 USDHKD" };
-  const hkdUsd = fxRates.HKDUSD?.mid ?? fxRates.HKDUSD?.ask;
-  if (Number.isFinite(hkdUsd) && hkdUsd > 0) return { hkdPerUsd: 1 / hkdUsd, method: "1 ÷ 快照 HKDUSD" };
+  const usdHkdRate = fxRates.USDHKD || {};
+  const usdHkd = usdHkdRate.mid ?? usdHkdRate.ask;
+  if (Number.isFinite(usdHkd) && usdHkd > 0) {
+    return {
+      hkdPerUsd: usdHkd,
+      method: usdHkdRate.source || "美元兌港元匯率",
+      source: usdHkdRate.source || null,
+      asOf: usdHkdRate.asOf || null,
+    };
+  }
+  const hkdUsdRate = fxRates.HKDUSD || {};
+  const hkdUsd = hkdUsdRate.mid ?? hkdUsdRate.ask;
+  if (Number.isFinite(hkdUsd) && hkdUsd > 0) {
+    return {
+      hkdPerUsd: 1 / hkdUsd,
+      method: hkdUsdRate.source || "港元兌美元匯率",
+      source: hkdUsdRate.source || null,
+      asOf: hkdUsdRate.asOf || null,
+    };
+  }
   return null;
 };
 
@@ -692,7 +733,11 @@ const initTools = (etfs, marketData) => {
       fxRates: marketData.fxRates || {},
     });
     const blocked = !outcome.fx
-      ? `這次報價沒有港元匯率，只有美元、歐元兌美元和英鎊兌美元，不能把港元換成股數，也不會自己填一個匯率。`
+      ? `目前沒有可用的港元匯率，不能把港元換成股數，也不會自己填一個匯率。`
+      : "";
+    const fxDate = outcome.fx?.asOf ? formatDate(outcome.fx.asOf) : null;
+    const fxText = outcome.fx
+      ? `港元匯率：1 美元 = ${outcome.fx.hkdPerUsd.toFixed(4)} 港元。來源：${outcome.fx.source || outcome.fx.method}${fxDate ? `，${fxDate}` : ""}。`
       : "";
     const weightText = outcome.weightsOk
       ? ""
@@ -710,7 +755,7 @@ const initTools = (etfs, marketData) => {
     const leftover = outcome.leftoverHkd === null
       ? ""
       : `<p>未用現金（港元）：${formatMoney(outcome.leftoverHkd, "HKD", 2)}。股數用賣價向下取整。</p>`;
-    resultElement.innerHTML = `<p>${blocked || (outcome.fx ? `港元匯率：${outcome.fx.method} ${outcome.fx.hkdPerUsd}。` : "")}</p><p>${weightText}</p><ul>${lines}</ul>${leftover}<p class="tool-note">報價是快照賣價，不是即時可成交價；實際交易價格會不同。未計佣金。</p>`;
+    resultElement.innerHTML = `<p>${blocked || fxText}</p><p>${weightText}</p><ul>${lines}</ul>${leftover}<p class="tool-note">報價是快照賣價，不是即時可成交價；實際交易價格會不同。未計佣金。港元股數用上面的匯率換算，只供估算。</p>`;
   };
 
   const valueFromHolding = (row) => {
@@ -737,7 +782,7 @@ const initTools = (etfs, marketData) => {
     if (valued.some((item) => !item.priced.ok)) {
       const problems = valued.filter((item) => !item.priced.ok).map((item) => `${item.row.ticker}：${item.priced.reason}`).join("、");
       const missingNote = rebalanceMode.value === "units"
-        ? "用單位計算時，賣價乘快照匯率，得到美元。快照沒有港元匯率。"
+        ? "用單位計算時，賣價乘報價裡的兌美元匯率，得到美元。"
         : "請為每一列輸入同一種貨幣的現值。";
       rebalanceResult.innerHTML = `<p>${escapeHtml(problems)}。未能計算漂移。</p><p class="tool-note">這是清單，不會下單。${missingNote}</p>`;
       return;
@@ -753,7 +798,7 @@ const initTools = (etfs, marketData) => {
       return `<tr><td>${escapeHtml(row.ticker)}</td><td>${row.currentPct === null ? "—" : `${row.currentPct.toFixed(2)}%`}</td><td>${Number.isFinite(row.targetPct) ? `${row.targetPct.toFixed(2)}%` : "—"}</td><td>${row.driftPp === null ? "—" : `${row.driftPp > 0 ? "+" : ""}${row.driftPp.toFixed(2)} 個百分點`}</td><td>${signedAmount(row.trade, currency === "USD" ? "USD" : "")}</td><td>${flag}</td></tr>`;
     }).join("");
     const currencyNote = currency === "USD"
-      ? "用單位計算時，金額是美元。快照沒有港元匯率。"
+      ? "用單位計算時，金額是美元。"
       : "現值請用同一種貨幣，這裡不會換成港元。";
     rebalanceResult.innerHTML = `<p>目標權重合計 ${targetSum.toFixed(1)}%。</p>
       <div class="table-scroll"><table class="tool-table"><thead><tr><th>ETF</th><th>現時權重</th><th>目標權重</th><th>漂移</th><th>建議</th><th>門檻</th></tr></thead><tbody>${body}</tbody></table></div>

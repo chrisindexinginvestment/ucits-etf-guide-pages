@@ -36,8 +36,11 @@ test("small-value series keeps missing months empty", () => {
   assert.equal(periods.periods.find((period) => period.start === "2002-01").sv_pct_display, "+231.8%");
   const svg = context.svgLineChart({
     series: [{ name: "缺口", color: "#000", values: [1, 2, null, 4, 5] }],
+    xLabels: ["1974", "1975", "1976", "1977", "1978"],
   });
   assert.equal((svg.match(/<polyline /g) || []).length, 2);
+  assert.match(svg, />1974</);
+  assert.match(svg, />1978</);
 });
 
 test("annuity page uses the MSCI World 30-year study and hides internal names", () => {
@@ -109,6 +112,12 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.doesNotMatch(app, /data\/ 內的 JSON|檢查網頁的 data\/|fxRateToUsd 換成|快照 fxRates|乘該列 fxRateToUsd/);
   assert.match(backtest, /Fama-French 已發展市場小型價值/);
   assert.match(backtest, /不包括新興市場/);
+  assert.doesNotMatch(backtest, /資料裡沒有寫|BACKTEST · NOT THE ETF TABLE/);
+  assert.match(backtest, /name="description"/);
+  assert.match(annuity, /name="description"/);
+  assert.match(backtest, /https:\/\/www\.threads\.com\/@chrisindexinginvestment/);
+  assert.match(annuity, /https:\/\/www\.instagram\.com\/chrisindexinginvestment\//);
+  assert.match(annuity, /page-facts/);
   assert.doesNotMatch(index, /id="holding-cost"|持有成本估算/);
   assert.match(index, /id="allocation-calculator"/);
   assert.match(index, /id="rebalance-tool"/);
