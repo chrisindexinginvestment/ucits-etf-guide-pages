@@ -212,6 +212,80 @@ test("missing disclosures and the LVWC source note remain explicit", () => {
   assert.equal(byTicker("AVGS").trackingError, null);
 });
 
+test("Avantis funds show benchmark return gaps instead of tracking error", async () => {
+  const expected = {
+    AVGS: {
+      isin: "IE0003R87OG3",
+      name: "Avantis Global Small Cap Value UCITS ETF USD Acc",
+      benchmarkName: "MSCI World Small Cap Value Index",
+      oneYear: { fund: 18.37, benchmark: 11.74, diff: "+6.63" },
+      sinceInception: { fund: 16.85, benchmark: 12.91, diff: "+3.94" },
+    },
+    AVGC: {
+      isin: "IE000RJECXS5",
+      name: "Avantis Global Equity UCITS ETF USD Acc",
+      benchmarkName: "MSCI World IMI Index",
+      oneYear: { fund: 12.10, benchmark: 8.60, diff: "+3.50" },
+      sinceInception: { fund: 14.96, benchmark: 13.14, diff: "+1.82" },
+    },
+    "AVEM.L": {
+      isin: "IE000K975W13",
+      name: "Avantis Emerging Markets Equity UCITS ETF USD Acc",
+      benchmarkName: "MSCI Emerging Markets IMI Index",
+      oneYear: { fund: 10.89, benchmark: 12.20, diff: "-1.31" },
+      sinceInception: { fund: 18.97, benchmark: 18.12, diff: "+0.85" },
+    },
+  };
+  assert.deepEqual(etfs.filter((etf) => etf.issuer === "Avantis").map((etf) => etf.ticker), ["AVGS", "AVEM.L", "AVGC"]);
+  assert.equal(etfs.some((etf) => /America|Europe|Pacific/.test(etf.name) && etf.issuer === "Avantis"), false);
+  for (const [ticker, spec] of Object.entries(expected)) {
+    const etf = byTicker(ticker);
+    assert.equal(etf.isin, spec.isin, ticker);
+    assert.equal(etf.name, spec.name, ticker);
+    assert.equal(etf.shareClassCurrency, "USD", ticker);
+    assert.equal(etf.incomeTreatment, "Accumulation", ticker);
+    assert.equal(etf.trackingError, null, ticker);
+    assert.equal(etf.benchmarkComparison.benchmarkName, spec.benchmarkName, ticker);
+    assert.equal(etf.benchmarkComparison.asOf, "2026-11-30", ticker);
+    assert.deepEqual(etf.benchmarkComparison.oneYear, { fund: spec.oneYear.fund, benchmark: spec.oneYear.benchmark }, ticker);
+    assert.deepEqual(etf.benchmarkComparison.sinceInception, { fund: spec.sinceInception.fund, benchmark: spec.sinceInception.benchmark }, ticker);
+    assert.equal(performanceData.returns[ticker].threeYear, null, ticker);
+  }
+  assert.match(html, /追蹤\/基準誤差/);
+  assert.doesNotMatch(html, /<a class="header-term" href="#term-tracking-error">追蹤誤差<\/a>/);
+  assert.match(html, /不是統計追蹤誤差/);
+  const { document, api } = await createApp();
+  api.renderRows([byTicker("AVGS"), byTicker("AVGC"), byTicker("AVEM.L"), byTicker("SPYL")], marketData, performanceData);
+  const rows = document.querySelector("#etf-rows").innerHTML;
+  const cards = document.querySelector("#etf-cards").innerHTML;
+  for (const htmlChunk of [rows, cards]) {
+    assert.match(htmlChunk, /1年 \+6\.63 個百分點/);
+    assert.match(htmlChunk, /成立至今 \+3\.94 個百分點（年化）/);
+    assert.match(htmlChunk, /MSCI World Small Cap Value Index/);
+    assert.match(htmlChunk, /1年 \+3\.50 個百分點/);
+    assert.match(htmlChunk, /成立至今 \+1\.82 個百分點（年化）/);
+    assert.match(htmlChunk, /MSCI World IMI Index/);
+    assert.match(htmlChunk, /1年 -1\.31 個百分點/);
+    assert.match(htmlChunk, /成立至今 \+0\.85 個百分點（年化）/);
+    assert.match(htmlChunk, /截至 2026年11月30日/);
+    assert.match(htmlChunk, /MSCI Emerging Markets IMI Index/);
+    assert.match(htmlChunk, /相對基準的回報差距，並非統計追蹤誤差/);
+    assert.match(htmlChunk, /0\.02%/);
+    assert.doesNotMatch(htmlChunk, /<dt>追蹤誤差<\/dt>/);
+  }
+  assert.match(cards, /<dt>追蹤\/基準誤差<\/dt>/);
+  api.toggleComparison("AVGS", true);
+  api.toggleComparison("SPYL", true);
+  api.renderRows(etfs, marketData, performanceData);
+  const comparison = document.querySelector("#comparison-body").innerHTML;
+  const comparisonCards = document.querySelector("#comparison-cards").innerHTML;
+  assert.match(comparison, /追蹤\/基準誤差/);
+  assert.match(comparison, /1年 \+6\.63 個百分點/);
+  assert.match(comparison, /0\.02%/);
+  assert.match(comparisonCards, /追蹤\/基準誤差/);
+  assert.match(comparisonCards, /1年 \+6\.63 個百分點/);
+});
+
 test("verified fund assets do not get confused with share-class assets", () => {
   assert.equal(byTicker("SPYL").aumReportedM, 44357.3);
   assert.equal(byTicker("VWRA").aumReportedM, 90753);
