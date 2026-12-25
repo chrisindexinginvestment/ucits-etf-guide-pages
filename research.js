@@ -68,7 +68,7 @@ function svgLineChart({ series, width = 760, height = 300, yDigits = 0, xLabels 
   const ticks = [max, (min + max) / 2, min];
   const grid = ticks.map((tick) => {
     const y = yOf(tick);
-    return `<line x1="${left}" y1="${y.toFixed(1)}" x2="${width - right}" y2="${y.toFixed(1)}" stroke="#e1e6e0" /><text x="${left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#68736d" font-size="11">${formatGrouped(tick, yDigits)}</text>`;
+    return `<line x1="${left}" y1="${y.toFixed(1)}" x2="${width - right}" y2="${y.toFixed(1)}" stroke="var(--chart-grid)" /><text x="${left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--chart-label)" font-size="11">${formatGrouped(tick, yDigits)}</text>`;
   }).join("");
   const lines = series.map((item) => {
     const segments = [];
@@ -100,7 +100,7 @@ function svgLineChart({ series, width = 760, height = 300, yDigits = 0, xLabels 
   const xAxis = tickIndexes.map((index) => {
     const x = xOf(index, labelCount);
     const anchor = index === 0 ? "start" : index === labelCount - 1 ? "end" : "middle";
-    return `<text x="${x.toFixed(1)}" y="${height - 14}" text-anchor="${anchor}" fill="#68736d" font-size="11">${xLabels[index]}</text>`;
+    return `<text x="${x.toFixed(1)}" y="${height - 14}" text-anchor="${anchor}" fill="var(--chart-label)" font-size="11">${xLabels[index]}</text>`;
   }).join("");
   return `<svg viewBox="0 0 ${width} ${height}" role="img">${grid}${lines}${xAxis}</svg>`;
 }

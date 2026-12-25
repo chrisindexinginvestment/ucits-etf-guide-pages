@@ -22,9 +22,9 @@ const renderBacktest = async () => {
       throw new Error("小型價值月份與美國序列長度不一致");
     }
     const cumulativeSeries = [
-      { name: "美國", color: "#294739", values: chart.us },
-      { name: "美國以外", color: "#8eb83f", values: chart.ex },
-      { name: "已發展市場小型價值", color: "#88591c", values: wealth.sv },
+      { name: "美國", color: "var(--chart-a)", values: chart.us },
+      { name: "美國以外", color: "var(--chart-b)", values: chart.ex },
+      { name: "已發展市場小型價值", color: "var(--chart-c)", values: wealth.sv },
     ];
     const yearLabels = (drawdown.m || []).map((month) => String(month).slice(0, 4));
     document.querySelector("#cumulative-chart").innerHTML = `${svgLineChart({ series: cumulativeSeries, yDigits: 1, xLabels: yearLabels })}${legend(cumulativeSeries)}
@@ -50,9 +50,9 @@ const renderBacktest = async () => {
     document.querySelector("#periods-count").textContent = String((periods.periods || []).length);
 
     const drawdownSeries = [
-      { name: "美國", color: "#294739", values: drawdown.us },
-      { name: "美國以外", color: "#8eb83f", values: drawdown.ex },
-      { name: "已發展市場小型價值", color: "#88591c", values: smallDrawdown.sv },
+      { name: "美國", color: "var(--chart-a)", values: drawdown.us },
+      { name: "美國以外", color: "var(--chart-b)", values: drawdown.ex },
+      { name: "已發展市場小型價值", color: "var(--chart-c)", values: smallDrawdown.sv },
     ];
     const usEpisode = deepestEpisode(drawdownEpisodes(drawdown.m, drawdown.us));
     const exEpisode = deepestEpisode(drawdownEpisodes(drawdown.m, drawdown.ex));

@@ -23,9 +23,9 @@ const summaryRow = (label, row) => {
 
 const chartBlock = (chart, caption) => {
   const series = [
-    { name: "中位數", color: "#294739", values: chart.median },
-    { name: "第 10 百分位", color: "#8eb83f", values: chart.p10 },
-    { name: "最差一組", color: "#88591c", values: chart.worst },
+    { name: "中位數", color: "var(--chart-a)", values: chart.median },
+    { name: "第 10 百分位", color: "var(--chart-b)", values: chart.p10 },
+    { name: "最差一組", color: "var(--chart-c)", values: chart.worst },
   ];
   const xLabels = (chart.years || []).map((year) => `${year}年`);
   return `${svgLineChart({ series, yDigits: 0, xLabels })}
