@@ -85,6 +85,8 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /<a href="\.\/calculator\.html">月供計算器<\/a>/);
   assert.match(annuity, /<a href="\.\/fire.html">FIRE 計算器<\/a>/);
   assert.match(annuity, /<a href="\.\/coast-fire.html">Coast FIRE 計算器<\/a>/);
+  assert.match(annuity, /<a href="\.\/rebalance.html">再平衡計算器<\/a>/);
+  assert.match(annuity, /<a href="\.\/rent-buy.html">買樓 vs 租樓<\/a>/);
   assert.match(backtest, /<title>基斯的理財投資筆記｜全球分散回測<\/title>/);
   assert.match(backtest, /<h1>美國、美國以外，以及已發展市場小型價值。<\/h1>/);
   assert.match(backtest, /<a href="\.\/backtest\.html" aria-current="page">全球分散回測<\/a>/);
@@ -93,6 +95,8 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(backtest, /<a href="\.\/calculator\.html">月供計算器<\/a>/);
   assert.match(backtest, /<a href="\.\/fire.html">FIRE 計算器<\/a>/);
   assert.match(backtest, /<a href="\.\/coast-fire.html">Coast FIRE 計算器<\/a>/);
+  assert.match(backtest, /<a href="\.\/rebalance.html">再平衡計算器<\/a>/);
+  assert.match(backtest, /<a href="\.\/rent-buy.html">買樓 vs 租樓<\/a>/);
   assert.match(index, /全球分散回測及自製年金頁/);
   assert.match(annuity, /MSCI World/);
   assert.match(annuity, /1,000,000/);

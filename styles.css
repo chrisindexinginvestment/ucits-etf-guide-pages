@@ -86,7 +86,7 @@ a { color: inherit; }
   left: 0;
   z-index: 30;
   display: grid;
-  min-width: 168px;
+  min-width: 180px;
   padding: 6px 0;
   border: 1px solid var(--line);
   border-radius: 3px;
@@ -510,6 +510,11 @@ tbody tr.is-compared:hover .isin-cell { background: #eef5e8; }
 .research-block p, .research-note { color: #647068; font-size: 13px; line-height: 1.8; }
 .chart-frame { overflow-x: auto; padding: 8px 0 4px; }
 .chart-frame svg { display: block; width: 100%; height: auto; max-width: 860px; }
+.calc-page,
+.calc-page .tool-card,
+.calc-page .research-table-wrap { min-width: 0; max-width: 100%; }
+.rebalance-table { min-width: 720px; }
+.page-hero a { color: #355245; font-weight: 600; }
 .chart-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 6px 0 0; color: #445148; font-size: 12px; }
 .chart-legend i { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; }
 .research-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
@@ -577,7 +582,8 @@ html[data-theme="dark"] .page-facts,
 html[data-theme="dark"] .about-author p { color: #c5d0c8; }
 html[data-theme="dark"] .hk-source-links a,
 html[data-theme="dark"] .header-term,
-html[data-theme="dark"] .about-links a { color: #c5e08a; }
+html[data-theme="dark"] .about-links a,
+html[data-theme="dark"] .page-hero a { color: #c5e08a; }
 html[data-theme="dark"] .hk-source-links a:hover,
 html[data-theme="dark"] .header-term:hover,
 html[data-theme="dark"] .source-links a:hover { color: #bbef62; }

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#121814">
-    <meta name="description" content="月供計算器：以港元估算最終金額、所需年期或每月供款。教育用途，不構成投資建議。">
+    <meta name="description" content="月供計算器：估算最終金額、所需年期或每月供款。教育用途，不構成投資建議。">
     <title>基斯的理財投資筆記｜月供計算器</title>
     <link rel="icon" href="./favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -42,6 +42,8 @@
             <a href="./calculator.html" aria-current="page">月供計算器</a>
             <a href="./fire.html">FIRE 計算器</a>
             <a href="./coast-fire.html">Coast FIRE 計算器</a>
+            <a href="./rebalance.html">再平衡計算器</a>
+            <a href="./rent-buy.html">買樓 vs 租樓</a>
           </div>
         </details>
       </nav>
@@ -55,7 +57,7 @@
       <section class="page-hero">
         <p class="eyebrow">教育用途，不是下單指示</p>
         <h1>月供計算器。</h1>
-        <p>用你填上的假設回報，估算最終金額、所需年期或每月供款。金額以港元計。這是教育計算，不構成投資建議。</p>
+        <p>用你填上的假設回報，估算最終金額、所需年期或每月供款。這是教育計算，不構成投資建議。</p>
         <ul class="page-facts">
           <li>可選計算最終金額、所需年期或月供金額。</li>
           <li>每期供款在該期期末計入，期內先按收益率增長。</li>
@@ -76,10 +78,10 @@
             </fieldset>
             <p class="calc-mode-note" id="sip-mode-note">用初期本金、每期投資、年期和收益率，計算最終金額。</p>
             <div class="tool-controls">
-              <label id="sip-principal-field">初期本金（港元）
+              <label id="sip-principal-field">初期本金（$）
                 <input id="sip-principal" type="number" min="0" step="1000" value="100000">
               </label>
-              <label id="sip-contribution-field">每期投資（港元）
+              <label id="sip-contribution-field">每期投資（$）
                 <input id="sip-contribution" type="number" min="0" step="100" value="5000">
               </label>
               <label id="sip-contribution-unit-field">供款頻率
@@ -106,7 +108,7 @@
                   <option value="month">月</option>
                 </select>
               </label>
-              <label id="sip-target-field" hidden>目標最終金額（港元）
+              <label id="sip-target-field" hidden>目標最終金額（$）
                 <input id="sip-target" type="number" min="0" step="1000" value="2000000" disabled>
               </label>
             </div>

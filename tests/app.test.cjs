@@ -729,6 +729,8 @@ test("header links follow the order a reader meets the sections", () => {
     { href: "./calculator.html", label: "月供計算器" },
     { href: "./fire.html", label: "FIRE 計算器" },
     { href: "./coast-fire.html", label: "Coast FIRE 計算器" },
+    { href: "./rebalance.html", label: "再平衡計算器" },
+    { href: "./rent-buy.html", label: "買樓 vs 租樓" },
   ]);
   assert.match(navigation, /<summary>理財小工具<\/summary>/);
   assert.doesNotMatch(html, /<a href="\.\/calculator\.html">月供計算器<\/a>\s*<\/nav>/);

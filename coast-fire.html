@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#121814">
-    <meta name="description" content="Coast FIRE 計算器：以港元估算現在需要持有多少，之後不再投入仍可在目標年齡達到 FIRE 目標。教育用途，不構成投資建議。">
+    <meta name="description" content="Coast FIRE 計算器：估算現在需要持有多少，之後不再投入仍可在目標年齡達到 FIRE 目標。教育用途，不構成投資建議。">
     <title>基斯的理財投資筆記｜Coast FIRE 計算器</title>
     <link rel="icon" href="./favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -42,6 +42,8 @@
             <a href="./calculator.html">月供計算器</a>
             <a href="./fire.html">FIRE 計算器</a>
             <a href="./coast-fire.html" aria-current="page">Coast FIRE 計算器</a>
+            <a href="./rebalance.html">再平衡計算器</a>
+            <a href="./rent-buy.html">買樓 vs 租樓</a>
           </div>
         </details>
       </nav>
@@ -55,7 +57,7 @@
       <section class="page-hero">
         <p class="eyebrow">教育用途，不是下單指示</p>
         <h1>Coast FIRE 計算器。</h1>
-        <p>Coast FIRE 是現在需要持有的金額。之後即使不再投入，只靠預期回報增長，到目標年齡仍可達到 FIRE 目標。金額以港元計。這是教育計算，不構成投資建議。</p>
+        <p>Coast FIRE 是現在需要持有的金額。之後即使不再投入，只靠預期回報增長，到目標年齡仍可達到 FIRE 目標。這是教育計算，不構成投資建議。</p>
       </section>
       <section class="research section-shell calc-page">
         <article class="tool-card" id="coast-calculator" aria-labelledby="coast-title">
@@ -70,10 +72,10 @@
               <label>目標年齡
                 <input id="coast-target-age" type="number" min="0" step="1" value="60">
               </label>
-              <label>現有投資資產（港元）
+              <label>現有投資資產（$）
                 <input id="coast-assets" type="number" min="0" step="1000" value="800000">
               </label>
-              <label>每年開支（港元）
+              <label>每年開支（$）
                 <input id="coast-spending" type="number" min="0" step="1000" value="300000">
               </label>
               <label>預期年回報（%）

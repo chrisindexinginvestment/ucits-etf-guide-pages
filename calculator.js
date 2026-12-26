@@ -209,9 +209,11 @@ function coastFireAmount({ target, annualReturn, years }) {
   return target / (1 + annualReturn) ** years;
 }
 
-function formatHkd(value) {
+function formatMoney(value) {
   if (!Number.isFinite(value)) return "—";
-  return `${Math.round(value).toLocaleString("en-HK")} 港元`;
+  const rounded = Math.round(value);
+  const sign = rounded < 0 ? "-" : "";
+  return `${sign}$${Math.abs(rounded).toLocaleString("en-HK")}`;
 }
 
 function formatPeriod(months) {
@@ -288,18 +290,18 @@ function renderSip() {
   }
 
   const rows = [];
-  if (mode === "final") rows.push(["最終金額", formatHkd(outcome.ending)]);
+  if (mode === "final") rows.push(["最終金額", formatMoney(outcome.ending)]);
   if (mode === "period") {
     rows.push(["所需年期", formatPeriod(outcome.months)]);
-    rows.push(["達到目標時的金額", formatHkd(outcome.ending)]);
+    rows.push(["達到目標時的金額", formatMoney(outcome.ending)]);
   }
   if (mode === "contribution") {
-    rows.push(["月供金額", formatHkd(outcome.contribution)]);
-    rows.push(["最終金額", formatHkd(outcome.ending)]);
+    rows.push(["月供金額", formatMoney(outcome.contribution)]);
+    rows.push(["最終金額", formatMoney(outcome.ending)]);
   }
-  rows.push(["累計投入", formatHkd(outcome.invested)]);
-  rows.push(["其中供款", formatHkd(outcome.contributions)]);
-  rows.push(["投資增長", formatHkd(outcome.growth)]);
+  rows.push(["累計投入", formatMoney(outcome.invested)]);
+  rows.push(["其中供款", formatMoney(outcome.contributions)]);
+  rows.push(["投資增長", formatMoney(outcome.growth)]);
 
   result.innerHTML = `<dl class="calc-figures">${rows.map(([label, value]) => (
     `<div><dt>${label}</dt><dd>${value}</dd></div>`
@@ -328,17 +330,17 @@ function renderFire() {
   }
 
   const rows = [
-    ["FIRE 目標", formatHkd(plan.target)],
+    ["FIRE 目標", formatMoney(plan.target)],
     ["現有資產佔目標", `${((currentAssets / plan.target) * 100).toFixed(1)}%`],
   ];
   if (plan.reached && plan.years === 0) {
     rows.push(["進度", "現有資產已達到 FIRE 目標"]);
   } else if (plan.reached) {
     rows.push(["預計達標", `${plan.years} 年後，約 ${Math.round(currentAge + plan.years)} 歲`]);
-    rows.push(["達標時預計資產", formatHkd(plan.ending)]);
+    rows.push(["達標時預計資產", formatMoney(plan.ending)]);
   } else {
     rows.push(["進度", "以目前假設，80 年內未能達到 FIRE 目標"]);
-    rows.push(["80 年後預計資產", formatHkd(plan.ending)]);
+    rows.push(["80 年後預計資產", formatMoney(plan.ending)]);
   }
 
   result.innerHTML = `<dl class="calc-figures">${rows.map(([label, value]) => (
@@ -371,15 +373,15 @@ function renderCoast() {
   const projected = currentAssets * (1 + annualReturn) ** years;
   const gap = coast - currentAssets;
   const rows = [
-    ["FIRE 目標", formatHkd(target)],
+    ["FIRE 目標", formatMoney(target)],
     ["距離目標年齡", `${years} 年`],
-    ["現在需要的 Coast FIRE 金額", formatHkd(coast)],
-    ["若不再投入，目標年齡時預計資產", formatHkd(projected)],
+    ["現在需要的 Coast FIRE 金額", formatMoney(coast)],
+    ["若不再投入，目標年齡時預計資產", formatMoney(projected)],
   ];
   if (currentAssets + 1e-8 >= coast) {
     rows.push(["進度", "現有資產已達到 Coast FIRE"]);
   } else {
-    rows.push(["距離 Coast FIRE 尚欠", formatHkd(gap)]);
+    rows.push(["距離 Coast FIRE 尚欠", formatMoney(gap)]);
   }
 
   result.innerHTML = `<dl class="calc-figures">${rows.map(([label, value]) => (

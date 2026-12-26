@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#121814">
-    <meta name="description" content="FIRE 計算器：以港元估算財務自由目標，以及按現有資產、每年投入和預期年回報何時達到。教育用途，不構成投資建議。">
+    <meta name="description" content="FIRE 計算器：估算財務自由目標，以及按現有資產、每年投入和預期年回報何時達到。教育用途，不構成投資建議。">
     <title>基斯的理財投資筆記｜FIRE 計算器</title>
     <link rel="icon" href="./favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -42,6 +42,8 @@
             <a href="./calculator.html">月供計算器</a>
             <a href="./fire.html" aria-current="page">FIRE 計算器</a>
             <a href="./coast-fire.html">Coast FIRE 計算器</a>
+            <a href="./rebalance.html">再平衡計算器</a>
+            <a href="./rent-buy.html">買樓 vs 租樓</a>
           </div>
         </details>
       </nav>
@@ -55,7 +57,7 @@
       <section class="page-hero">
         <p class="eyebrow">教育用途，不是下單指示</p>
         <h1>FIRE 計算器。</h1>
-        <p>FIRE 目標等於每年開支除以提款率。再按現有資產、每年投入和預期年回報，估算何時達到目標。金額以港元計。這是教育計算，不構成投資建議。</p>
+        <p>FIRE 目標等於每年開支除以提款率。再按現有資產、每年投入和預期年回報，估算何時達到目標。這是教育計算，不構成投資建議。</p>
       </section>
       <section class="research section-shell calc-page">
         <article class="tool-card" id="fire-calculator" aria-labelledby="fire-title">
@@ -67,13 +69,13 @@
               <label>現年
                 <input id="fire-age" type="number" min="0" step="1" value="35">
               </label>
-              <label>現有投資資產（港元）
+              <label>現有投資資產（$）
                 <input id="fire-assets" type="number" min="0" step="1000" value="800000">
               </label>
-              <label>每年開支（港元）
+              <label>每年開支（$）
                 <input id="fire-spending" type="number" min="0" step="1000" value="300000">
               </label>
-              <label>每年投入（港元）
+              <label>每年投入（$）
                 <input id="fire-contribution" type="number" min="0" step="1000" value="180000">
               </label>
               <label>預期年回報（%）
