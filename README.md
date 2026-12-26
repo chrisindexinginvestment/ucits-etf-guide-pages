@@ -29,5 +29,5 @@ Repository 設定為由 `main` branch 的根目錄發佈。網站可公開瀏覽
 使用 Node.js 內建測試工具，無須安裝額外套件：
 
 ```powershell
-node --test .\tests\app.test.cjs .\tests\research.test.cjs .\tests\theme.test.cjs .\tests\calculator.test.cjs
+node --test .\tests\app.test.cjs .\tests\research.test.cjs .\tests\theme.test.cjs .\tests\calculator.test.cjs .\tests\risk.test.cjs
 ```
