@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121814">
+    <meta name="description" content="MPF自願供款/扣稅年金計算器：比較可扣稅強積金自願性供款或合資格延期年金，與直接投資全球指數。教育用途，不構成投資或稅務建議。">
+    <title>基斯的理財投資筆記｜MPF自願供款/扣稅年金計算器</title>
+    <link rel="icon" href="./favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <script>
+      try {
+        if (localStorage.getItem("ucits-etf-theme") === "light") {
+          document.documentElement.removeAttribute("data-theme");
+          document.documentElement.style.colorScheme = "light";
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.style.colorScheme = "dark";
+        }
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261226-tvc2">
+    <script src="./theme.js?v=20261225-dark-default" defer></script>
+    <script src="./mpf-tvc.js?v=20261226-tvc3" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
+        <span>基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES</span></span>
+      </a>
+      <nav aria-label="主導覽">
+        <a href="./index.html#compare">ETF 比較</a>
+        <a href="./index.html#allocation">範例組合</a>
+        <a href="./index.html#method">閱讀指引</a>
+        <a href="./index.html#sources">資料來源</a>
+        <details class="nav-tools">
+          <summary>全球分散回測</summary>
+          <div class="nav-tools-menu">
+            <a href="./backtest.html">全球分散回測</a>
+            <a href="./dip-strategy.html">撈底策略</a>
+          </div>
+        </details>
+        <a href="./annuity.html">自製年金</a>
+        <details class="nav-tools">
+          <summary>理財小工具</summary>
+          <div class="nav-tools-menu">
+            <a href="./risk.html">風險評估</a>
+            <a href="./calculator.html">月供計算器</a>
+            <a href="./fire.html">FIRE 計算器</a>
+            <a href="./coast-fire.html">Coast FIRE 計算器</a>
+            <a href="./rebalance.html">再平衡計算器</a>
+            <a href="./rent-buy.html">買樓 vs 租樓</a>
+            <a href="./mpf-tvc.html" aria-current="page">MPF自願供款/扣稅年金計算器</a>
+          </div>
+        </details>
+      </nav>
+      <div class="header-social-links" aria-label="社交媒體聯絡方式">
+        <a href="https://www.threads.com/@chrisindexinginvestment" target="_blank" rel="noreferrer">Threads ↗</a>
+        <a href="https://www.instagram.com/chrisindexinginvestment/" target="_blank" rel="noreferrer">Instagram ↗</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-pressed="true" aria-label="切換至淺色模式">淺色模式</button>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">教育用途，不是下單指示</p>
+        <h1>MPF自願供款/扣稅年金計算器。</h1>
+        <p>比較同一筆每年供款：一邊放入可扣稅強積金自願性供款或合資格延期年金，一邊直接投資全球指數。兩邊都計到退休提領年齡的總額，最後會寫明是 MPF 自願供款／扣稅年金勝，還是投資全球指數勝，並以累計和年化百分比表示差距。這是教育計算，不構成投資或稅務建議。</p>
+        <ul class="page-facts">
+          <li>兩邊每年供款相同。每年供款在該年期末計入，期內先按收益率增長。</li>
+          <li>扣稅一邊按預期年回報減手續費差異增長。手續費差異是這類產品相對全球指數多出的每年費用。</li>
+          <li>每年節省的稅款，假設投入同一全球指數，放在鎖定帳戶以外。比較的是提領年齡時的總財富。</li>
+          <li>累計優勢是勝方期末總額除以另一方期末總額再減 1。年化優勢是同一比例按比較年期開方後再減 1。比較年期等於退休提領年齡減現有年齡。</li>
+          <li>若年化差距的絕對值在 10 個基點以內，會建議使用可以自由進出的全球指數，因為 MPF 自願供款／扣稅年金的資金不能自由進出。</li>
+          <li>可扣稅強積金自願性供款與合資格延期年金保費共用每年合計上限 $60,000。預設可扣稅份額用這個上限，可以自行修改。</li>
+        </ul>
+      </section>
+      <section class="research section-shell calc-page">
+        <article class="tool-card" id="mpf-tvc-calculator" aria-labelledby="mpf-tvc-title">
+          <p class="eyebrow">TAX DEDUCTION COMPARE</p>
+          <h2 id="mpf-tvc-title">MPF自願供款/扣稅年金計算器</h2>
+          <p>先填年齡、每年供款、可扣稅份額、預期年回報、手續費差異和邊際稅率。金額用同一單位填寫即可。</p>
+          <form id="mpf-tvc-form" class="calc-form">
+            <div class="tool-controls">
+              <label>現有年齡
+                <input id="mpf-age" type="number" min="0" step="1" value="35">
+              </label>
+              <label>退休提領年齡
+                <input id="mpf-withdraw-age" type="number" min="0" step="1" value="65">
+              </label>
+              <label>每年供款（$）
+                <input id="mpf-contribution" type="number" min="0" step="1000" value="60000">
+              </label>
+              <label>每年可以扣稅的份額（$）
+                <input id="mpf-deductible" type="number" min="0" step="1000" value="60000">
+              </label>
+              <label>預期年回報（%）
+                <input id="mpf-return" type="number" step="0.01" value="6">
+              </label>
+              <label>手續費差異（%）
+                <input id="mpf-fee" type="number" step="0.01" value="1">
+              </label>
+              <label>邊際稅率（%）
+                <input id="mpf-tax" type="number" min="0" max="100" step="0.1" value="17">
+              </label>
+            </div>
+          </form>
+          <div id="mpf-tvc-result" class="tool-result" aria-live="polite"></div>
+        </article>
+        <article class="tool-card" aria-labelledby="mpf-tvc-method-title">
+          <p class="eyebrow">HOW IT IS COMPARED</p>
+          <h2 id="mpf-tvc-method-title">比較方法</h2>
+          <p>直接投資全球指數時，每年供款全部投入指數，沒有這項扣稅。扣稅一邊把同一筆供款放入可扣稅帳戶或合資格延期年金；每年可扣稅金額是每年供款、你填的可扣稅份額，以及法定合計上限 $60,000 三者中最低的一個。節省稅款等於可扣稅金額乘邊際稅率，並假設扣稅後仍留在同一稅階。</p>
+          <p>稅務局和積金局列明，2019/20 及其後課稅年度，每名納稅人的可扣稅自願性供款與合資格延期年金保費合計上限為 $60,000。同一年兩者都有時，先扣可扣稅自願性供款，餘額才扣年金保費。可扣稅自願性供款一般須保存至 65 歲才可提取。這裡只比較提領年齡時的累積金額，沒有計算之後的年金派發或提取安排。</p>
+          <p>預設數字只方便試算：現有年齡 35、退休提領年齡 65、每年供款 $60,000、每年可以扣稅的份額 $60,000、預期年回報 6%、手續費差異 1%、邊際稅率 17%。17% 是薪俸稅累進稅率中最高的一級，實際稅率要按個人入息、免稅額和其他扣除計算。課稅年度由 4 月 1 日至翌年 3 月 31 日，只有該年度實際支付的供款或保費才可申請扣除。</p>
+          <p>
+            官方資料：
+            <a href="https://www.gov.hk/tc/residents/taxes/salaries/allowances/deductions/annuity.htm" target="_blank" rel="noreferrer">稅務局／GovHK 扣稅安排</a>、
+            <a href="https://www.ird.gov.hk/chi/faq/annuity_qp.htm" target="_blank" rel="noreferrer">稅務局常見問題</a>、
+            <a href="https://www.mpfa.org.hk/mpf-system/voluntary-contributions-or-tax-deductible-voluntary-contributions/tax-deductible-voluntary-contributions" target="_blank" rel="noreferrer">積金局可扣稅自願性供款</a>、
+            <a href="https://www.gov.hk/tc/residents/taxes/taxfiling/taxrates/salariesrates.htm" target="_blank" rel="noreferrer">薪俸稅稅率</a>。
+          </p>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>資料只作教育及研究用途，不構成投資、稅務或法律建議。計算採用固定假設回報，實際結果會隨市場、費用、產品條款和稅項改變。</p>
+      <a class="back-top" href="./index.html">返回比較頁</a>
+    </footer>
+  </body>
+</html>

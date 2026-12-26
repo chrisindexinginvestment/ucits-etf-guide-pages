@@ -11,8 +11,10 @@ const coastHtml = fs.readFileSync(path.join(root, "coast-fire.html"), "utf8");
 const rebalanceHtml = fs.readFileSync(path.join(root, "rebalance.html"), "utf8");
 const rentBuyHtml = fs.readFileSync(path.join(root, "rent-buy.html"), "utf8");
 const riskHtml = fs.readFileSync(path.join(root, "risk.html"), "utf8");
+const mpfTvcHtml = fs.readFileSync(path.join(root, "mpf-tvc.html"), "utf8");
 const rebalanceScript = fs.readFileSync(path.join(root, "rebalance.js"), "utf8");
 const rentBuyScript = fs.readFileSync(path.join(root, "rent-buy.js"), "utf8");
+const mpfTvcScript = fs.readFileSync(path.join(root, "mpf-tvc.js"), "utf8");
 const script = fs.readFileSync(path.join(root, "calculator.js"), "utf8");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const annuity = fs.readFileSync(path.join(root, "annuity.html"), "utf8");
@@ -22,6 +24,7 @@ const context = vm.createContext({ console });
 vm.runInContext(script, context);
 vm.runInContext(rebalanceScript, context);
 vm.runInContext(rentBuyScript, context);
+vm.runInContext(mpfTvcScript, context);
 
 const close = (actual, expected, digits = 6) => {
   assert.equal(Number(actual.toFixed(digits)), Number(expected.toFixed(digits)));
@@ -64,7 +67,24 @@ test("each calculator has its own page and the tools sit in a small dropdown", (
   assert.match(rentBuyHtml, /id="rent-buy-form"/);
   assert.match(rentBuyHtml, /https:\/\/research-tools\.pwlcapital\.com\/research\/rent-vs-buy/);
   assert.doesNotMatch(rentBuyHtml, /id="sip-form"|id="rebalance-legs"|港元|Canadian Dividends|PWL Capital Inc|加拿大|香港|差餉|應稅|Tax-Free|Taxable|province/);
-  for (const page of [index, annuity, backtest, dip, html, fireHtml, coastHtml, rebalanceHtml, rentBuyHtml, riskHtml]) {
+  assert.match(mpfTvcHtml, /<html lang="zh-Hant" data-theme="dark">/);
+  assert.match(mpfTvcHtml, /<title>基斯的理財投資筆記｜MPF自願供款\/扣稅年金計算器<\/title>/);
+  assert.match(mpfTvcHtml, /<h1>MPF自願供款\/扣稅年金計算器。<\/h1>/);
+  assert.match(mpfTvcHtml, /<a href="\.\/mpf-tvc\.html" aria-current="page">MPF自願供款\/扣稅年金計算器<\/a>/);
+  assert.match(mpfTvcHtml, /現有年齡/);
+  assert.match(mpfTvcHtml, /退休提領年齡/);
+  assert.match(mpfTvcHtml, /每年供款（\$）/);
+  assert.match(mpfTvcHtml, /每年可以扣稅的份額（\$）/);
+  assert.match(mpfTvcHtml, /預期年回報（%）/);
+  assert.match(mpfTvcHtml, /手續費差異（%）/);
+  assert.match(mpfTvcHtml, /邊際稅率（%）/);
+  assert.match(mpfTvcHtml, /每年供款在該年期末計入/);
+  assert.match(mpfTvcHtml, /\$60,000/);
+  assert.match(mpfTvcHtml, /不構成投資或稅務建議/);
+  assert.doesNotMatch(mpfTvcHtml, /港元|巿|id="sip-form"|id="fire-form"|id="rent-buy-form"/);
+  const mpfVisible = mpfTvcHtml.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(mpfVisible, /mpf-tvc\.js|mpf-age|STATUTORY_DEDUCTION_CAP/);
+  for (const page of [index, annuity, backtest, dip, html, fireHtml, coastHtml, rebalanceHtml, rentBuyHtml, riskHtml, mpfTvcHtml]) {
     assert.match(page, /<summary>理財小工具<\/summary>/);
     assert.match(page, /<a href="\.\/risk\.html"(?: aria-current="page")?>風險評估<\/a>/);
     assert.match(page, /<a href="\.\/calculator\.html"(?: aria-current="page")?>月供計算器<\/a>/);
@@ -72,6 +92,7 @@ test("each calculator has its own page and the tools sit in a small dropdown", (
     assert.match(page, /<a href="\.\/coast-fire\.html"(?: aria-current="page")?>Coast FIRE 計算器<\/a>/);
     assert.match(page, /<a href="\.\/rebalance\.html"(?: aria-current="page")?>再平衡計算器<\/a>/);
     assert.match(page, /<a href="\.\/rent-buy\.html"(?: aria-current="page")?>買樓 vs 租樓<\/a>/);
+    assert.match(page, /<a href="\.\/mpf-tvc\.html"(?: aria-current="page")?>MPF自願供款\/扣稅年金計算器<\/a>/);
   }
   assert.match(index, /理財小工具/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
@@ -283,4 +304,150 @@ test("rent versus buy keeps buyer equity and invests the renter cash-flow gap", 
   assert.equal(Math.round(outcome.rentToPrice * 1000) / 10, 5);
   assert.equal(outcome.mortgageBalances[25], 0);
   assert.ok(outcome.buyCashFlow[25] > outcome.buyCashFlow[26] + 50000);
+});
+
+test("MPF tax-deductible comparison uses the same contribution, fee drag, and invested tax savings", () => {
+  const outcome = context.compareTvcAnnuity({
+    currentAge: 35,
+    withdrawalAge: 65,
+    contribution: 60000,
+    deductibleAmount: 60000,
+    expectedReturn: 0.06,
+    feeDifference: 0.01,
+    taxRate: 0.17,
+  });
+  assert.equal(outcome.ok, true);
+  assert.equal(outcome.years, 30);
+  assert.equal(outcome.deductible, 60000);
+  assert.equal(outcome.yearlyTaxSaved, 10200);
+  close(outcome.lockedReturn, 0.05, 10);
+
+  let locked = 0;
+  let taxPot = 0;
+  let direct = 0;
+  for (let year = 1; year <= 30; year += 1) {
+    locked = locked * 1.05 + 60000;
+    direct = direct * 1.06 + 60000;
+    taxPot = taxPot * 1.06 + 10200;
+  }
+  close(outcome.locked, locked, 6);
+  close(outcome.taxPot, taxPot, 6);
+  close(outcome.direct, direct, 6);
+  close(outcome.tvcTotal, locked + taxPot, 6);
+  assert.equal(outcome.leader, "tvc");
+  assert.equal(Math.round(outcome.direct), 4743491);
+  assert.equal(Math.round(outcome.tvcTotal), 4792724);
+  close(outcome.cumulativeAdvantage, outcome.tvcTotal / outcome.direct - 1, 10);
+  close(outcome.annualizedAdvantage, (outcome.tvcTotal / outcome.direct) ** (1 / 30) - 1, 10);
+  assert.equal(outcome.withinLiquidityGap, true);
+  assert.equal(context.formatPercent(outcome.cumulativeAdvantage, 2), "1.04%");
+  assert.equal(context.formatPercent(outcome.annualizedAdvantage, 3), "0.034%");
+});
+
+test("the result names the winning side with cumulative and annualized percentages", () => {
+  const source = fs.readFileSync(path.join(root, "mpf-tvc.js"), "utf8");
+  assert.match(source, /MPF 自願供款／扣稅年金勝/);
+  assert.match(source, /投資全球指數勝/);
+  assert.match(source, /兩邊期末金額相同/);
+  assert.match(source, /累計贏/);
+  assert.match(source, /年化贏/);
+  assert.match(source, /建議使用可以自由進出的全球指數/);
+  assert.doesNotMatch(source, /高出 \$|扣稅一邊較高|直接投資全球指數較高/);
+
+  const indexWins = context.compareTvcAnnuity({
+    currentAge: 35,
+    withdrawalAge: 65,
+    contribution: 60000,
+    deductibleAmount: 60000,
+    expectedReturn: 0.06,
+    feeDifference: 0.02,
+    taxRate: 0.17,
+  });
+  assert.equal(indexWins.ok, true);
+  assert.equal(indexWins.leader, "index");
+  assert.ok(indexWins.direct > indexWins.tvcTotal);
+  close(indexWins.cumulativeAdvantage, indexWins.direct / indexWins.tvcTotal - 1, 10);
+  close(indexWins.annualizedAdvantage, (indexWins.direct / indexWins.tvcTotal) ** (1 / 30) - 1, 10);
+  assert.equal(indexWins.withinLiquidityGap, false);
+  assert.equal(context.formatPercent(indexWins.cumulativeAdvantage, 2), "13.71%");
+  assert.equal(context.formatPercent(indexWins.annualizedAdvantage, 3), "0.429%");
+
+  const same = context.compareTvcAnnuity({
+    currentAge: 35,
+    withdrawalAge: 65,
+    contribution: 60000,
+    deductibleAmount: 0,
+    expectedReturn: 0.06,
+    feeDifference: 0,
+    taxRate: 0.17,
+  });
+  assert.equal(same.ok, true);
+  assert.equal(same.leader, "tie");
+  close(same.tvcTotal, same.direct, 8);
+  assert.equal(same.cumulativeAdvantage, 0);
+  assert.equal(same.annualizedAdvantage, 0);
+  assert.equal(same.withinLiquidityGap, true);
+
+  const justInside = context.compareTvcAnnuity({
+    currentAge: 35,
+    withdrawalAge: 65,
+    contribution: 60000,
+    deductibleAmount: 60000,
+    expectedReturn: 0.06,
+    feeDifference: 0.0087,
+    taxRate: 0.17,
+  });
+  const justOutside = context.compareTvcAnnuity({
+    currentAge: 35,
+    withdrawalAge: 65,
+    contribution: 60000,
+    deductibleAmount: 60000,
+    expectedReturn: 0.06,
+    feeDifference: 0.0086,
+    taxRate: 0.17,
+  });
+  assert.equal(justInside.leader, "tvc");
+  assert.equal(justInside.withinLiquidityGap, true);
+  assert.ok(justInside.annualizedAdvantage <= 0.001);
+  assert.equal(justOutside.leader, "tvc");
+  assert.equal(justOutside.withinLiquidityGap, false);
+  assert.ok(justOutside.annualizedAdvantage > 0.001);
+});
+
+test("deduction cannot exceed contribution, the entered deductible amount, or the statutory cap", () => {
+  assert.equal(context.allowableDeduction({ contribution: 80000, deductibleAmount: 60000 }), 60000);
+  assert.equal(context.allowableDeduction({ contribution: 40000, deductibleAmount: 60000 }), 40000);
+  assert.equal(context.allowableDeduction({ contribution: 80000, deductibleAmount: 80000 }), 60000);
+  const capped = context.compareTvcAnnuity({
+    currentAge: 40,
+    withdrawalAge: 41,
+    contribution: 80000,
+    deductibleAmount: 80000,
+    expectedReturn: 0.06,
+    feeDifference: 0.01,
+    taxRate: 0.15,
+  });
+  assert.equal(capped.ok, true);
+  assert.equal(capped.capApplied, true);
+  assert.equal(capped.deductible, 60000);
+  assert.equal(capped.yearlyTaxSaved, 9000);
+  close(capped.locked, 80000, 8);
+  close(capped.direct, 80000, 8);
+  close(capped.taxPot, 9000, 8);
+});
+
+test("end-of-year convention leaves the first contribution ungrown", () => {
+  const outcome = context.compareTvcAnnuity({
+    currentAge: 64,
+    withdrawalAge: 65,
+    contribution: 60000,
+    deductibleAmount: 60000,
+    expectedReturn: 0.06,
+    feeDifference: 0.01,
+    taxRate: 0.17,
+  });
+  close(outcome.locked, 60000, 8);
+  close(outcome.direct, 60000, 8);
+  close(outcome.taxPot, 10200, 8);
+  close(outcome.tvcTotal, 70200, 8);
 });
