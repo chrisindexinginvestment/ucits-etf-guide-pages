@@ -80,7 +80,9 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /<title>基斯的理財投資筆記｜自製年金<\/title>/);
   assert.match(annuity, /<h1>自製年金。<\/h1>/);
   assert.match(annuity, /<a href="\.\/annuity\.html" aria-current="page">自製年金<\/a>/);
+  assert.match(annuity, /<summary>全球分散回測<\/summary>/);
   assert.match(annuity, /<a href="\.\/backtest\.html">全球分散回測<\/a>/);
+  assert.match(annuity, /<a href="\.\/dip-strategy\.html">撈底策略<\/a>/);
   assert.match(annuity, /<summary>理財小工具<\/summary>/);
   assert.match(annuity, /<a href="\.\/risk.html">風險評估<\/a>/);
   assert.match(annuity, /<a href="\.\/calculator\.html">月供計算器<\/a>/);
@@ -90,7 +92,9 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /<a href="\.\/rent-buy.html">買樓 vs 租樓<\/a>/);
   assert.match(backtest, /<title>基斯的理財投資筆記｜全球分散回測<\/title>/);
   assert.match(backtest, /<h1>美國、美國以外，以及已發展市場小型價值。<\/h1>/);
+  assert.match(backtest, /<summary>全球分散回測<\/summary>/);
   assert.match(backtest, /<a href="\.\/backtest\.html" aria-current="page">全球分散回測<\/a>/);
+  assert.match(backtest, /<a href="\.\/dip-strategy\.html">撈底策略<\/a>/);
   assert.match(backtest, /<a href="\.\/annuity\.html">自製年金<\/a>/);
   assert.match(backtest, /<summary>理財小工具<\/summary>/);
   assert.match(backtest, /<a href="\.\/risk.html">風險評估<\/a>/);
@@ -134,5 +138,45 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /page-facts/);
   assert.doesNotMatch(index, /id="holding-cost"|持有成本估算/);
   assert.match(index, /id="allocation-calculator"/);
+  assert.doesNotMatch(index, /id="rebalance-tool"|年度再平衡清單/);
+});
+
+test("dip strategy page keeps the six cash-and-dip comparisons and the original chart", () => {
+  const dip = fs.readFileSync(path.join(root, "dip-strategy.html"), "utf8");
+  const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const pages = ["index.html", "annuity.html", "backtest.html", "calculator.html", "fire.html", "coast-fire.html", "rebalance.html", "rent-buy.html", "risk.html", "dip-strategy.html"];
+  assert.match(dip, /<html lang="zh-Hant" data-theme="dark">/);
+  assert.match(dip, /<title>基斯的理財投資筆記｜撈底策略<\/title>/);
+  assert.match(dip, /<h1>撈底策略。<\/h1>/);
+  assert.match(dip, /<summary>全球分散回測<\/summary>/);
+  assert.match(dip, /<a href="\.\/dip-strategy\.html" aria-current="page">撈底策略<\/a>/);
+  assert.match(dip, /S&amp;P 500/);
+  assert.match(dip, /1940 至 2026/);
+  assert.match(dip, /100% 月供/);
+  assert.match(dip, /短期國庫券/);
+  assert.match(dip, /每跌 5%/);
+  assert.match(dip, /每跌 10%/);
+  assert.match(dip, /每跌 15%/);
+  assert.match(dip, /每跌 20%/);
+  assert.match(dip, /<td>75%<\/td><td>25%<\/td>/);
+  assert.match(dip, /<td>50%<\/td><td>50%<\/td>/);
+  assert.match(dip, /<td>25%<\/td><td>75%<\/td>/);
+  assert.match(dip, /src="\.\/dip-chart\.jpg"/);
+  assert.match(fs.readFileSync(path.join(root, "styles.css"), "utf8"), /\.dip-page \.research-block \{ min-width: 0; max-width: 100%; \}/);
+  assert.match(fs.readFileSync(path.join(root, "styles.css"), "utf8"), /\.chart-photo img \{[\s\S]*min-width: 860px;/);
+  assert.match(dip, /1970 年或 2008 年/);
+  assert.match(dip, /一直留在市場/);
+  assert.match(dip, /平均成本法/);
+  assert.match(dip, /過往表現不代表未來回報/);
+  assert.doesNotMatch(dip, /巿|嘅|嚟|冇|唔洗|傻散|慳水慳力|dip-strategy\.html 內|dip-chart\.jpg 內/);
+  assert.doesNotMatch(dip, /backtest\.js|research\.js/);
+  assert.ok(fs.existsSync(path.join(root, "dip-chart.jpg")));
+  for (const name of pages) {
+    const html = fs.readFileSync(path.join(root, name), "utf8");
+    assert.match(html, /<summary>全球分散回測<\/summary>/, name);
+    assert.match(html, /<a href="\.\/backtest\.html"(?: aria-current="page")?>全球分散回測<\/a>/, name);
+    assert.match(html, /<a href="\.\/dip-strategy\.html"(?: aria-current="page")?>撈底策略<\/a>/, name);
+  }
+  assert.match(index, /頁首「全球分散回測」改為下拉選單，並加入撈底策略頁/);
   assert.doesNotMatch(index, /id="rebalance-tool"|年度再平衡清單/);
 });

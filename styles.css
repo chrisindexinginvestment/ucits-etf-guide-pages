@@ -504,10 +504,25 @@ tbody tr.is-compared:hover .isin-cell { background: #eef5e8; }
 .page-facts { max-width: 720px; margin: 0 0 16px; padding-left: 18px; color: #58645d; font-size: 14px; line-height: 1.8; line-break: strict; }
 .page-facts li { margin: 0 0 8px; }
 .research { display: grid; gap: 28px; padding-top: 36px; padding-bottom: 64px; }
+.dip-page .research-block { min-width: 0; max-width: 100%; }
 .research-block h2 { margin-bottom: 8px; font-size: clamp(26px, 3vw, 36px); }
 .research-block p, .research-note { color: #647068; font-size: 13px; line-height: 1.8; }
 .chart-frame { overflow-x: auto; padding: 8px 0 4px; }
 .chart-frame svg { display: block; width: 100%; height: auto; max-width: 860px; }
+.chart-photo {
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+.chart-photo img {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+  background: #fff;
+}
 .calc-page,
 .calc-page .tool-card,
 .calc-page .research-table-wrap { min-width: 0; max-width: 100%; }

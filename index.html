@@ -19,7 +19,7 @@
         }
       } catch (error) {}
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261226-no-home-rebalance">
+    <link rel="stylesheet" href="./styles.css?v=20261226-dip">
     <script src="./theme.js?v=20261225-dark-default" defer></script>
     <script src="./app.js?v=20261226-no-home-rebalance" defer></script>
   </head>
@@ -34,7 +34,13 @@
         <a href="#allocation">範例組合</a>
         <a href="#method">閱讀指引</a>
         <a href="#sources">資料來源</a>
-        <a href="./backtest.html">全球分散回測</a>
+        <details class="nav-tools">
+          <summary>全球分散回測</summary>
+          <div class="nav-tools-menu">
+            <a href="./backtest.html">全球分散回測</a>
+            <a href="./dip-strategy.html">撈底策略</a>
+          </div>
+        </details>
         <a href="./annuity.html">自製年金</a>
         <details class="nav-tools">
           <summary>理財小工具</summary>
@@ -486,6 +492,7 @@
           <li><time datetime="2026-12-26">2026-12-26</time>：加入理財小工具，可分別開啟月供、FIRE、Coast FIRE、再平衡，以及買樓 vs 租樓計算。</li>
           <li><time datetime="2026-12-26">2026-12-26</time>：加入風險評估頁，分開了解承受風險的能力、意願，以及達到目標需要承擔多少風險。</li>
           <li><time datetime="2026-12-26">2026-12-26</time>：再平衡改在再平衡計算器頁處理，首頁只保留配置計算器。</li>
+          <li><time datetime="2026-12-26">2026-12-26</time>：頁首「全球分散回測」改為下拉選單，並加入撈底策略頁，比較月供與幾種持有現金、逢跌加碼的做法。</li>
         </ul>
       </section>
 
