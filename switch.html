@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121814">
+    <meta name="description" content="換倉值唔值得：比較唔換同換倉嘅期末值、一次性成本同回本年期。教育用途，不構成投資建議。">
+    <title>基斯的理財投資筆記｜換倉計算器</title>
+    <link rel="icon" href="./favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <script>
+      try {
+        if (localStorage.getItem("ucits-etf-theme") === "light") {
+          document.documentElement.removeAttribute("data-theme");
+          document.documentElement.style.colorScheme = "light";
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.style.colorScheme = "dark";
+        }
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261226-switch-health">
+    <script src="./theme.js?v=20261225-dark-default" defer></script>
+    <script src="./switch.js?v=20261226-switch-health" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
+        <span>基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES</span></span>
+      </a>
+      <nav aria-label="主導覽">
+        <a href="./index.html#compare">ETF 比較</a>
+        <a href="./index.html#allocation">範例組合</a>
+        <a href="./index.html#method">閱讀指引</a>
+        <a href="./index.html#sources">資料來源</a>
+        <details class="nav-tools">
+          <summary>回測</summary>
+          <div class="nav-tools-menu">
+            <a href="./backtest.html">全球分散回測</a>
+            <a href="./dip-strategy.html">撈底策略</a>
+          </div>
+        </details>
+        <details class="nav-tools">
+          <summary>理財小工具</summary>
+          <div class="nav-tools-menu">
+            <a href="./risk.html">風險評估</a>
+            <a href="./calculator.html">月供計算器</a>
+            <a href="./fire.html">FIRE 計算器</a>
+            <a href="./coast-fire.html">Coast FIRE 計算器</a>
+            <a href="./rebalance.html">再平衡計算器</a>
+            <a href="./switch.html" aria-current="page">換倉計算器</a>
+            <a href="./health.html">組合健檢</a>
+            <a href="./rent-buy.html">買樓 vs 租樓</a>
+            <a href="./mpf-tvc.html">MPF自願供款/扣稅年金計算器</a>
+            <a href="./annuity.html">自製年金</a>
+          </div>
+        </details>
+      </nav>
+      <div class="header-social-links" aria-label="社交媒體聯絡方式">
+        <a href="https://www.threads.com/@chrisindexinginvestment" target="_blank" rel="noreferrer">Threads ↗</a>
+        <a href="https://www.instagram.com/chrisindexinginvestment/" target="_blank" rel="noreferrer">Instagram ↗</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-pressed="true" aria-label="切換至淺色模式">淺色模式</button>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">教育用途，不是下單指示</p>
+        <h1>換倉值唔值得。</h1>
+        <p>將現有基金換去另一隻，慳到嘅每年成本要幾耐先抵銷一次性換倉成本？呢頁用總成本角度計一次，不構成投資建議。</p>
+        <ul class="page-facts">
+          <li>揀基金後會自動帶入 TER 同快照差價（賣出／買入各計約一半差價），全部可以再改。</li>
+          <li>假設兩隻基金毛回報相同，差異只計 TER、股息預扣稅拖累差異同一次性成本。</li>
+          <li>TER 唔係總成本：追蹤差異、證券借出收入、匯兌同買賣差價都會影響實際回報。</li>
+        </ul>
+      </section>
+      <section class="research section-shell calc-page">
+        <article class="tool-card" aria-labelledby="switch-title">
+          <p class="eyebrow">SWITCHING COST</p>
+          <h2 id="switch-title">換倉總成本計算器</h2>
+          <p id="switch-data-note">基金清單載入中…</p>
+          <form id="switch-form" class="calc-form">
+            <div class="tool-controls">
+              <label>現有基金
+                <select id="switch-current"></select>
+              </label>
+              <label>目標基金
+                <select id="switch-target"></select>
+              </label>
+            </div>
+            <div class="tool-controls">
+              <label>現有金額（HK$）
+                <input id="switch-amount" type="number" min="0" step="1000" value="500000">
+              </label>
+              <label>每月供款（HK$）
+                <input id="switch-monthly" type="number" min="0" step="100" value="10000">
+              </label>
+              <label>年期（年）
+                <input id="switch-years" type="number" min="0.1" step="1" value="20">
+              </label>
+              <label>假設年回報（%，未扣基金成本）
+                <input id="switch-gross" type="number" step="0.1" value="6">
+              </label>
+            </div>
+            <div class="tool-controls">
+              <label>現有基金 TER（%／年）
+                <input id="switch-current-ter" type="number" min="0" step="0.01" value="0.14">
+              </label>
+              <label>目標基金 TER（%／年）
+                <input id="switch-target-ter" type="number" min="0" step="0.01" value="0.07">
+              </label>
+              <label>股息率（%／年，預設 0）
+                <input id="switch-dividend-yield" type="number" min="0" step="0.1" value="0">
+              </label>
+              <label>預扣稅率差異（百分點，目標 − 現有，預設 0）
+                <input id="switch-withholding-diff" type="number" step="0.5" value="0">
+              </label>
+            </div>
+            <p class="calc-mode-note">預扣稅拖累差異點計：每年拖累差異 = 股息率 × 預扣稅率差異。例如股息率 2%、目標基金預扣稅率低 15 個百分點（填 -15），每年就慳約 0.30%。唔肯定就留 0，唔好亂估；唔同註冊地、複製方式同指數成分都會影響實際預扣稅。</p>
+            <div class="tool-controls">
+              <label>賣出差價成本（%，現有金額計）
+                <input id="switch-sell-spread" type="number" min="0" step="0.001" value="0.01">
+              </label>
+              <label>買入差價成本（%，現有金額計）
+                <input id="switch-buy-spread" type="number" min="0" step="0.001" value="0.01">
+              </label>
+              <label>佣金及其他一次性成本（HK$）
+                <input id="switch-commission" type="number" min="0" step="1" value="0">
+              </label>
+            </div>
+            <p class="calc-mode-note">差價預設用快照 bid-ask spread 嘅一半（賣出同買入各跨越約一半）；快照係延遲報價，實際成交差價會隨時段同金額變。每月供款假設無論換唔換都照供，換倉後供入目標基金；供款本身嘅買入差價冇計入。</p>
+          </form>
+          <div id="switch-result" class="tool-result" aria-live="polite"></div>
+          <h3>假設同限制</h3>
+          <ul class="risk-notes">
+            <li>兩隻基金假設毛回報相同：如果目標基金指數、市場範圍或者因子傾斜唔同，回報差異可以遠大過成本差異，呢頁計唔到。</li>
+            <li>TER 只係基金收費一部分；追蹤差異（tracking difference）先係接近實際成本嘅數字，仲有證券借出、現金拖累同稅務處理嘅影響。</li>
+            <li>回本年期包括每月供款喺目標基金入面慳到嘅成本；冇供款嘅話回本會耐啲，可以將每月供款填 0 再睇。</li>
+            <li>冇計賣出可能觸發嘅稅務、匯兌成本同買賣期間離場風險；換倉前請核對自己嘅稅務同戶口收費。</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>資料只作教育及研究用途，不構成投資、稅務或法律建議。計算採用固定假設，實際結果會隨市場、費用和稅項改變。</p>
+      <a class="back-top" href="./index.html">返回比較頁</a>
+    </footer>
+  </body>
+</html>
