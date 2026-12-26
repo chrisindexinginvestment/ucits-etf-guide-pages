@@ -793,3 +793,16 @@ html[data-theme="dark"] .risk-block > p { color: #c5d0c8; }
 .wizard-leg-1 { background: #e0b56a; }
 .wizard-leg-2 { background: #9db8a4; }
 .wizard-empty h2 { margin-bottom: 8px; }
+
+/* 全部工具入口、分享列與下一步 funnel */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0 8px; }
+.tools-card { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--ink); text-decoration: none; }
+.tools-card strong { font-size: 16px; }
+.tools-card span { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.tools-card:hover { border-color: #90a77b; }
+.tools-card:focus-visible { outline: 2px solid #789555; outline-offset: 2px; }
+.share-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.share-note { color: var(--muted); font-size: 13px; }
+.next-steps .tool-card { margin-top: 0; }
+html[data-theme="dark"] .tools-card { background: #1b2420; }
+html[data-theme="dark"] .tools-card:hover { border-color: #789555; }

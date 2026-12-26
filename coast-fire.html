@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#121814">
     <meta name="description" content="Coast FIRE 計算器：估算現在需要持有多少，之後不再投入仍可在目標年齡達到 FIRE 目標。教育用途，不構成投資建議。">
+    <meta property="og:title" content="基斯的理財投資筆記｜Coast FIRE 計算器">
+    <meta property="og:description" content="Coast FIRE 計算器：估算現在需要持有多少，之後不再投入仍可在目標年齡達到 FIRE 目標。教育用途，不構成投資建議。">
+    <meta property="og:type" content="website">
     <title>基斯的理財投資筆記｜Coast FIRE 計算器</title>
     <link rel="icon" href="./favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -19,11 +22,12 @@
         }
       } catch (error) {}
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261226-dip">
+    <link rel="stylesheet" href="./styles.css?v=20261226-share">
     <script src="./theme.js?v=20261225-dark-default" defer></script>
     <script src="./calculator.js?v=20261226-tools" defer></script>
+    <script src="./share.js?v=20261226-share" defer></script>
   </head>
-  <body>
+  <body data-share data-share-title="Coast FIRE 計算器" data-share-result="#coast-result">
     <header class="site-header">
       <a class="brand" href="./index.html">
         <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
@@ -75,26 +79,37 @@
           <form id="coast-form" class="calc-form">
             <div class="tool-controls">
               <label>現年
-                <input id="coast-age" type="number" min="0" step="1" value="35">
+                <input data-share-field id="coast-age" type="number" min="0" step="1" value="35">
               </label>
               <label>目標年齡
-                <input id="coast-target-age" type="number" min="0" step="1" value="60">
+                <input data-share-field id="coast-target-age" type="number" min="0" step="1" value="60">
               </label>
               <label>現有投資資產（$）
-                <input id="coast-assets" type="number" min="0" step="1000" value="800000">
+                <input data-share-field id="coast-assets" type="number" min="0" step="1000" value="800000">
               </label>
               <label>每年開支（$）
-                <input id="coast-spending" type="number" min="0" step="1000" value="300000">
+                <input data-share-field id="coast-spending" type="number" min="0" step="1000" value="300000">
               </label>
               <label>預期年回報（%）
-                <input id="coast-return" type="number" step="0.01" value="5">
+                <input data-share-field id="coast-return" type="number" step="0.01" value="5">
               </label>
               <label>提款率（%）
-                <input id="coast-withdrawal" type="number" min="0.1" step="0.1" value="4">
+                <input data-share-field id="coast-withdrawal" type="number" min="0.1" step="0.1" value="4">
               </label>
             </div>
           </form>
           <div id="coast-result" class="tool-result" aria-live="polite"></div>
+        </article>
+      </section>
+      <section class="research section-shell calc-page next-steps" aria-labelledby="next-steps-title">
+        <article class="tool-card">
+          <p class="eyebrow">NEXT STEP</p>
+          <h2 id="next-steps-title">下一步</h2>
+          <div class="tools-grid">
+          <a class="tools-card" href="./fire.html"><strong>FIRE 計算器</strong><span>繼續投入的話，何時可以完全財務自由？</span></a>
+          <a class="tools-card" href="./annuity.html"><strong>自製年金</strong><span>退休後如何提款：三種方法歷史回測。</span></a>
+          </div>
+          <p class="wizard-note">不合用？到<a href="./tools.html">全部工具</a>按情境再選。</p>
         </article>
       </section>
     </main>

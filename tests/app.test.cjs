@@ -727,6 +727,7 @@ test("header links follow the order a reader meets the sections", () => {
     { href: "#sources", label: "資料來源" },
     { href: "./backtest.html", label: "全球分散回測" },
     { href: "./dip-strategy.html", label: "撈底策略" },
+    { href: "./tools.html", label: "全部工具" },
     { href: "./wizard.html", label: "60 秒選 ETF" },
     { href: "./risk.html", label: "風險評估" },
     { href: "./calculator.html", label: "月供計算器" },

@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#121814">
     <meta name="description" content="買樓 vs 租樓：比較租樓與買樓的期末淨值、現金流和租樓節省或開支。教育用途，不構成投資建議。">
+    <meta property="og:title" content="基斯的理財投資筆記｜買樓 vs 租樓">
+    <meta property="og:description" content="買樓 vs 租樓：比較租樓與買樓的期末淨值、現金流和租樓節省或開支。教育用途，不構成投資建議。">
+    <meta property="og:type" content="website">
     <title>基斯的理財投資筆記｜買樓 vs 租樓</title>
     <link rel="icon" href="./favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -19,11 +22,12 @@
         }
       } catch (error) {}
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261226-dip">
+    <link rel="stylesheet" href="./styles.css?v=20261226-share">
     <script src="./theme.js?v=20261225-dark-default" defer></script>
     <script src="./rent-buy.js?v=20261226-tools2" defer></script>
+    <script src="./share.js?v=20261226-share" defer></script>
   </head>
-  <body>
+  <body data-share data-share-title="買樓 vs 租樓" data-share-result="#rent-buy-result">
     <header class="site-header">
       <a class="brand" href="./index.html">
         <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
@@ -80,35 +84,46 @@
           <p>先改假設，再看期末淨值和圖表。</p>
           <form id="rent-buy-form" class="calc-form">
             <div class="tool-controls">
-              <label>比較年期（年）<input id="rb-horizon" type="number" min="1" step="1" value="50"></label>
-              <label>樓價（$）<input id="rb-price" type="number" min="0" step="10000" value="1000000"></label>
-              <label>首期（%）<input id="rb-down" type="number" min="0" max="100" step="0.1" value="20"></label>
-              <label>買入成本（%）<input id="rb-closing" type="number" min="0" step="0.1" value="1"></label>
-              <label>賣出成本（%）<input id="rb-selling" type="number" min="0" step="0.1" value="5"></label>
-              <label>按揭利率（%）<input id="rb-rate" type="number" step="0.01" value="6"></label>
-              <label>還款年期（年）<input id="rb-amort" type="number" min="1" step="1" value="25"></label>
-              <label>物業稅（%）<input id="rb-tax" type="number" min="0" step="0.1" value="1"></label>
-              <label>維修（%）<input id="rb-maint" type="number" min="0" step="0.1" value="1"></label>
-              <label>家居保險（每月 $）<input id="rb-home-ins" type="number" min="0" step="10" value="300"></label>
-              <label>月租（$）<input id="rb-rent" type="number" min="0" step="0.01" value="4166.67"></label>
-              <label>租客保險（每月 $）<input id="rb-rent-ins" type="number" min="0" step="5" value="40"></label>
-              <label>本地股息（%）<input id="rb-local-div" type="number" step="0.01" value="0.60"></label>
-              <label>海外股息（%）<input id="rb-foreign-div" type="number" step="0.01" value="0.75"></label>
-              <label>利息收入（%）<input id="rb-income" type="number" step="0.01" value="0.67"></label>
-              <label>未實現資本增值（%）<input id="rb-unrealized" type="number" step="0.01" value="3.85"></label>
-              <label>已實現資本增值（%）<input id="rb-realized" type="number" step="0.01" value="0.43"></label>
-              <label>通脹（%）<input id="rb-inflation" type="number" step="0.01" value="2.5"></label>
-              <label>樓價升幅（%）<input id="rb-home-growth" type="number" step="0.01" value="3.5"></label>
+              <label>比較年期（年）<input data-share-field id="rb-horizon" type="number" min="1" step="1" value="50"></label>
+              <label>樓價（$）<input data-share-field id="rb-price" type="number" min="0" step="10000" value="1000000"></label>
+              <label>首期（%）<input data-share-field id="rb-down" type="number" min="0" max="100" step="0.1" value="20"></label>
+              <label>買入成本（%）<input data-share-field id="rb-closing" type="number" min="0" step="0.1" value="1"></label>
+              <label>賣出成本（%）<input data-share-field id="rb-selling" type="number" min="0" step="0.1" value="5"></label>
+              <label>按揭利率（%）<input data-share-field id="rb-rate" type="number" step="0.01" value="6"></label>
+              <label>還款年期（年）<input data-share-field id="rb-amort" type="number" min="1" step="1" value="25"></label>
+              <label>物業稅（%）<input data-share-field id="rb-tax" type="number" min="0" step="0.1" value="1"></label>
+              <label>維修（%）<input data-share-field id="rb-maint" type="number" min="0" step="0.1" value="1"></label>
+              <label>家居保險（每月 $）<input data-share-field id="rb-home-ins" type="number" min="0" step="10" value="300"></label>
+              <label>月租（$）<input data-share-field id="rb-rent" type="number" min="0" step="0.01" value="4166.67"></label>
+              <label>租客保險（每月 $）<input data-share-field id="rb-rent-ins" type="number" min="0" step="5" value="40"></label>
+              <label>本地股息（%）<input data-share-field id="rb-local-div" type="number" step="0.01" value="0.60"></label>
+              <label>海外股息（%）<input data-share-field id="rb-foreign-div" type="number" step="0.01" value="0.75"></label>
+              <label>利息收入（%）<input data-share-field id="rb-income" type="number" step="0.01" value="0.67"></label>
+              <label>未實現資本增值（%）<input data-share-field id="rb-unrealized" type="number" step="0.01" value="3.85"></label>
+              <label>已實現資本增值（%）<input data-share-field id="rb-realized" type="number" step="0.01" value="0.43"></label>
+              <label>通脹（%）<input data-share-field id="rb-inflation" type="number" step="0.01" value="2.5"></label>
+              <label>樓價升幅（%）<input data-share-field id="rb-home-growth" type="number" step="0.01" value="3.5"></label>
             </div>
             <fieldset class="calc-modes">
               <legend>圖表</legend>
-              <label><input type="radio" name="rent-buy-view" value="netWorth" checked> 淨值</label>
-              <label><input type="radio" name="rent-buy-view" value="cashFlow"> 現金流</label>
-              <label><input type="radio" name="rent-buy-view" value="savings"> 租樓節省／開支</label>
+              <label><input data-share-field type="radio" name="rent-buy-view" value="netWorth" checked> 淨值</label>
+              <label><input data-share-field type="radio" name="rent-buy-view" value="cashFlow"> 現金流</label>
+              <label><input data-share-field type="radio" name="rent-buy-view" value="savings"> 租樓節省／開支</label>
             </fieldset>
           </form>
           <div id="rent-buy-result" class="tool-result" aria-live="polite"></div>
           <div class="chart-frame" id="rent-buy-chart"></div>
+        </article>
+      </section>
+      <section class="research section-shell calc-page next-steps" aria-labelledby="next-steps-title">
+        <article class="tool-card">
+          <p class="eyebrow">NEXT STEP</p>
+          <h2 id="next-steps-title">下一步</h2>
+          <div class="tools-grid">
+          <a class="tools-card" href="./calculator.html"><strong>月供計算器</strong><span>租樓省下的錢每月投資，長遠值多少？</span></a>
+          <a class="tools-card" href="./fire.html"><strong>FIRE 計算器</strong><span>住屋決定如何影響退休目標？</span></a>
+          </div>
+          <p class="wizard-note">不合用？到<a href="./tools.html">全部工具</a>按情境再選。</p>
         </article>
       </section>
     </main>
