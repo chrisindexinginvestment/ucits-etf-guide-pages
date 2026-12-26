@@ -673,34 +673,6 @@ const allocationEstimate = ({ amountHkd, legs, quotes, fxRates }) => {
   };
 };
 
-const rebalanceEstimate = ({ rows, thresholdPp }) => {
-  const usable = (rows || []).map((row) => ({
-    ticker: row.ticker,
-    targetPct: Number(row.targetPct),
-    value: Number(row.value),
-  }));
-  const total = usable.reduce((sum, row) => sum + (Number.isFinite(row.value) ? row.value : 0), 0);
-  return usable.map((row) => {
-    const currentPct = total > 0 && Number.isFinite(row.value) ? (row.value / total) * 100 : null;
-    const driftPp = currentPct === null || !Number.isFinite(row.targetPct) ? null : currentPct - row.targetPct;
-    const targetValue = total > 0 && Number.isFinite(row.targetPct) ? total * (row.targetPct / 100) : null;
-    const trade = targetValue === null || !Number.isFinite(row.value) ? null : targetValue - row.value;
-    const flagged = Number.isFinite(thresholdPp) && driftPp !== null && Math.abs(driftPp) > thresholdPp;
-    return { ...row, currentPct, driftPp, trade, flagged };
-  });
-};
-
-const formatPlain = (value) => Number.isFinite(value)
-  ? value.toLocaleString("en-HK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-  : "待核實";
-
-const signedAmount = (value, currency) => {
-  if (!Number.isFinite(value)) return "待核實";
-  const prefix = value > 0 ? "買入 " : value < 0 ? "賣出 " : "不變 ";
-  const amount = currency === "USD" ? formatMoney(Math.abs(value), "USD", 2) : formatPlain(Math.abs(value));
-  return `${prefix}${amount}`;
-};
-
 const initTools = (etfs, marketData) => {
   const amountInput = document.querySelector("#alloc-amount");
   const legsElement = document.querySelector("#alloc-legs");
@@ -708,14 +680,7 @@ const initTools = (etfs, marketData) => {
   const addLegButton = document.querySelector("#alloc-add");
   const presetBalanced = document.querySelector("#alloc-preset-80");
   const presetTilt = document.querySelector("#alloc-preset-60");
-  const rebalanceLegs = document.querySelector("#rebalance-legs");
-  const rebalanceMode = document.querySelector("#rebalance-mode");
-  const rebalanceThreshold = document.querySelector("#rebalance-threshold");
-  const rebalanceResult = document.querySelector("#rebalance-result");
-  const rebalanceAdd = document.querySelector("#rebalance-add");
-  const rebalancePreset80 = document.querySelector("#rebalance-preset-80");
-  const rebalancePreset60 = document.querySelector("#rebalance-preset-60");
-  if (!amountInput || !legsElement || !resultElement || !rebalanceLegs) return;
+  if (!amountInput || !legsElement || !resultElement) return;
 
   const tickerOptions = (selected) => etfs.map((etf) => {
     const label = etf.displayTicker || etf.ticker;
@@ -725,10 +690,6 @@ const initTools = (etfs, marketData) => {
   let legs = [
     { ticker: "VALU", weight: 80 },
     { ticker: "CBU0", weight: 20 },
-  ];
-  let holdings = [
-    { ticker: "VALU", target: 80, amount: "" },
-    { ticker: "CBU0", target: 20, amount: "" },
   ];
 
   const renderAllocation = (rebuildLegs = true) => {
@@ -770,53 +731,6 @@ const initTools = (etfs, marketData) => {
     resultElement.innerHTML = `<p>${blocked || fxText}</p><p>${weightText}</p><ul>${lines}</ul>${leftover}<p class="tool-note">報價是快照賣價，不是即時可成交價；實際交易價格會不同。未計佣金。港元股數用上面的匯率換算，只供估算。</p>`;
   };
 
-  const valueFromHolding = (row) => {
-    const amount = Number(row.amount);
-    if (!Number.isFinite(amount) || amount < 0 || row.amount === "") return { ok: false, reason: "未輸入" };
-    if (rebalanceMode.value !== "units") return { ok: true, value: amount, currency: "同一貨幣" };
-    const quote = marketData.quotes?.[row.ticker];
-    if (!quote || !Number.isFinite(quote.ask) || !Number.isFinite(quote.fxRateToUsd)) {
-      return { ok: false, reason: "未有快照賣價或兌美元匯率" };
-    }
-    return { ok: true, value: amount * quote.ask * quote.fxRateToUsd, currency: "USD" };
-  };
-
-  const renderRebalance = (rebuildLegs = true) => {
-    if (rebuildLegs) rebalanceLegs.innerHTML = holdings.map((row, index) => `<div class="tool-leg">
-      <label>ETF<select data-index="${index}" data-field="ticker">${tickerOptions(row.ticker)}</select></label>
-      <label>目標權重 %<input data-index="${index}" data-field="target" type="number" min="0" max="100" step="1" value="${row.target}"></label>
-      <label>${rebalanceMode.value === "units" ? "單位" : "現值"}<input data-index="${index}" data-field="amount" type="number" min="0" step="any" value="${escapeHtml(row.amount)}"></label>
-      ${holdings.length > 1 ? `<button type="button" class="filter-reset" data-remove-holding="${index}">移除</button>` : ""}
-    </div>`).join("");
-    const thresholdRaw = rebalanceThreshold.value.trim();
-    const thresholdPp = thresholdRaw === "" ? null : Number(thresholdRaw);
-    const valued = holdings.map((row) => ({ row, priced: valueFromHolding(row) }));
-    if (valued.some((item) => !item.priced.ok)) {
-      const problems = valued.filter((item) => !item.priced.ok).map((item) => `${item.row.ticker}：${item.priced.reason}`).join("、");
-      const missingNote = rebalanceMode.value === "units"
-        ? "用單位計算時，賣價乘報價裡的兌美元匯率，得到美元。"
-        : "請為每一列輸入同一種貨幣的現值。";
-      rebalanceResult.innerHTML = `<p>${escapeHtml(problems)}。未能計算漂移。</p><p class="tool-note">這是清單，不會下單。${missingNote}</p>`;
-      return;
-    }
-    const currency = valued[0]?.priced.currency || "同一貨幣";
-    const targetSum = holdings.reduce((sum, row) => sum + Number(row.target || 0), 0);
-    const estimated = rebalanceEstimate({
-      rows: valued.map((item) => ({ ticker: item.row.ticker, targetPct: Number(item.row.target), value: item.priced.value })),
-      thresholdPp: Number.isFinite(thresholdPp) ? thresholdPp : null,
-    });
-    const body = estimated.map((row) => {
-      const flag = row.flagged ? "超過門檻" : (Number.isFinite(thresholdPp) ? "未超過門檻" : "未設門檻");
-      return `<tr><td>${escapeHtml(row.ticker)}</td><td>${row.currentPct === null ? "—" : `${row.currentPct.toFixed(2)}%`}</td><td>${Number.isFinite(row.targetPct) ? `${row.targetPct.toFixed(2)}%` : "—"}</td><td>${row.driftPp === null ? "—" : `${row.driftPp > 0 ? "+" : ""}${row.driftPp.toFixed(2)} 個百分點`}</td><td>${signedAmount(row.trade, currency === "USD" ? "USD" : "")}</td><td>${flag}</td></tr>`;
-    }).join("");
-    const currencyNote = currency === "USD"
-      ? "用單位計算時，金額是美元。"
-      : "現值請用同一種貨幣，這裡不會換成港元。";
-    rebalanceResult.innerHTML = `<p>目標權重合計 ${targetSum.toFixed(1)}%。</p>
-      <div class="table-scroll"><table class="tool-table"><thead><tr><th>ETF</th><th>現時權重</th><th>目標權重</th><th>漂移</th><th>建議</th><th>門檻</th></tr></thead><tbody>${body}</tbody></table></div>
-      <p class="tool-note">${currencyNote}正數漂移表示現時權重高於目標，建議賣出；負數表示低於目標，建議買入。只列出，不會下單。差價與報價會變。</p>`;
-  };
-
   const onLegInput = (event) => {
     const index = Number(event.target?.dataset?.index ?? event.target?.getAttribute?.("data-index"));
     const field = event.target?.dataset?.field || event.target?.getAttribute?.("data-field");
@@ -848,45 +762,7 @@ const initTools = (etfs, marketData) => {
     renderAllocation();
   });
 
-  const onHoldingInput = (event) => {
-    const index = Number(event.target?.dataset?.index ?? event.target?.getAttribute?.("data-index"));
-    const field = event.target?.dataset?.field || event.target?.getAttribute?.("data-field");
-    if (!Number.isInteger(index) || !holdings[index] || !field) return;
-    holdings[index][field] = field === "amount" ? event.target.value : field === "target" ? Number(event.target.value) : event.target.value;
-    renderRebalance(false);
-  };
-  rebalanceLegs.addEventListener("input", onHoldingInput);
-  rebalanceLegs.addEventListener("change", onHoldingInput);
-  rebalanceLegs.addEventListener("click", (event) => {
-    const target = event.target;
-    const index = target?.dataset?.removeHolding ?? target?.getAttribute?.("data-remove-holding");
-    if (index === undefined || index === null || index === "") return;
-    holdings.splice(Number(index), 1);
-    renderRebalance();
-  });
-  rebalanceMode.addEventListener("change", renderRebalance);
-  rebalanceThreshold.addEventListener("input", () => renderRebalance(false));
-  if (rebalanceAdd) rebalanceAdd.addEventListener("click", () => {
-    if (holdings.length >= 8) return;
-    holdings.push({ ticker: etfs[0]?.ticker || "", target: 0, amount: "" });
-    renderRebalance();
-  });
-  const applyRebalancePreset = (next) => {
-    holdings = next;
-    renderRebalance();
-  };
-  if (rebalancePreset80) rebalancePreset80.addEventListener("click", () => applyRebalancePreset([
-    { ticker: "VALU", target: 80, amount: "" },
-    { ticker: "CBU0", target: 20, amount: "" },
-  ]));
-  if (rebalancePreset60) rebalancePreset60.addEventListener("click", () => applyRebalancePreset([
-    { ticker: "VALU", target: 60, amount: "" },
-    { ticker: "AVGS", target: 20, amount: "" },
-    { ticker: "CBU0", target: 20, amount: "" },
-  ]));
-
   renderAllocation();
-  renderRebalance();
 };
 
 const load = async () => {

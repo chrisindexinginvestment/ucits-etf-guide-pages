@@ -57,7 +57,8 @@ test("each calculator has its own page and the tools sit in a small dropdown", (
   assert.doesNotMatch(visible, /calculator\.js|sip-principal|sip-rate|每月供款在該期期初/);
   assert.match(rebalanceHtml, /<h1>再平衡計算器。<\/h1>/);
   assert.match(rebalanceHtml, /id="rebalance-legs"/);
-  assert.doesNotMatch(rebalanceHtml, /id="sip-form"|id="fire-form"|id="rent-buy-form"|港元/);
+  assert.doesNotMatch(rebalanceHtml, /id="sip-form"|id="fire-form"|id="rent-buy-form"|港元|首頁的年度再平衡清單/);
+  assert.doesNotMatch(index, /id="rebalance-tool"|年度再平衡清單/);
   assert.match(rentBuyHtml, /<h1>買樓 vs 租樓。<\/h1>/);
   assert.match(rentBuyHtml, /id="rent-buy-form"/);
   assert.match(rentBuyHtml, /https:\/\/research-tools\.pwlcapital\.com\/research\/rent-vs-buy/);

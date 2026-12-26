@@ -486,8 +486,6 @@ tbody tr.is-compared:hover .isin-cell { background: #eef5e8; }
 .tool-result { margin-top: 8px; color: #445148; font-size: 13px; line-height: 1.6; }
 .tool-result ul, .tool-result ol { margin: 8px 0; padding-left: 18px; }
 .tool-note { color: var(--muted); font-size: 12px; }
-.tool-table { min-width: 640px; }
-.tool-table th, .tool-table td { white-space: nowrap; }
 .glossary { margin-top: 22px; }
 .glossary h3 { margin-bottom: 8px; font-size: 16px; font-weight: 600; }
 .term { border-bottom: 1px solid rgba(58, 82, 63, .15); }
