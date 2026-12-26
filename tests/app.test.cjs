@@ -720,6 +720,7 @@ test("header links follow the order a reader meets the sections", () => {
   const links = [...navigation.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)]
     .map(([, href, label]) => ({ href, label }));
   assert.deepEqual(links, [
+    { href: "./wizard.html", label: "60 秒選 ETF" },
     { href: "#compare", label: "ETF 比較" },
     { href: "#allocation", label: "範例組合" },
     { href: "#method", label: "閱讀指引" },
