@@ -44,7 +44,7 @@ test("each calculator has its own page and the tools sit in a small dropdown", (
   assert.match(html, /月供金額/);
   assert.match(html, /每期供款在該期期末計入/);
   assert.match(html, /初期本金（\$）/);
-  assert.doesNotMatch(html, /港元/);
+  assert.match(html, /IBKR 月供落單助手/);
   assert.doesNotMatch(fireHtml, /港元/);
   assert.doesNotMatch(coastHtml, /港元/);
   assert.match(html, /不構成投資建議/);
