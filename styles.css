@@ -763,3 +763,33 @@ html[data-theme="dark"] .risk-block > p { color: #c5d0c8; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* 60 秒選 ETF wizard */
+.wizard-progress-track { height: 6px; margin: 14px 0 8px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.wizard-progress { height: 100%; width: 0; background: var(--green); transition: width .25s ease; }
+.wizard-step { margin: 0 0 18px; color: var(--muted); font-size: 12px; }
+.wizard-note { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.wizard-summary { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.wizard-options { display: grid; gap: 10px; margin: 18px 0; }
+.wizard-option { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--ink); cursor: pointer; font: inherit; text-align: left; }
+.wizard-option strong { font-size: 16px; }
+.wizard-option span { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.wizard-option:hover { border-color: #90a77b; }
+.wizard-option:focus-visible { outline: 2px solid #789555; outline-offset: 2px; }
+.wizard-option.is-selected { border-color: #789555; box-shadow: inset 0 0 0 1px #789555; }
+.wizard-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.wizard-link-button { display: inline-flex; align-items: center; text-decoration: none; }
+.wizard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0 22px; }
+.wizard-card { padding: 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
+.wizard-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.wizard-rank { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+.wizard-card strong { display: block; font-size: 14px; line-height: 1.5; }
+.wizard-card p { color: var(--muted); font-size: 12px; line-height: 1.65; }
+.wizard-facts { margin: 10px 0; padding-left: 18px; color: var(--ink); font-size: 13px; line-height: 1.8; }
+.wizard-reasons { color: var(--deep-green) !important; font-weight: 600; }
+.wizard-example { display: flex; height: 44px; margin: 12px 0; border-radius: 4px; overflow: hidden; }
+.wizard-leg { flex: var(--leg) 1 0; display: flex; align-items: center; justify-content: center; min-width: 0; padding: 0 6px; color: #17241e; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.wizard-leg-0 { background: #bbef62; }
+.wizard-leg-1 { background: #e0b56a; }
+.wizard-leg-2 { background: #9db8a4; }
+.wizard-empty h2 { margin-bottom: 8px; }
