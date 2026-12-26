@@ -783,12 +783,33 @@ const load = async () => {
     const tickerOrder = ["IWRL", "VALU", "VWRA", "FWRA", "ISAC", "IMID", "ACWD", "SWRD", "SWDA", "LVWC", "VWRD", "IWDA", "EIMI", "SPYL", "CSPX", "VUAA", "MXUS", "SPXS", "EXUS", "XUSE", "WEXU", "ESAN", "AVGS", "AVEM.L", "AVGC", "ZPRX", "ZPRV", "MVOL", "JPGL", "IWMO", "XDEM", "WMSE", "IFSW", "WSML", "EMVL", "LEMA", "IWVL", "CBU0", "CBU3", "CBU7", "AGGU", "AGGG", "AGAC", "IGLA", "VAGU", "VDTA", "VDST", "DTLA", "IB01", "BB3M"];
     const orderIndex = new Map(tickerOrder.map((ticker, index) => [ticker, index]));
     etfs.sort((left, right) => (orderIndex.get(left.ticker) ?? Number.MAX_SAFE_INTEGER) - (orderIndex.get(right.ticker) ?? Number.MAX_SAFE_INTEGER));
+    /* Wizard 等入口可用 ?compare=VALU,VWRA 預選並列比較（最多 3 隻，只接受清單內代號）。 */
+    try {
+      const requested = new URLSearchParams(window.location.search).get("compare");
+      if (requested) {
+        const known = new Set(etfs.map((etf) => etf.ticker));
+        for (const ticker of requested.split(",")) {
+          const clean = ticker.trim();
+          if (known.has(clean) && !comparisonTickers.includes(clean) && comparisonTickers.length < MAX_COMPARE) {
+            comparisonTickers.push(clean);
+          }
+        }
+      }
+    } catch (error) {}
     const researchDate = etfs[0]?.dataAsOf;
     dataDateElement.textContent = researchDate || "待更新";
     renderIssuerOptions(etfs);
     renderRows(etfs, marketData, performanceData);
     renderSources(etfs);
     renderQuoteStatus(marketData);
+    const syncCompareUrl = () => {
+      try {
+        const url = new URL(window.location.href);
+        if (comparisonTickers.length) url.searchParams.set("compare", comparisonTickers.join(","));
+        else url.searchParams.delete("compare");
+        window.history.replaceState(null, "", url.toString());
+      } catch (error) {}
+    };
     const rerender = () => renderRows(etfs, marketData, performanceData);
     searchElement.addEventListener("input", rerender);
     for (const filter of [categoryFilter, marketFilter, replicationFilter, factorFilter, issuerFilter, incomeFilter, tightSpreadFilter, hideLowLiquidityFilter]) {
@@ -818,6 +839,7 @@ const load = async () => {
       const ticker = input.dataset?.ticker || input.getAttribute?.("data-ticker");
       if (!ticker) return;
       if (!toggleComparison(ticker, Boolean(input.checked))) input.checked = false;
+      syncCompareUrl();
       rerender();
     };
     rowsElement.addEventListener("change", onCompareToggle);
@@ -839,6 +861,7 @@ const load = async () => {
     clearComparisonButton.addEventListener("click", () => {
       comparisonTickers.splice(0, comparisonTickers.length);
       compareLimitMessage = "";
+      syncCompareUrl();
       rerender();
     });
     comparisonPanel.addEventListener("click", (event) => {
@@ -849,6 +872,7 @@ const load = async () => {
         || (typeof target.closest === "function" ? target.closest("[data-remove-ticker]")?.getAttribute("data-remove-ticker") : null);
       if (!ticker) return;
       toggleComparison(ticker, false);
+      syncCompareUrl();
       rerender();
     });
   } catch (error) {
