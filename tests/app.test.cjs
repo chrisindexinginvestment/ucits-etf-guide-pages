@@ -726,6 +726,7 @@ test("header links follow the order a reader meets the sections", () => {
     { href: "#sources", label: "資料來源" },
     { href: "./backtest.html", label: "全球分散回測" },
     { href: "./annuity.html", label: "自製年金" },
+    { href: "./calculator.html", label: "月供計算器" },
   ]);
   assert.ok(html.indexOf('id="compare"') < html.indexOf('id="allocation"'));
   assert.ok(html.indexOf('id="allocation"') < html.indexOf('id="method"'));

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121814">
+    <meta name="description" content="月供計算器、FIRE 與 Coast FIRE：以港元估算最終金額、所需年期、每月供款，以及財務自由目標。教育用途，不構成投資建議。">
+    <title>基斯的理財投資筆記｜月供計算器</title>
+    <link rel="icon" href="./favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <script>
+      try {
+        if (localStorage.getItem("ucits-etf-theme") === "light") {
+          document.documentElement.removeAttribute("data-theme");
+          document.documentElement.style.colorScheme = "light";
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.style.colorScheme = "dark";
+        }
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261226-calc">
+    <script src="./theme.js?v=20261225-dark-default" defer></script>
+    <script src="./calculator.js?v=20261226-calc" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
+        <span>基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES</span></span>
+      </a>
+      <nav aria-label="主導覽">
+        <a href="./index.html#compare">ETF 比較</a>
+        <a href="./index.html#allocation">範例組合</a>
+        <a href="./index.html#method">閱讀指引</a>
+        <a href="./index.html#sources">資料來源</a>
+        <a href="./backtest.html">全球分散回測</a>
+        <a href="./annuity.html">自製年金</a>
+        <a href="./calculator.html" aria-current="page">月供計算器</a>
+      </nav>
+      <div class="header-social-links" aria-label="社交媒體聯絡方式">
+        <a href="https://www.threads.com/@chrisindexinginvestment" target="_blank" rel="noreferrer">Threads ↗</a>
+        <a href="https://www.instagram.com/chrisindexinginvestment/" target="_blank" rel="noreferrer">Instagram ↗</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-pressed="true" aria-label="切換至淺色模式">淺色模式</button>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">教育用途，不是下單指示</p>
+        <h1>月供、FIRE 與 Coast FIRE。</h1>
+        <p>用你填上的假設回報，估算月供結果、財務自由目標，以及現在需要準備多少才可停止供款。金額以港元計。這是教育計算，不構成投資建議。</p>
+        <ul class="page-facts">
+          <li>月供計算器可選計算最終金額、所需年期或月供金額。</li>
+          <li>每期供款在該期期末計入，期內先按收益率增長。</li>
+          <li>年收益率會換成相等的月收益率，年期亦會換成月數，避免年供和月供混在一起。</li>
+        </ul>
+      </section>
+      <section class="research section-shell calc-page">
+        <article class="tool-card" id="sip-calculator" aria-labelledby="sip-title">
+          <p class="eyebrow">MONTHLY INVESTING</p>
+          <h2 id="sip-title">月供計算器</h2>
+          <p>先選要計算的項目。正在計算的數字不用填。</p>
+          <form id="sip-form" class="calc-form">
+            <fieldset class="calc-modes">
+              <legend>計算項目</legend>
+              <label><input type="radio" name="sip-mode" value="final" checked> 最終金額</label>
+              <label><input type="radio" name="sip-mode" value="period"> 所需年期</label>
+              <label><input type="radio" name="sip-mode" value="contribution"> 月供金額</label>
+            </fieldset>
+            <p class="calc-mode-note" id="sip-mode-note">用初期本金、每期投資、年期和收益率，計算最終金額。</p>
+            <div class="tool-controls">
+              <label id="sip-principal-field">初期本金（港元）
+                <input id="sip-principal" type="number" min="0" step="1000" value="100000">
+              </label>
+              <label id="sip-contribution-field">每期投資（港元）
+                <input id="sip-contribution" type="number" min="0" step="100" value="5000">
+              </label>
+              <label id="sip-contribution-unit-field">供款頻率
+                <select id="sip-contribution-unit">
+                  <option value="month" selected>每月</option>
+                  <option value="year">每年</option>
+                </select>
+              </label>
+              <label id="sip-period-field">投資年期
+                <input id="sip-period" type="number" min="0.1" step="1" value="20">
+              </label>
+              <label id="sip-period-unit-field">年期單位
+                <select id="sip-period-unit">
+                  <option value="year" selected>年</option>
+                  <option value="month">月</option>
+                </select>
+              </label>
+              <label>收益率（%）
+                <input id="sip-rate" type="number" step="0.01" value="6">
+              </label>
+              <label>收益率單位
+                <select id="sip-rate-unit">
+                  <option value="year" selected>年</option>
+                  <option value="month">月</option>
+                </select>
+              </label>
+              <label id="sip-target-field" hidden>目標最終金額（港元）
+                <input id="sip-target" type="number" min="0" step="1000" value="2000000" disabled>
+              </label>
+            </div>
+          </form>
+          <div id="sip-result" class="tool-result" aria-live="polite"></div>
+        </article>
+
+        <article class="tool-card" id="fire-calculator" aria-labelledby="fire-title">
+          <p class="eyebrow">FINANCIAL INDEPENDENCE</p>
+          <h2 id="fire-title">FIRE 計算器</h2>
+          <p>FIRE 目標等於每年開支除以提款率。其後按現有資產、每年投入和預期年回報，估算何時達到目標。</p>
+          <form id="fire-form" class="calc-form">
+            <div class="tool-controls">
+              <label>現年
+                <input id="fire-age" type="number" min="0" step="1" value="35">
+              </label>
+              <label>現有投資資產（港元）
+                <input id="fire-assets" type="number" min="0" step="1000" value="800000">
+              </label>
+              <label>每年開支（港元）
+                <input id="fire-spending" type="number" min="0" step="1000" value="300000">
+              </label>
+              <label>每年投入（港元）
+                <input id="fire-contribution" type="number" min="0" step="1000" value="180000">
+              </label>
+              <label>預期年回報（%）
+                <input id="fire-return" type="number" step="0.01" value="5">
+              </label>
+              <label>提款率（%）
+                <input id="fire-withdrawal" type="number" min="0.1" step="0.1" value="4">
+              </label>
+            </div>
+          </form>
+          <div id="fire-result" class="tool-result" aria-live="polite"></div>
+        </article>
+
+        <article class="tool-card" id="coast-calculator" aria-labelledby="coast-title">
+          <p class="eyebrow">COAST FIRE</p>
+          <h2 id="coast-title">Coast FIRE 計算器</h2>
+          <p>Coast FIRE 是現在需要持有的金額。之後即使不再投入，只靠預期回報增長，到目標年齡仍可達到 FIRE 目標。</p>
+          <form id="coast-form" class="calc-form">
+            <div class="tool-controls">
+              <label>現年
+                <input id="coast-age" type="number" min="0" step="1" value="35">
+              </label>
+              <label>目標年齡
+                <input id="coast-target-age" type="number" min="0" step="1" value="60">
+              </label>
+              <label>現有投資資產（港元）
+                <input id="coast-assets" type="number" min="0" step="1000" value="800000">
+              </label>
+              <label>每年開支（港元）
+                <input id="coast-spending" type="number" min="0" step="1000" value="300000">
+              </label>
+              <label>預期年回報（%）
+                <input id="coast-return" type="number" step="0.01" value="5">
+              </label>
+              <label>提款率（%）
+                <input id="coast-withdrawal" type="number" min="0.1" step="0.1" value="4">
+              </label>
+            </div>
+          </form>
+          <div id="coast-result" class="tool-result" aria-live="polite"></div>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>資料只作教育及研究用途，不構成投資、稅務或法律建議。計算採用固定假設回報，實際結果會隨市場、費用和稅項改變。</p>
+      <a class="back-top" href="./index.html">返回比較頁</a>
+    </footer>
+  </body>
+</html>
