@@ -537,6 +537,7 @@ tbody tr.is-compared:hover .isin-cell { background: #eef5e8; }
 .research-table thead th { border-top: 0; background: #eff3ed; }
 .calc-page { gap: 22px; }
 .calc-page .tool-card h2 { margin-bottom: 8px; font-size: clamp(26px, 3vw, 36px); }
+.calc-page .tool-card a { color: #355245; font-weight: 600; }
 .calc-form { margin: 0; }
 .calc-modes { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; }
 .calc-modes legend { padding: 0 4px; color: var(--muted); font-size: 11px; }
@@ -614,7 +615,8 @@ html[data-theme="dark"] .about-author p { color: #c5d0c8; }
 html[data-theme="dark"] .hk-source-links a,
 html[data-theme="dark"] .header-term,
 html[data-theme="dark"] .about-links a,
-html[data-theme="dark"] .page-hero a { color: #c5e08a; }
+html[data-theme="dark"] .page-hero a,
+html[data-theme="dark"] .calc-page .tool-card a { color: #c5e08a; }
 html[data-theme="dark"] .hk-source-links a:hover,
 html[data-theme="dark"] .header-term:hover,
 html[data-theme="dark"] .source-links a:hover { color: #bbef62; }
