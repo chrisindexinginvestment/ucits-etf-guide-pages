@@ -97,6 +97,9 @@ test("each calculator has its own page and the tools sit in a small dropdown", (
     assert.match(page, /<a href="\.\/rebalance\.html"(?: aria-current="page")?>再平衡計算器<\/a>/);
     assert.match(page, /<a href="\.\/rent-buy\.html"(?: aria-current="page")?>買樓 vs 租樓<\/a>/);
     assert.match(page, /<a href="\.\/mpf-tvc\.html"(?: aria-current="page")?>MPF自願供款\/扣稅年金計算器<\/a>/);
+    assert.match(page, /<a href="\.\/annuity\.html"(?: aria-current="page")?>自製年金<\/a>/);
+    assert.match(page, /MPF自願供款\/扣稅年金計算器<\/a>\s*<a href="\.\/annuity\.html"(?: aria-current="page")?>自製年金<\/a>/);
+    assert.doesNotMatch(page, /<\/details>\s*<a href="\.\/annuity\.html"(?: aria-current="page")?>自製年金<\/a>/);
   }
   assert.match(index, /理財小工具/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");

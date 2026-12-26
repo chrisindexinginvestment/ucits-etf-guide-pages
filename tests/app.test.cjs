@@ -726,7 +726,6 @@ test("header links follow the order a reader meets the sections", () => {
     { href: "#sources", label: "資料來源" },
     { href: "./backtest.html", label: "全球分散回測" },
     { href: "./dip-strategy.html", label: "撈底策略" },
-    { href: "./annuity.html", label: "自製年金" },
     { href: "./risk.html", label: "風險評估" },
     { href: "./calculator.html", label: "月供計算器" },
     { href: "./fire.html", label: "FIRE 計算器" },
@@ -734,10 +733,13 @@ test("header links follow the order a reader meets the sections", () => {
     { href: "./rebalance.html", label: "再平衡計算器" },
     { href: "./rent-buy.html", label: "買樓 vs 租樓" },
     { href: "./mpf-tvc.html", label: "MPF自願供款/扣稅年金計算器" },
+    { href: "./annuity.html", label: "自製年金" },
   ]);
   assert.match(navigation, /<summary>回測<\/summary>/);
   assert.doesNotMatch(navigation, /<summary>全球分散回測<\/summary>/);
   assert.match(navigation, /<summary>理財小工具<\/summary>/);
+  assert.match(navigation, /<a href="\.\/mpf-tvc\.html">MPF自願供款\/扣稅年金計算器<\/a>\s*<a href="\.\/annuity\.html">自製年金<\/a>/);
+  assert.doesNotMatch(navigation, /<\/details>\s*<a href="\.\/annuity\.html">自製年金<\/a>/);
   assert.doesNotMatch(html, /<a href="\.\/calculator\.html">月供計算器<\/a>\s*<\/nav>/);
   assert.ok(html.indexOf('id="compare"') < html.indexOf('id="allocation"'));
   assert.ok(html.indexOf('id="allocation"') < html.indexOf('id="method"'));

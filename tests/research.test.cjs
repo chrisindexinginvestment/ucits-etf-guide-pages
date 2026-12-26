@@ -90,13 +90,15 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /<a href="\.\/coast-fire.html">Coast FIRE 計算器<\/a>/);
   assert.match(annuity, /<a href="\.\/rebalance.html">再平衡計算器<\/a>/);
   assert.match(annuity, /<a href="\.\/rent-buy.html">買樓 vs 租樓<\/a>/);
-  assert.match(annuity, /<a href="\.\/mpf-tvc.html">MPF自願供款\/扣稅年金計算器<\/a>/);
+  assert.match(annuity, /<a href="\.\/mpf-tvc.html">MPF自願供款\/扣稅年金計算器<\/a>\s*<a href="\.\/annuity\.html" aria-current="page">自製年金<\/a>/);
+  assert.doesNotMatch(annuity, /<\/details>\s*<a href="\.\/annuity\.html" aria-current="page">自製年金<\/a>/);
   assert.match(backtest, /<title>基斯的理財投資筆記｜全球分散回測<\/title>/);
   assert.match(backtest, /<h1>美國、美國以外，以及已發展市場小型價值。<\/h1>/);
   assert.match(backtest, /<summary>回測<\/summary>/);
   assert.match(backtest, /<a href="\.\/backtest\.html" aria-current="page">全球分散回測<\/a>/);
   assert.match(backtest, /<a href="\.\/dip-strategy\.html">撈底策略<\/a>/);
-  assert.match(backtest, /<a href="\.\/annuity\.html">自製年金<\/a>/);
+  assert.match(backtest, /<a href="\.\/mpf-tvc.html">MPF自願供款\/扣稅年金計算器<\/a>\s*<a href="\.\/annuity\.html">自製年金<\/a>/);
+  assert.doesNotMatch(backtest, /<\/details>\s*<a href="\.\/annuity\.html">自製年金<\/a>/);
   assert.match(backtest, /<summary>理財小工具<\/summary>/);
   assert.match(backtest, /<a href="\.\/risk.html">風險評估<\/a>/);
   assert.match(backtest, /<a href="\.\/calculator\.html">月供計算器<\/a>/);
