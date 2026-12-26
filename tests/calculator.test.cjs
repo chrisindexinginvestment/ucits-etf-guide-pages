@@ -337,16 +337,22 @@ test("MPF tax-deductible comparison uses the same contribution, fee drag, and in
   assert.equal(outcome.leader, "tvc");
   assert.equal(Math.round(outcome.direct), 4743491);
   assert.equal(Math.round(outcome.tvcTotal), 4792724);
-  assert.equal(Math.round(outcome.difference), 49233);
-  assert.equal(context.formatMoney(outcome.difference), "$49,233");
+  close(outcome.cumulativeAdvantage, outcome.tvcTotal / outcome.direct - 1, 10);
+  close(outcome.annualizedAdvantage, (outcome.tvcTotal / outcome.direct) ** (1 / 30) - 1, 10);
+  assert.equal(outcome.withinLiquidityGap, true);
+  assert.equal(context.formatPercent(outcome.cumulativeAdvantage, 2), "1.04%");
+  assert.equal(context.formatPercent(outcome.annualizedAdvantage, 3), "0.034%");
 });
 
-test("the result names the winning side, or says the two ending amounts are the same", () => {
+test("the result names the winning side with cumulative and annualized percentages", () => {
   const source = fs.readFileSync(path.join(root, "mpf-tvc.js"), "utf8");
   assert.match(source, /MPF 自願供款／扣稅年金勝/);
   assert.match(source, /投資全球指數勝/);
   assert.match(source, /兩邊期末金額相同/);
-  assert.doesNotMatch(source, /扣稅一邊較高|直接投資全球指數較高/);
+  assert.match(source, /累計贏/);
+  assert.match(source, /年化贏/);
+  assert.match(source, /建議使用可以自由進出的全球指數/);
+  assert.doesNotMatch(source, /高出 \$|扣稅一邊較高|直接投資全球指數較高/);
 
   const indexWins = context.compareTvcAnnuity({
     currentAge: 35,
@@ -360,6 +366,11 @@ test("the result names the winning side, or says the two ending amounts are the 
   assert.equal(indexWins.ok, true);
   assert.equal(indexWins.leader, "index");
   assert.ok(indexWins.direct > indexWins.tvcTotal);
+  close(indexWins.cumulativeAdvantage, indexWins.direct / indexWins.tvcTotal - 1, 10);
+  close(indexWins.annualizedAdvantage, (indexWins.direct / indexWins.tvcTotal) ** (1 / 30) - 1, 10);
+  assert.equal(indexWins.withinLiquidityGap, false);
+  assert.equal(context.formatPercent(indexWins.cumulativeAdvantage, 2), "13.71%");
+  assert.equal(context.formatPercent(indexWins.annualizedAdvantage, 3), "0.429%");
 
   const same = context.compareTvcAnnuity({
     currentAge: 35,
@@ -373,6 +384,34 @@ test("the result names the winning side, or says the two ending amounts are the 
   assert.equal(same.ok, true);
   assert.equal(same.leader, "tie");
   close(same.tvcTotal, same.direct, 8);
+  assert.equal(same.cumulativeAdvantage, 0);
+  assert.equal(same.annualizedAdvantage, 0);
+  assert.equal(same.withinLiquidityGap, true);
+
+  const justInside = context.compareTvcAnnuity({
+    currentAge: 35,
+    withdrawalAge: 65,
+    contribution: 60000,
+    deductibleAmount: 60000,
+    expectedReturn: 0.06,
+    feeDifference: 0.0087,
+    taxRate: 0.17,
+  });
+  const justOutside = context.compareTvcAnnuity({
+    currentAge: 35,
+    withdrawalAge: 65,
+    contribution: 60000,
+    deductibleAmount: 60000,
+    expectedReturn: 0.06,
+    feeDifference: 0.0086,
+    taxRate: 0.17,
+  });
+  assert.equal(justInside.leader, "tvc");
+  assert.equal(justInside.withinLiquidityGap, true);
+  assert.ok(justInside.annualizedAdvantage <= 0.001);
+  assert.equal(justOutside.leader, "tvc");
+  assert.equal(justOutside.withinLiquidityGap, false);
+  assert.ok(justOutside.annualizedAdvantage > 0.001);
 });
 
 test("deduction cannot exceed contribution, the entered deductible amount, or the statutory cap", () => {

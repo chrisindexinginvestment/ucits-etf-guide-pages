@@ -1,12 +1,31 @@
 const STATUTORY_DEDUCTION_CAP = 60000;
 const MAX_COMPARE_YEARS = 80;
 const TVC_WITHDRAWAL_AGE = 65;
+const LIQUIDITY_GAP_LIMIT = 0.001;
 
 function formatMoney(value) {
   if (!Number.isFinite(value)) return "—";
   const rounded = Math.round(value);
   const sign = rounded < 0 ? "-" : "";
   return `${sign}$${Math.abs(rounded).toLocaleString("en-HK")}`;
+}
+
+function formatPercent(value, digits) {
+  if (!Number.isFinite(value)) return "—";
+  return `${(value * 100).toFixed(digits)}%`;
+}
+
+function advantageFromTotals(winnerTotal, loserTotal, years) {
+  if (![winnerTotal, loserTotal, years].every(Number.isFinite) || years <= 0) return null;
+  if (loserTotal <= 0) {
+    if (winnerTotal <= 0) return { cumulative: 0, annualized: 0 };
+    return null;
+  }
+  const ratio = winnerTotal / loserTotal;
+  return {
+    cumulative: ratio - 1,
+    annualized: ratio ** (1 / years) - 1,
+  };
 }
 
 function readNumber(element) {
@@ -74,6 +93,11 @@ function compareTvcAnnuity(input) {
   if (difference > 0.5) leader = "tvc";
   else if (difference < -0.5) leader = "index";
 
+  const winnerTotal = leader === "index" ? direct : tvcTotal;
+  const loserTotal = leader === "index" ? tvcTotal : direct;
+  const advantage = advantageFromTotals(winnerTotal, loserTotal, years);
+  if (!advantage) return { ok: false, reason: "invalid" };
+
   return {
     ok: true,
     years,
@@ -91,6 +115,9 @@ function compareTvcAnnuity(input) {
     direct,
     difference,
     leader,
+    cumulativeAdvantage: advantage.cumulative,
+    annualizedAdvantage: advantage.annualized,
+    withinLiquidityGap: Math.abs(advantage.annualized) <= LIQUIDITY_GAP_LIMIT + 1e-12,
     capApplied: deductibleAmount > STATUTORY_DEDUCTION_CAP,
     earlyWithdrawal: withdrawalAge < TVC_WITHDRAWAL_AGE,
   };
@@ -122,7 +149,17 @@ function renderMpfTvc() {
     return;
   }
 
+  const cumulativeText = formatPercent(outcome.cumulativeAdvantage, 2);
+  const annualizedText = formatPercent(outcome.annualizedAdvantage, 3);
+  let resultText = "兩邊期末金額相同";
+  if (outcome.leader === "tvc") {
+    resultText = `MPF 自願供款／扣稅年金勝，累計贏 ${cumulativeText}，年化贏 ${annualizedText}`;
+  } else if (outcome.leader === "index") {
+    resultText = `投資全球指數勝，累計贏 ${cumulativeText}，年化贏 ${annualizedText}`;
+  }
+
   const rows = [
+    ["比較結果", resultText, "calc-result"],
     ["比較年期", `${Number(outcome.years.toFixed(2))} 年`],
     ["每年可扣稅金額", formatMoney(outcome.deductible)],
     ["每年節省稅款", formatMoney(outcome.yearlyTaxSaved)],
@@ -132,15 +169,10 @@ function renderMpfTvc() {
     ["直接投資全球指數", formatMoney(outcome.direct)],
   ];
 
-  if (outcome.leader === "tvc") {
-    rows.push(["比較結果", `MPF 自願供款／扣稅年金勝，高出 ${formatMoney(outcome.difference)}`]);
-  } else if (outcome.leader === "index") {
-    rows.push(["比較結果", `投資全球指數勝，高出 ${formatMoney(-outcome.difference)}`]);
-  } else {
-    rows.push(["比較結果", "兩邊期末金額相同"]);
-  }
-
   const notes = [];
+  if (outcome.withinLiquidityGap) {
+    notes.push("年化差距在 10 個基點以內。MPF 自願供款／扣稅年金的資金不能自由進出，建議使用可以自由進出的全球指數。");
+  }
   if (outcome.capApplied) {
     notes.push(`每年可以扣稅的份額高於法定合計上限 ${formatMoney(STATUTORY_DEDUCTION_CAP)}，計算時以上限為準。`);
   }
@@ -149,9 +181,9 @@ function renderMpfTvc() {
   }
   notes.push("這是按固定假設計算的教育結果，不是保證，也不構成稅務或投資建議。");
 
-  result.innerHTML = `<dl class="calc-figures">${rows.map(([label, value]) => (
-    `<div><dt>${label}</dt><dd>${value}</dd></div>`
-  )).join("")}</dl><p class="calc-mode-note">${notes.join(" ")}</p>`;
+  result.innerHTML = `<dl class="calc-figures">${rows.map(([label, value, extra]) => (
+    `<div${extra ? ` class="${extra}"` : ""}><dt>${label}</dt><dd>${value}</dd></div>`
+  )).join("")}</dl>${notes.map((note) => `<p class="calc-mode-note">${note}</p>`).join("")}`;
 }
 
 if (typeof document !== "undefined") {
