@@ -19,7 +19,7 @@
         }
       } catch (error) {}
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261225-benchmark">
+    <link rel="stylesheet" href="./styles.css?v=20261226-tools">
     <script src="./theme.js?v=20261225-dark-default" defer></script>
     <script src="./app.js?v=20261225-compact" defer></script>
   </head>
@@ -36,6 +36,16 @@
         <a href="#sources">資料來源</a>
         <a href="./backtest.html">全球分散回測</a>
         <a href="./annuity.html">自製年金</a>
+        <details class="nav-tools">
+          <summary>理財小工具</summary>
+          <div class="nav-tools-menu">
+            <a href="./calculator.html">月供計算器</a>
+            <a href="./fire.html">FIRE 計算器</a>
+            <a href="./coast-fire.html">Coast FIRE 計算器</a>
+            <a href="./rebalance.html">再平衡計算器</a>
+            <a href="./rent-buy.html">買樓 vs 租樓</a>
+          </div>
+        </details>
       </nav>
       <div class="header-social-links" aria-label="社交媒體聯絡方式">
         <a href="https://www.threads.com/@chrisindexinginvestment" target="_blank" rel="noreferrer">Threads ↗</a>
@@ -493,6 +503,7 @@
           <li><time datetime="2026-12-25">2026-12-25</time>：更新 Yahoo Finance 年化回報，配置計算器改用歐洲中央銀行港元匯率。比較表加上可停留的欄名，並說明未滿年期的回報。同日亦把 50 隻基金的官方 factsheet 更新至 2026 年 11 月 30 日。頁首加上深色模式切換，未選擇時預設以深色模式顯示。</li>
           <li><time datetime="2026-12-25">2026-12-25</time>：比較表欄名改為「追蹤/基準誤差」。指數基金仍顯示追蹤誤差；AVGS、AVGC 及 AVEM.L 改列相對比較基準的回報差距。</li>
           <li><time datetime="2026-12-25">2026-12-25</time>：Avantis 回報差距欄只列成立至今年化差距。1 年、3 年、5 年年化欄不再重複年期名稱；基金未滿該年期時留空。</li>
+          <li><time datetime="2026-12-26">2026-12-26</time>：加入理財小工具，可分別開啟月供、FIRE、Coast FIRE、再平衡，以及買樓 vs 租樓計算。</li>
         </ul>
       </section>
 
