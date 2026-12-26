@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#121814">
     <meta name="description" content="再平衡計算器：按現值和目標權重列出漂移，以及建議買入或賣出。只列出，不會下單。教育用途，不構成投資建議。">
+    <meta property="og:title" content="基斯的理財投資筆記｜再平衡計算器">
+    <meta property="og:description" content="再平衡計算器：按現值和目標權重列出漂移，以及建議買入或賣出。只列出，不會下單。教育用途，不構成投資建議。">
+    <meta property="og:type" content="website">
     <title>基斯的理財投資筆記｜再平衡計算器</title>
     <link rel="icon" href="./favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -19,11 +22,12 @@
         }
       } catch (error) {}
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261226-dip">
+    <link rel="stylesheet" href="./styles.css?v=20261226-share">
     <script src="./theme.js?v=20261225-dark-default" defer></script>
     <script src="./rebalance.js?v=20261226-tools2" defer></script>
+    <script src="./share.js?v=20261226-share" defer></script>
   </head>
-  <body>
+  <body data-share data-share-title="再平衡計算器" data-share-result="#rebalance-result">
     <header class="site-header">
       <a class="brand" href="./index.html">
         <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
@@ -73,7 +77,7 @@
           <h2 id="rebalance-title">再平衡計算器</h2>
           <p>現值用同一單位填寫即可。</p>
           <div class="tool-controls">
-            <label>漂移門檻（百分點，可留空）<input id="rebalance-threshold" type="number" min="0" step="0.1" placeholder="例如 5"></label>
+            <label>漂移門檻（百分點，可留空）<input data-share-field id="rebalance-threshold" type="number" min="0" step="0.1" placeholder="例如 5"></label>
             <div class="tool-presets">
               <button class="filter-reset" id="rebalance-preset" type="button">重設例子</button>
               <button class="filter-reset" id="rebalance-add" type="button">新增一項</button>
@@ -81,6 +85,17 @@
           </div>
           <div id="rebalance-legs"></div>
           <div id="rebalance-result" class="tool-result" aria-live="polite"></div>
+        </article>
+      </section>
+      <section class="research section-shell calc-page next-steps" aria-labelledby="next-steps-title">
+        <article class="tool-card">
+          <p class="eyebrow">NEXT STEP</p>
+          <h2 id="next-steps-title">下一步</h2>
+          <div class="tools-grid">
+          <a class="tools-card" href="./index.html#allocation"><strong>配置計算器</strong><span>重新檢視目標權重同範例組合。</span></a>
+          <a class="tools-card" href="./index.html#compare"><strong>ETF 比較表</strong><span>換倉前並列查看費用、差價與規模。</span></a>
+          </div>
+          <p class="wizard-note">不合用？到<a href="./tools.html">全部工具</a>按情境再選。</p>
         </article>
       </section>
     </main>

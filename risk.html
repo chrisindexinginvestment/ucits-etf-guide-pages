@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#121814">
     <meta name="description" content="風險評估：分開了解承受風險的能力、意願，以及達到目標需要承擔多少風險。教育用途，不構成投資建議。">
+    <meta property="og:title" content="基斯的理財投資筆記｜風險評估">
+    <meta property="og:description" content="風險評估：分開了解承受風險的能力、意願，以及達到目標需要承擔多少風險。教育用途，不構成投資建議。">
+    <meta property="og:type" content="website">
     <title>基斯的理財投資筆記｜風險評估</title>
     <link rel="icon" href="./favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -19,11 +22,12 @@
         }
       } catch (error) {}
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261226-dip">
+    <link rel="stylesheet" href="./styles.css?v=20261226-share">
     <script src="./theme.js?v=20261225-dark-default" defer></script>
     <script src="./risk.js?v=20261226-risk4" defer></script>
+    <script src="./share.js?v=20261226-share" defer></script>
   </head>
-  <body>
+  <body data-share data-share-title="風險評估" data-share-result="#risk-result" data-share-submit="#risk-form">
     <header class="site-header">
       <a class="brand" href="./index.html">
         <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
@@ -85,73 +89,73 @@
 
               <fieldset class="risk-question">
                 <legend>1. 這筆錢預計在多久之後開始使用？</legend>
-                <label><input type="radio" name="q1" value="A"> 3 年內</label>
-                <label><input type="radio" name="q1" value="B"> 3 年至 5 年</label>
-                <label><input type="radio" name="q1" value="C"> 6 年至 10 年</label>
-                <label><input type="radio" name="q1" value="D"> 10 年以上</label>
+                <label><input data-share-field type="radio" name="q1" value="A"> 3 年內</label>
+                <label><input data-share-field type="radio" name="q1" value="B"> 3 年至 5 年</label>
+                <label><input data-share-field type="radio" name="q1" value="C"> 6 年至 10 年</label>
+                <label><input data-share-field type="radio" name="q1" value="D"> 10 年以上</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>2. 開始使用之後，這筆錢需要維持多久？</legend>
-                <label><input type="radio" name="q2" value="A"> 一次過使用</label>
-                <label><input type="radio" name="q2" value="B"> 維持 1 年至 5 年</label>
-                <label><input type="radio" name="q2" value="C"> 維持 6 年至 15 年</label>
-                <label><input type="radio" name="q2" value="D"> 維持 15 年以上</label>
+                <label><input data-share-field type="radio" name="q2" value="A"> 一次過使用</label>
+                <label><input data-share-field type="radio" name="q2" value="B"> 維持 1 年至 5 年</label>
+                <label><input data-share-field type="radio" name="q2" value="C"> 維持 6 年至 15 年</label>
+                <label><input data-share-field type="radio" name="q2" value="D"> 維持 15 年以上</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>3. 未來 5 年內，你預計會從這筆投資中提取多少？</legend>
-                <label><input type="radio" name="q3" value="A"> 大部分或全部</label>
-                <label><input type="radio" name="q3" value="B"> 一部分，大約四分之一至一半</label>
-                <label><input type="radio" name="q3" value="C"> 小部分，大約四分之一以下</label>
-                <label><input type="radio" name="q3" value="D"> 不會提取</label>
+                <label><input data-share-field type="radio" name="q3" value="A"> 大部分或全部</label>
+                <label><input data-share-field type="radio" name="q3" value="B"> 一部分，大約四分之一至一半</label>
+                <label><input data-share-field type="radio" name="q3" value="C"> 小部分，大約四分之一以下</label>
+                <label><input data-share-field type="radio" name="q3" value="D"> 不會提取</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>4. 除了這筆投資，你的應急儲蓄可以支付多少個月的必要開支？</legend>
-                <label><input type="radio" name="q4" value="A"> 不足 3 個月</label>
-                <label><input type="radio" name="q4" value="B"> 3 個月至 6 個月</label>
-                <label><input type="radio" name="q4" value="C"> 6 個月至 12 個月</label>
-                <label><input type="radio" name="q4" value="D"> 12 個月以上</label>
+                <label><input data-share-field type="radio" name="q4" value="A"> 不足 3 個月</label>
+                <label><input data-share-field type="radio" name="q4" value="B"> 3 個月至 6 個月</label>
+                <label><input data-share-field type="radio" name="q4" value="C"> 6 個月至 12 個月</label>
+                <label><input data-share-field type="radio" name="q4" value="D"> 12 個月以上</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>5. 未來幾年，你的收入有多穩定？</legend>
-                <label><input type="radio" name="q5" value="A"> 不穩定，收入可能隨時中斷或大幅減少</label>
-                <label><input type="radio" name="q5" value="B"> 一般，收入有時會波動</label>
-                <label><input type="radio" name="q5" value="C"> 穩定</label>
-                <label><input type="radio" name="q5" value="D"> 很穩定，而且預計未來幾年不會改變</label>
+                <label><input data-share-field type="radio" name="q5" value="A"> 不穩定，收入可能隨時中斷或大幅減少</label>
+                <label><input data-share-field type="radio" name="q5" value="B"> 一般，收入有時會波動</label>
+                <label><input data-share-field type="radio" name="q5" value="C"> 穩定</label>
+                <label><input data-share-field type="radio" name="q5" value="D"> 很穩定，而且預計未來幾年不會改變</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>6. 如果主要收入中斷半年，你有沒有其他收入或資產可以維持日常生活？</legend>
-                <label><input type="radio" name="q6" value="A"> 沒有</label>
-                <label><input type="radio" name="q6" value="B"> 有一部分，但不夠應付半年</label>
-                <label><input type="radio" name="q6" value="C"> 大致足夠</label>
-                <label><input type="radio" name="q6" value="D"> 足夠，而且不會影響這筆投資</label>
+                <label><input data-share-field type="radio" name="q6" value="A"> 沒有</label>
+                <label><input data-share-field type="radio" name="q6" value="B"> 有一部分，但不夠應付半年</label>
+                <label><input data-share-field type="radio" name="q6" value="C"> 大致足夠</label>
+                <label><input data-share-field type="radio" name="q6" value="D"> 足夠，而且不會影響這筆投資</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>7. 你目前有沒有高息債務，例如信用卡循環欠款？</legend>
-                <label><input type="radio" name="q7" value="A"> 有，而且金額不小</label>
-                <label><input type="radio" name="q7" value="B"> 有，但金額不大</label>
-                <label><input type="radio" name="q7" value="C"> 沒有</label>
+                <label><input data-share-field type="radio" name="q7" value="A"> 有，而且金額不小</label>
+                <label><input data-share-field type="radio" name="q7" value="B"> 有，但金額不大</label>
+                <label><input data-share-field type="radio" name="q7" value="C"> 沒有</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>8. 如果這筆投資的價值下跌四成，你的日常生活或財務計劃會受到多大影響？</legend>
-                <label><input type="radio" name="q8" value="A"> 會嚴重影響，可能要借入或被迫賣出</label>
-                <label><input type="radio" name="q8" value="B"> 會有明顯影響，但可以應付</label>
-                <label><input type="radio" name="q8" value="C"> 影響不大</label>
-                <label><input type="radio" name="q8" value="D"> 幾乎沒有影響</label>
+                <label><input data-share-field type="radio" name="q8" value="A"> 會嚴重影響，可能要借入或被迫賣出</label>
+                <label><input data-share-field type="radio" name="q8" value="B"> 會有明顯影響，但可以應付</label>
+                <label><input data-share-field type="radio" name="q8" value="C"> 影響不大</label>
+                <label><input data-share-field type="radio" name="q8" value="D"> 幾乎沒有影響</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>9. 這筆錢大約佔你全部儲蓄和投資的多少？</legend>
-                <label><input type="radio" name="q9" value="A"> 差不多全部</label>
-                <label><input type="radio" name="q9" value="B"> 一半以上</label>
-                <label><input type="radio" name="q9" value="C"> 大約一半</label>
-                <label><input type="radio" name="q9" value="D"> 少於一半</label>
+                <label><input data-share-field type="radio" name="q9" value="A"> 差不多全部</label>
+                <label><input data-share-field type="radio" name="q9" value="B"> 一半以上</label>
+                <label><input data-share-field type="radio" name="q9" value="C"> 大約一半</label>
+                <label><input data-share-field type="radio" name="q9" value="D"> 少於一半</label>
               </fieldset>
             </section>
 
@@ -161,111 +165,111 @@
 
               <fieldset class="risk-question">
                 <legend>10. 回顧你過去的財務決定，你一般怎樣選擇？</legend>
-                <label><input type="radio" name="q10" value="A"> 幾乎每次都選最穩妥的做法</label>
-                <label><input type="radio" name="q10" value="B"> 多數選較穩妥的做法</label>
-                <label><input type="radio" name="q10" value="C"> 穩妥和爭取較高回報之間大致平衡</label>
-                <label><input type="radio" name="q10" value="D"> 多數願意接受較大的上落，爭取較高回報</label>
-                <label><input type="radio" name="q10" value="E"> 幾乎每次都願意接受較大的上落，爭取較高回報</label>
+                <label><input data-share-field type="radio" name="q10" value="A"> 幾乎每次都選最穩妥的做法</label>
+                <label><input data-share-field type="radio" name="q10" value="B"> 多數選較穩妥的做法</label>
+                <label><input data-share-field type="radio" name="q10" value="C"> 穩妥和爭取較高回報之間大致平衡</label>
+                <label><input data-share-field type="radio" name="q10" value="D"> 多數願意接受較大的上落，爭取較高回報</label>
+                <label><input data-share-field type="radio" name="q10" value="E"> 幾乎每次都願意接受較大的上落，爭取較高回報</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>11. 做重大財務決定時，你通常先考慮哪一方面？</legend>
-                <label><input type="radio" name="q11" value="A"> 先考慮可能損失多少</label>
-                <label><input type="radio" name="q11" value="B"> 較多考慮可能的損失</label>
-                <label><input type="radio" name="q11" value="C"> 損失和得益同樣考慮</label>
-                <label><input type="radio" name="q11" value="D"> 較多考慮可能的得益</label>
-                <label><input type="radio" name="q11" value="E"> 先考慮可能的得益</label>
+                <label><input data-share-field type="radio" name="q11" value="A"> 先考慮可能損失多少</label>
+                <label><input data-share-field type="radio" name="q11" value="B"> 較多考慮可能的損失</label>
+                <label><input data-share-field type="radio" name="q11" value="C"> 損失和得益同樣考慮</label>
+                <label><input data-share-field type="radio" name="q11" value="D"> 較多考慮可能的得益</label>
+                <label><input data-share-field type="radio" name="q11" value="E"> 先考慮可能的得益</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>12. 過去遇到投資價值明顯下跌時，你實際做了甚麼？</legend>
-                <label><input type="radio" name="q12" value="A"> 賣出全部或大部分</label>
-                <label><input type="radio" name="q12" value="B"> 賣出一部分</label>
-                <label><input type="radio" name="q12" value="C"> 沒有買賣，繼續持有</label>
-                <label><input type="radio" name="q12" value="D"> 繼續持有，並照原定計劃投入</label>
-                <label><input type="radio" name="q12" value="E"> 趁下跌增加投入</label>
-                <label><input type="radio" name="q12" value="F"> 我未曾遇過投資價值明顯下跌</label>
+                <label><input data-share-field type="radio" name="q12" value="A"> 賣出全部或大部分</label>
+                <label><input data-share-field type="radio" name="q12" value="B"> 賣出一部分</label>
+                <label><input data-share-field type="radio" name="q12" value="C"> 沒有買賣，繼續持有</label>
+                <label><input data-share-field type="radio" name="q12" value="D"> 繼續持有，並照原定計劃投入</label>
+                <label><input data-share-field type="radio" name="q12" value="E"> 趁下跌增加投入</label>
+                <label><input data-share-field type="radio" name="q12" value="F"> 我未曾遇過投資價值明顯下跌</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>13. 過去投資價值下跌之後，你要多久才回復平常的心情？</legend>
-                <label><input type="radio" name="q13" value="A"> 很長時間，甚至一直放不下</label>
-                <label><input type="radio" name="q13" value="B"> 一段時間</label>
-                <label><input type="radio" name="q13" value="C"> 不久</label>
-                <label><input type="radio" name="q13" value="D"> 很快，或者沒有特別受影響</label>
-                <label><input type="radio" name="q13" value="E"> 我未曾遇過投資價值下跌</label>
+                <label><input data-share-field type="radio" name="q13" value="A"> 很長時間，甚至一直放不下</label>
+                <label><input data-share-field type="radio" name="q13" value="B"> 一段時間</label>
+                <label><input data-share-field type="radio" name="q13" value="C"> 不久</label>
+                <label><input data-share-field type="radio" name="q13" value="D"> 很快，或者沒有特別受影響</label>
+                <label><input data-share-field type="radio" name="q13" value="E"> 我未曾遇過投資價值下跌</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>14. 市場大幅波動期間，你一般多久查看一次投資價值？</legend>
-                <label><input type="radio" name="q14" value="A"> 每日多次</label>
-                <label><input type="radio" name="q14" value="B"> 每日一次</label>
-                <label><input type="radio" name="q14" value="C"> 每星期一次</label>
-                <label><input type="radio" name="q14" value="D"> 每月一次</label>
-                <label><input type="radio" name="q14" value="E"> 每季或更少</label>
+                <label><input data-share-field type="radio" name="q14" value="A"> 每日多次</label>
+                <label><input data-share-field type="radio" name="q14" value="B"> 每日一次</label>
+                <label><input data-share-field type="radio" name="q14" value="C"> 每星期一次</label>
+                <label><input data-share-field type="radio" name="q14" value="D"> 每月一次</label>
+                <label><input data-share-field type="radio" name="q14" value="E"> 每季或更少</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>15. 你怎樣看投資價值的上落？</legend>
-                <label><input type="radio" name="q15" value="A"> 上落令我很不安，我寧願回報低一些</label>
-                <label><input type="radio" name="q15" value="B"> 上落令我不安</label>
-                <label><input type="radio" name="q15" value="C"> 上落是投資的一部分，我可以接受</label>
-                <label><input type="radio" name="q15" value="D"> 上落是獲得較高長期回報的代價，我願意接受</label>
-                <label><input type="radio" name="q15" value="E"> 上落對我來說是機會</label>
+                <label><input data-share-field type="radio" name="q15" value="A"> 上落令我很不安，我寧願回報低一些</label>
+                <label><input data-share-field type="radio" name="q15" value="B"> 上落令我不安</label>
+                <label><input data-share-field type="radio" name="q15" value="C"> 上落是投資的一部分，我可以接受</label>
+                <label><input data-share-field type="radio" name="q15" value="D"> 上落是獲得較高長期回報的代價，我願意接受</label>
+                <label><input data-share-field type="radio" name="q15" value="E"> 上落對我來說是機會</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>16. 你曾經因為擔心損失，而把原本打算長期投資的錢轉為現金或存款嗎？</legend>
-                <label><input type="radio" name="q16" value="A"> 有，而且多於一次</label>
-                <label><input type="radio" name="q16" value="B"> 有一次</label>
-                <label><input type="radio" name="q16" value="C"> 曾經考慮，但沒有這樣做</label>
-                <label><input type="radio" name="q16" value="D"> 沒有</label>
-                <label><input type="radio" name="q16" value="E"> 我未曾長期投資</label>
+                <label><input data-share-field type="radio" name="q16" value="A"> 有，而且多於一次</label>
+                <label><input data-share-field type="radio" name="q16" value="B"> 有一次</label>
+                <label><input data-share-field type="radio" name="q16" value="C"> 曾經考慮，但沒有這樣做</label>
+                <label><input data-share-field type="radio" name="q16" value="D"> 沒有</label>
+                <label><input data-share-field type="radio" name="q16" value="E"> 我未曾長期投資</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>17. 你怎樣形容自己面對財務損失的態度？</legend>
-                <label><input type="radio" name="q17" value="A"> 很難接受損失</label>
-                <label><input type="radio" name="q17" value="B"> 不太能接受損失</label>
-                <label><input type="radio" name="q17" value="C"> 可以接受一定程度的損失</label>
-                <label><input type="radio" name="q17" value="D"> 可以接受較大的損失</label>
-                <label><input type="radio" name="q17" value="E"> 損失對我影響不大</label>
+                <label><input data-share-field type="radio" name="q17" value="A"> 很難接受損失</label>
+                <label><input data-share-field type="radio" name="q17" value="B"> 不太能接受損失</label>
+                <label><input data-share-field type="radio" name="q17" value="C"> 可以接受一定程度的損失</label>
+                <label><input data-share-field type="radio" name="q17" value="D"> 可以接受較大的損失</label>
+                <label><input data-share-field type="radio" name="q17" value="E"> 損失對我影響不大</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>18. 如果一項投資長期回報較高，但期間可能多次下跌兩成以上，另一項回報較低但價值穩定，你會怎樣分配？</legend>
-                <label><input type="radio" name="q18" value="A"> 全部放在價值穩定的一項</label>
-                <label><input type="radio" name="q18" value="B"> 大部分放在價值穩定的一項</label>
-                <label><input type="radio" name="q18" value="C"> 兩項大約各半</label>
-                <label><input type="radio" name="q18" value="D"> 大部分放在長期回報較高的一項</label>
-                <label><input type="radio" name="q18" value="E"> 全部放在長期回報較高的一項</label>
+                <label><input data-share-field type="radio" name="q18" value="A"> 全部放在價值穩定的一項</label>
+                <label><input data-share-field type="radio" name="q18" value="B"> 大部分放在價值穩定的一項</label>
+                <label><input data-share-field type="radio" name="q18" value="C"> 兩項大約各半</label>
+                <label><input data-share-field type="radio" name="q18" value="D"> 大部分放在長期回報較高的一項</label>
+                <label><input data-share-field type="radio" name="q18" value="E"> 全部放在長期回報較高的一項</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>19. 你投資股票或股票基金有多久？</legend>
-                <label><input type="radio" name="q19" value="A"> 從未投資</label>
-                <label><input type="radio" name="q19" value="B"> 不足 2 年</label>
-                <label><input type="radio" name="q19" value="C"> 2 年至 5 年</label>
-                <label><input type="radio" name="q19" value="D"> 5 年至 10 年</label>
-                <label><input type="radio" name="q19" value="E"> 10 年以上</label>
+                <label><input data-share-field type="radio" name="q19" value="A"> 從未投資</label>
+                <label><input data-share-field type="radio" name="q19" value="B"> 不足 2 年</label>
+                <label><input data-share-field type="radio" name="q19" value="C"> 2 年至 5 年</label>
+                <label><input data-share-field type="radio" name="q19" value="D"> 5 年至 10 年</label>
+                <label><input data-share-field type="radio" name="q19" value="E"> 10 年以上</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>20. 你對股票和債券的基本特點了解多少？</legend>
-                <label><input type="radio" name="q20" value="A"> 不了解</label>
-                <label><input type="radio" name="q20" value="B"> 略為了解</label>
-                <label><input type="radio" name="q20" value="C"> 了解基本特點</label>
-                <label><input type="radio" name="q20" value="D"> 相當了解</label>
-                <label><input type="radio" name="q20" value="E"> 很了解</label>
+                <label><input data-share-field type="radio" name="q20" value="A"> 不了解</label>
+                <label><input data-share-field type="radio" name="q20" value="B"> 略為了解</label>
+                <label><input data-share-field type="radio" name="q20" value="C"> 了解基本特點</label>
+                <label><input data-share-field type="radio" name="q20" value="D"> 相當了解</label>
+                <label><input data-share-field type="radio" name="q20" value="E"> 很了解</label>
               </fieldset>
 
               <fieldset class="risk-question">
                 <legend>21. 你認為分散投資於全球股票市場，長遠而言是：</legend>
-                <label><input type="radio" name="q21" value="A"> 很大機會損失本金</label>
-                <label><input type="radio" name="q21" value="B"> 風險大於機會</label>
-                <label><input type="radio" name="q21" value="C"> 風險和機會參半</label>
-                <label><input type="radio" name="q21" value="D"> 機會大於風險</label>
-                <label><input type="radio" name="q21" value="E"> 長遠而言是累積財富的合理方法</label>
+                <label><input data-share-field type="radio" name="q21" value="A"> 很大機會損失本金</label>
+                <label><input data-share-field type="radio" name="q21" value="B"> 風險大於機會</label>
+                <label><input data-share-field type="radio" name="q21" value="C"> 風險和機會參半</label>
+                <label><input data-share-field type="radio" name="q21" value="D"> 機會大於風險</label>
+                <label><input data-share-field type="radio" name="q21" value="E"> 長遠而言是累積財富的合理方法</label>
               </fieldset>
             </section>
 
@@ -275,21 +279,21 @@
 
               <fieldset class="risk-question">
                 <legend>22. 這筆錢主要用作哪個目標？</legend>
-                <label><input type="radio" name="q22" value="A"> 退休或財務自由</label>
-                <label><input type="radio" name="q22" value="B"> 置業</label>
-                <label><input type="radio" name="q22" value="C"> 子女教育</label>
-                <label><input type="radio" name="q22" value="D"> 其他長期目標</label>
+                <label><input data-share-field type="radio" name="q22" value="A"> 退休或財務自由</label>
+                <label><input data-share-field type="radio" name="q22" value="B"> 置業</label>
+                <label><input data-share-field type="radio" name="q22" value="C"> 子女教育</label>
+                <label><input data-share-field type="radio" name="q22" value="D"> 其他長期目標</label>
               </fieldset>
 
               <div class="risk-money">
                 <label>23. 以今日的購買力計算，這個目標大約需要多少錢？（$）
-                  <input id="risk-target" type="number" min="0" step="1000" inputmode="decimal">
+                  <input data-share-field id="risk-target" type="number" min="0" step="1000" inputmode="decimal">
                 </label>
                 <label>24. 目前已為這個目標準備了多少錢？（$）
-                  <input id="risk-current" type="number" min="0" step="1000" inputmode="decimal">
+                  <input data-share-field id="risk-current" type="number" min="0" step="1000" inputmode="decimal">
                 </label>
                 <label>25. 之後每年大約可以為這個目標投入多少錢？（$）
-                  <input id="risk-yearly" type="number" min="0" step="1000" inputmode="decimal">
+                  <input data-share-field id="risk-yearly" type="number" min="0" step="1000" inputmode="decimal">
                 </label>
               </div>
             </section>
@@ -300,6 +304,17 @@
             </div>
           </form>
           <div id="risk-result" class="tool-result" aria-live="polite"></div>
+        </article>
+      </section>
+      <section class="research section-shell calc-page next-steps" aria-labelledby="next-steps-title">
+        <article class="tool-card">
+          <p class="eyebrow">NEXT STEP</p>
+          <h2 id="next-steps-title">下一步</h2>
+          <div class="tools-grid">
+          <a class="tools-card" href="./wizard.html"><strong>60 秒選 ETF</strong><span>用風險結果做參考，答 6 條問題篩選 shortlist。</span></a>
+          <a class="tools-card" href="./index.html#allocation"><strong>配置計算器</strong><span>按股債比例與金額，拆出每隻 ETF 買多少。</span></a>
+          </div>
+          <p class="wizard-note">不合用？到<a href="./tools.html">全部工具</a>按情境再選。</p>
         </article>
       </section>
     </main>
