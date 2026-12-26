@@ -71,6 +71,10 @@ test("each calculator has its own page and the tools sit in a small dropdown", (
   assert.match(mpfTvcHtml, /<title>基斯的理財投資筆記｜MPF自願供款\/扣稅年金計算器<\/title>/);
   assert.match(mpfTvcHtml, /<h1>MPF自願供款\/扣稅年金計算器。<\/h1>/);
   assert.match(mpfTvcHtml, /<a href="\.\/mpf-tvc\.html" aria-current="page">MPF自願供款\/扣稅年金計算器<\/a>/);
+  assert.match(mpfTvcHtml, /<summary>回測<\/summary>/);
+  assert.doesNotMatch(mpfTvcHtml, /<summary>全球分散回測<\/summary>/);
+  assert.match(mpfTvcHtml, /<a href="\.\/backtest\.html">全球分散回測<\/a>/);
+  assert.match(mpfTvcHtml, /<a href="\.\/dip-strategy\.html">撈底策略<\/a>/);
   assert.match(mpfTvcHtml, /現有年齡/);
   assert.match(mpfTvcHtml, /退休提領年齡/);
   assert.match(mpfTvcHtml, /每年供款（\$）/);
