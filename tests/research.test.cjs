@@ -80,7 +80,7 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /<title>基斯的理財投資筆記｜自製年金<\/title>/);
   assert.match(annuity, /<h1>自製年金。<\/h1>/);
   assert.match(annuity, /<a href="\.\/annuity\.html" aria-current="page">自製年金<\/a>/);
-  assert.match(annuity, /<summary>全球分散回測<\/summary>/);
+  assert.match(annuity, /<summary>回測<\/summary>/);
   assert.match(annuity, /<a href="\.\/backtest\.html">全球分散回測<\/a>/);
   assert.match(annuity, /<a href="\.\/dip-strategy\.html">撈底策略<\/a>/);
   assert.match(annuity, /<summary>理財小工具<\/summary>/);
@@ -92,7 +92,7 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /<a href="\.\/rent-buy.html">買樓 vs 租樓<\/a>/);
   assert.match(backtest, /<title>基斯的理財投資筆記｜全球分散回測<\/title>/);
   assert.match(backtest, /<h1>美國、美國以外，以及已發展市場小型價值。<\/h1>/);
-  assert.match(backtest, /<summary>全球分散回測<\/summary>/);
+  assert.match(backtest, /<summary>回測<\/summary>/);
   assert.match(backtest, /<a href="\.\/backtest\.html" aria-current="page">全球分散回測<\/a>/);
   assert.match(backtest, /<a href="\.\/dip-strategy\.html">撈底策略<\/a>/);
   assert.match(backtest, /<a href="\.\/annuity\.html">自製年金<\/a>/);
@@ -148,7 +148,7 @@ test("dip strategy page keeps the six cash-and-dip comparisons and the original 
   assert.match(dip, /<html lang="zh-Hant" data-theme="dark">/);
   assert.match(dip, /<title>基斯的理財投資筆記｜撈底策略<\/title>/);
   assert.match(dip, /<h1>撈底策略。<\/h1>/);
-  assert.match(dip, /<summary>全球分散回測<\/summary>/);
+  assert.match(dip, /<summary>回測<\/summary>/);
   assert.match(dip, /<a href="\.\/dip-strategy\.html" aria-current="page">撈底策略<\/a>/);
   assert.match(dip, /S&amp;P 500/);
   assert.match(dip, /1940 至 2026/);
@@ -173,7 +173,8 @@ test("dip strategy page keeps the six cash-and-dip comparisons and the original 
   assert.ok(fs.existsSync(path.join(root, "dip-chart.jpg")));
   for (const name of pages) {
     const html = fs.readFileSync(path.join(root, name), "utf8");
-    assert.match(html, /<summary>全球分散回測<\/summary>/, name);
+    assert.match(html, /<summary>回測<\/summary>/, name);
+    assert.doesNotMatch(html, /<summary>全球分散回測<\/summary>/, name);
     assert.match(html, /<a href="\.\/backtest\.html"(?: aria-current="page")?>全球分散回測<\/a>/, name);
     assert.match(html, /<a href="\.\/dip-strategy\.html"(?: aria-current="page")?>撈底策略<\/a>/, name);
   }

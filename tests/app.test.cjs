@@ -734,7 +734,8 @@ test("header links follow the order a reader meets the sections", () => {
     { href: "./rebalance.html", label: "再平衡計算器" },
     { href: "./rent-buy.html", label: "買樓 vs 租樓" },
   ]);
-  assert.match(navigation, /<summary>全球分散回測<\/summary>/);
+  assert.match(navigation, /<summary>回測<\/summary>/);
+  assert.doesNotMatch(navigation, /<summary>全球分散回測<\/summary>/);
   assert.match(navigation, /<summary>理財小工具<\/summary>/);
   assert.doesNotMatch(html, /<a href="\.\/calculator\.html">月供計算器<\/a>\s*<\/nav>/);
   assert.ok(html.indexOf('id="compare"') < html.indexOf('id="allocation"'));
