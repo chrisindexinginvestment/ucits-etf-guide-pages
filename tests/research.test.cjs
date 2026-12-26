@@ -90,6 +90,7 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /<a href="\.\/coast-fire.html">Coast FIRE 計算器<\/a>/);
   assert.match(annuity, /<a href="\.\/rebalance.html">再平衡計算器<\/a>/);
   assert.match(annuity, /<a href="\.\/rent-buy.html">買樓 vs 租樓<\/a>/);
+  assert.match(annuity, /<a href="\.\/mpf-tvc.html">MPF自願供款\/扣稅年金計算器<\/a>/);
   assert.match(backtest, /<title>基斯的理財投資筆記｜全球分散回測<\/title>/);
   assert.match(backtest, /<h1>美國、美國以外，以及已發展市場小型價值。<\/h1>/);
   assert.match(backtest, /<summary>回測<\/summary>/);
@@ -103,6 +104,7 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(backtest, /<a href="\.\/coast-fire.html">Coast FIRE 計算器<\/a>/);
   assert.match(backtest, /<a href="\.\/rebalance.html">再平衡計算器<\/a>/);
   assert.match(backtest, /<a href="\.\/rent-buy.html">買樓 vs 租樓<\/a>/);
+  assert.match(backtest, /<a href="\.\/mpf-tvc.html">MPF自願供款\/扣稅年金計算器<\/a>/);
   assert.match(index, /全球分散回測及自製年金頁/);
   assert.match(annuity, /MSCI World/);
   assert.match(annuity, /1,000,000/);
@@ -144,12 +146,13 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
 test("dip strategy page keeps the six cash-and-dip comparisons and the original chart", () => {
   const dip = fs.readFileSync(path.join(root, "dip-strategy.html"), "utf8");
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const pages = ["index.html", "annuity.html", "backtest.html", "calculator.html", "fire.html", "coast-fire.html", "rebalance.html", "rent-buy.html", "risk.html", "dip-strategy.html"];
+  const pages = ["index.html", "annuity.html", "backtest.html", "calculator.html", "fire.html", "coast-fire.html", "rebalance.html", "rent-buy.html", "risk.html", "dip-strategy.html", "mpf-tvc.html"];
   assert.match(dip, /<html lang="zh-Hant" data-theme="dark">/);
   assert.match(dip, /<title>基斯的理財投資筆記｜撈底策略<\/title>/);
   assert.match(dip, /<h1>撈底策略。<\/h1>/);
   assert.match(dip, /<summary>回測<\/summary>/);
   assert.match(dip, /<a href="\.\/dip-strategy\.html" aria-current="page">撈底策略<\/a>/);
+  assert.match(dip, /<a href="\.\/mpf-tvc.html">MPF自願供款\/扣稅年金計算器<\/a>/);
   assert.match(dip, /S&amp;P 500/);
   assert.match(dip, /1940 至 2026/);
   assert.match(dip, /100% 月供/);
