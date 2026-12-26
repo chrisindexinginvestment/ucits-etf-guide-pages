@@ -8,10 +8,9 @@
    需要按提交才出結果的頁面（如風險評估）可加 data-share-submit（form selector），
    還原後會代為提交一次。 */
 
-/* Analytics：未啟用。ohin 未有帳戶，暫不載入任何第三方追蹤 script。
-   之後如選用 privacy-friendly 方案（例如 GoatCounter／Plausible），
-   在此填 provider 與 site id，再按該服務文件加入 script；保持預設關閉。 */
-const ANALYTICS_CONFIG = { provider: null, siteId: null, enabled: false };
+/* Analytics：GoatCounter（cookieless、無個人追蹤）。每頁 </body> 前
+   載入 count.js；dashboard：chrisindexinginvestment.goatcounter.com。 */
+const ANALYTICS_CONFIG = { provider: "goatcounter", siteId: "chrisindexinginvestment", enabled: true };
 
 const SHARE_SITE_NAME = "基斯的理財投資筆記";
 
