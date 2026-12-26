@@ -727,7 +727,11 @@ test("header links follow the order a reader meets the sections", () => {
     { href: "./backtest.html", label: "全球分散回測" },
     { href: "./annuity.html", label: "自製年金" },
     { href: "./calculator.html", label: "月供計算器" },
+    { href: "./fire.html", label: "FIRE 計算器" },
+    { href: "./coast-fire.html", label: "Coast FIRE 計算器" },
   ]);
+  assert.match(navigation, /<summary>理財小工具<\/summary>/);
+  assert.doesNotMatch(html, /<a href="\.\/calculator\.html">月供計算器<\/a>\s*<\/nav>/);
   assert.ok(html.indexOf('id="compare"') < html.indexOf('id="allocation"'));
   assert.ok(html.indexOf('id="allocation"') < html.indexOf('id="method"'));
   assert.ok(html.indexOf('id="method"') < html.indexOf('id="sources"'));

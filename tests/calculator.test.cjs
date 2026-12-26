@@ -6,6 +6,8 @@ const { test } = require("node:test");
 
 const root = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "calculator.html"), "utf8");
+const fireHtml = fs.readFileSync(path.join(root, "fire.html"), "utf8");
+const coastHtml = fs.readFileSync(path.join(root, "coast-fire.html"), "utf8");
 const script = fs.readFileSync(path.join(root, "calculator.js"), "utf8");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const annuity = fs.readFileSync(path.join(root, "annuity.html"), "utf8");
@@ -17,10 +19,10 @@ const close = (actual, expected, digits = 6) => {
   assert.equal(Number(actual.toFixed(digits)), Number(expected.toFixed(digits)));
 };
 
-test("calculator page is linked like the other research pages and hides internal names", () => {
+test("each calculator has its own page and the tools sit in a small dropdown", () => {
   assert.match(html, /<html lang="zh-Hant" data-theme="dark">/);
   assert.match(html, /<title>基斯的理財投資筆記｜月供計算器<\/title>/);
-  assert.match(html, /<h1>月供、FIRE 與 Coast FIRE。<\/h1>/);
+  assert.match(html, /<h1>月供計算器。<\/h1>/);
   assert.match(html, /<a href="\.\/calculator\.html" aria-current="page">月供計算器<\/a>/);
   assert.match(html, /初期本金/);
   assert.match(html, /每期投資/);
@@ -29,19 +31,30 @@ test("calculator page is linked like the other research pages and hides internal
   assert.match(html, /最終金額/);
   assert.match(html, /所需年期/);
   assert.match(html, /月供金額/);
-  assert.match(html, /FIRE 計算器/);
-  assert.match(html, /Coast FIRE 計算器/);
   assert.match(html, /每期供款在該期期末計入/);
   assert.match(html, /港元/);
   assert.match(html, /不構成投資建議/);
+  assert.doesNotMatch(html, /id="fire-form"|id="coast-form"|FIRE 目標等於/);
+  assert.match(fireHtml, /<title>基斯的理財投資筆記｜FIRE 計算器<\/title>/);
+  assert.match(fireHtml, /<h1>FIRE 計算器。<\/h1>/);
+  assert.match(fireHtml, /id="fire-form"/);
+  assert.doesNotMatch(fireHtml, /id="sip-form"|id="coast-form"/);
+  assert.match(coastHtml, /<title>基斯的理財投資筆記｜Coast FIRE 計算器<\/title>/);
+  assert.match(coastHtml, /<h1>Coast FIRE 計算器。<\/h1>/);
+  assert.match(coastHtml, /id="coast-form"/);
+  assert.doesNotMatch(coastHtml, /id="sip-form"|id="fire-form"/);
   const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
   assert.doesNotMatch(visible, /calculator\.js|sip-principal|sip-rate|每月供款在該期期初/);
-  assert.match(index, /<a href="\.\/calculator\.html">月供計算器<\/a>/);
-  assert.match(annuity, /<a href="\.\/calculator\.html">月供計算器<\/a>/);
-  assert.match(backtest, /<a href="\.\/calculator\.html">月供計算器<\/a>/);
-  assert.match(index, /月供計算器頁/);
+  for (const page of [index, annuity, backtest, html, fireHtml, coastHtml]) {
+    assert.match(page, /<summary>理財小工具<\/summary>/);
+    assert.match(page, /<a href="\.\/calculator\.html"(?: aria-current="page")?>月供計算器<\/a>/);
+    assert.match(page, /<a href="\.\/fire\.html"(?: aria-current="page")?>FIRE 計算器<\/a>/);
+    assert.match(page, /<a href="\.\/coast-fire\.html"(?: aria-current="page")?>Coast FIRE 計算器<\/a>/);
+  }
+  assert.match(index, /理財小工具/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /\.tool-controls label\[hidden\], \.tool-leg label\[hidden\] \{ display: none; \}/);
+  assert.match(css, /\.nav-tools-menu \{/);
 });
 
 test("yearly and monthly rates that describe the same return give the same ending balance", () => {
