@@ -288,7 +288,7 @@ function needMessage(result) {
   }
 
   const neededText = need.neededLevel > 5
-    ? "所需年回報高於股票／債券 100/0 的假設回報"
+    ? "高於股票／債券 100/0 的假設回報"
     : `對應${mixLabel(need.neededLevel)}`;
   return `第 1 題選「${need.horizonLabel}」，計算用 ${need.years} 年。達到目標所需年回報約 ${rateText}，${neededText}。${comparison} 假設年回報只作示範：${assumed}。這些數字不是市場預測。`;
 }
