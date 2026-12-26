@@ -726,6 +726,7 @@ test("header links follow the order a reader meets the sections", () => {
     { href: "#sources", label: "資料來源" },
     { href: "./backtest.html", label: "全球分散回測" },
     { href: "./annuity.html", label: "自製年金" },
+    { href: "./risk.html", label: "風險評估" },
     { href: "./calculator.html", label: "月供計算器" },
     { href: "./fire.html", label: "FIRE 計算器" },
     { href: "./coast-fire.html", label: "Coast FIRE 計算器" },

@@ -5,7 +5,7 @@ const vm = require("node:vm");
 const { test } = require("node:test");
 
 const root = path.resolve(__dirname, "..");
-const pages = ["index.html", "annuity.html", "backtest.html", "calculator.html", "fire.html", "coast-fire.html", "rebalance.html", "rent-buy.html"].map((name) => ({
+const pages = ["index.html", "annuity.html", "backtest.html", "calculator.html", "fire.html", "coast-fire.html", "rebalance.html", "rent-buy.html", "risk.html"].map((name) => ({
   name,
   html: fs.readFileSync(path.join(root, name), "utf8"),
 }));

@@ -82,6 +82,7 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /<a href="\.\/annuity\.html" aria-current="page">自製年金<\/a>/);
   assert.match(annuity, /<a href="\.\/backtest\.html">全球分散回測<\/a>/);
   assert.match(annuity, /<summary>理財小工具<\/summary>/);
+  assert.match(annuity, /<a href="\.\/risk.html">風險評估<\/a>/);
   assert.match(annuity, /<a href="\.\/calculator\.html">月供計算器<\/a>/);
   assert.match(annuity, /<a href="\.\/fire.html">FIRE 計算器<\/a>/);
   assert.match(annuity, /<a href="\.\/coast-fire.html">Coast FIRE 計算器<\/a>/);
@@ -92,6 +93,7 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(backtest, /<a href="\.\/backtest\.html" aria-current="page">全球分散回測<\/a>/);
   assert.match(backtest, /<a href="\.\/annuity\.html">自製年金<\/a>/);
   assert.match(backtest, /<summary>理財小工具<\/summary>/);
+  assert.match(backtest, /<a href="\.\/risk.html">風險評估<\/a>/);
   assert.match(backtest, /<a href="\.\/calculator\.html">月供計算器<\/a>/);
   assert.match(backtest, /<a href="\.\/fire.html">FIRE 計算器<\/a>/);
   assert.match(backtest, /<a href="\.\/coast-fire.html">Coast FIRE 計算器<\/a>/);
