@@ -211,6 +211,13 @@ test("need never raises the ceiling and a blank target skips the need section", 
   const blank = context.assessRisk({ ...exampleOneAnswers, target: "" });
   assert.equal(blank.need.skipped, true);
   assert.equal(blank.ceiling, 3);
+  const missingAmounts = context.assessRisk({ ...exampleOneAnswers, current: "", yearly: "" });
+  assert.equal(missingAmounts.need.skipped, false);
+  assert.equal(missingAmounts.need.ok, false);
+  assert.equal(missingAmounts.need.reason, "missing-amounts");
+  assert.match(context.needMessage(missingAmounts), /空白不會當作 0/);
+  assert.match(context.needMessage(context.assessRisk(exampleOneAnswers)), /10 年以上/);
+  assert.match(context.needMessage(context.assessRisk(exampleOneAnswers)), /計算用 15 年/);
   const solved = context.requiredAnnualReturn({
     current: 200000,
     yearly: 120000,

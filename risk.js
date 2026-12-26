@@ -19,6 +19,12 @@ const ABILITY_CAPS = {
 };
 
 const HORIZON_YEARS = { A: 2, B: 4, C: 8, D: 15 };
+const HORIZON_LABELS = {
+  A: "3 年內",
+  B: "3 年至 5 年",
+  C: "6 年至 10 年",
+  D: "10 年以上",
+};
 const WILLINGNESS_QUESTIONS = [10, 11, 12, 13, 15, 16, 17, 18, 21];
 const SKIP_ANSWERS = { 12: "F", 13: "E", 16: "E" };
 const REQUIRED_QUESTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
@@ -192,40 +198,43 @@ function assessRisk(answers) {
   const target = parseAmount(answers.target);
   const need = { skipped: true };
   if (target != null) {
-    if (!Number.isFinite(target) || target < 0) {
-      need.skipped = false;
+    need.skipped = false;
+    if (!Number.isFinite(target) || target <= 0) {
       need.ok = false;
-      need.reason = "invalid";
+      need.reason = "invalid-target";
     } else {
       const current = parseAmount(answers.current);
       const yearly = parseAmount(answers.yearly);
-      const currentAmount = current == null ? 0 : current;
-      const yearlyAmount = yearly == null ? 0 : yearly;
       const years = HORIZON_YEARS[answers[1]];
-      const solved = requiredAnnualReturn({
-        current: currentAmount,
-        yearly: yearlyAmount,
-        years,
-        target,
-      });
-      need.skipped = false;
       need.years = years;
-      need.current = currentAmount;
-      need.yearly = yearlyAmount;
+      need.horizonLabel = HORIZON_LABELS[answers[1]];
       need.target = target;
       need.goal = answers[22] || "";
-      if (!solved.ok) {
+      if (current == null || yearly == null || !Number.isFinite(current) || !Number.isFinite(yearly) || current < 0 || yearly < 0) {
         need.ok = false;
-        need.reason = solved.reason;
+        need.reason = "missing-amounts";
       } else {
-        const neededLevel = neededLevelFromReturn(solved.rate);
-        need.ok = true;
-        need.rate = solved.rate;
-        need.neededLevel = neededLevel;
-        need.alreadyCovered = solved.alreadyCovered;
-        if (neededLevel > ceiling) need.comparison = "above";
-        else if (neededLevel < range.low) need.comparison = "below";
-        else need.comparison = "within";
+        const solved = requiredAnnualReturn({
+          current,
+          yearly,
+          years,
+          target,
+        });
+        need.current = current;
+        need.yearly = yearly;
+        if (!solved.ok) {
+          need.ok = false;
+          need.reason = solved.reason;
+        } else {
+          const neededLevel = neededLevelFromReturn(solved.rate);
+          need.ok = true;
+          need.rate = solved.rate;
+          need.neededLevel = neededLevel;
+          need.alreadyCovered = solved.alreadyCovered;
+          if (neededLevel > ceiling) need.comparison = "above";
+          else if (neededLevel < range.low) need.comparison = "below";
+          else need.comparison = "within";
+        }
       }
     }
   }
@@ -252,6 +261,12 @@ function needMessage(result) {
     if (need.reason === "unreachable") {
       return "按目前填寫的金額，這段時間內未能達到目標。可增加每年投入、延長時間或降低目標。";
     }
+    if (need.reason === "missing-amounts") {
+      return "已填目標金額，請一併填寫目前已準備的金額和每年投入。空白不會當作 0。";
+    }
+    if (need.reason === "invalid-target") {
+      return "請填寫大於 0 的目標金額，或留空以略過這一部分。";
+    }
     return "請填寫有效的目標金額、現有金額和每年投入。";
   }
 
@@ -269,7 +284,7 @@ function needMessage(result) {
   const neededText = need.neededLevel > 5
     ? "高於 100/0 的假設回報"
     : mixLabel(need.neededLevel);
-  return `以第 1 題的年期 ${need.years} 年計算，達到目標所需年回報約 ${rateText}，對應 ${neededText}。${comparison} 假設年回報只作示範：${assumed}。這些數字不是市場預測。`;
+  return `第 1 題選「${need.horizonLabel}」，計算用 ${need.years} 年。達到目標所需年回報約 ${rateText}，對應 ${neededText}。${comparison} 假設年回報只作示範：${assumed}。這些數字不是市場預測。`;
 }
 
 function renderResult(result) {
