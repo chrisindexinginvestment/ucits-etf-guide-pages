@@ -76,11 +76,13 @@ test("card lines wrap long text and cap with an ellipsis", () => {
   assert.deepEqual([...shareCardLines("短結果")], ["短結果"]);
 });
 
-test("analytics stays disabled and no third-party tracker is loaded", () => {
-  assert.equal(ANALYTICS_CONFIG.enabled, false);
-  assert.equal(ANALYTICS_CONFIG.provider, null);
+test("goatcounter analytics is loaded on every page and no other tracker", () => {
+  assert.equal(ANALYTICS_CONFIG.enabled, true);
+  assert.equal(ANALYTICS_CONFIG.provider, "goatcounter");
+  assert.equal(ANALYTICS_CONFIG.siteId, "chrisindexinginvestment");
   for (const name of fs.readdirSync(root).filter((file) => file.endsWith(".html"))) {
-    assert.doesNotMatch(read(name), /goatcounter|plausible|googletagmanager|google-analytics/i, name);
+    assert.match(read(name), /data-goatcounter="https:\/\/chrisindexinginvestment\.goatcounter\.com\/count"/, name);
+    assert.doesNotMatch(read(name), /plausible|googletagmanager|google-analytics/i, name);
   }
 });
 
