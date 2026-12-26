@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121814">
+    <meta name="description" content="比較 1940 至 2026 年 S&amp;P 500 總回報下，月供買入與幾種持有現金、逢跌加碼的撈底策略。研究用途，不構成投資建議。">
+    <title>基斯的理財投資筆記｜撈底策略</title>
+    <link rel="icon" href="./favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <script>
+      try {
+        if (localStorage.getItem("ucits-etf-theme") === "light") {
+          document.documentElement.removeAttribute("data-theme");
+          document.documentElement.style.colorScheme = "light";
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.style.colorScheme = "dark";
+        }
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261226-dip">
+    <script src="./theme.js?v=20261225-dark-default" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
+        <span>基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES</span></span>
+      </a>
+      <nav aria-label="主導覽">
+        <a href="./index.html#compare">ETF 比較</a>
+        <a href="./index.html#allocation">範例組合</a>
+        <a href="./index.html#method">閱讀指引</a>
+        <a href="./index.html#sources">資料來源</a>
+        <details class="nav-tools">
+          <summary>全球分散回測</summary>
+          <div class="nav-tools-menu">
+            <a href="./backtest.html">全球分散回測</a>
+            <a href="./dip-strategy.html" aria-current="page">撈底策略</a>
+          </div>
+        </details>
+        <a href="./annuity.html">自製年金</a>
+        <details class="nav-tools">
+          <summary>理財小工具</summary>
+          <div class="nav-tools-menu">
+            <a href="./risk.html">風險評估</a>
+            <a href="./calculator.html">月供計算器</a>
+            <a href="./fire.html">FIRE 計算器</a>
+            <a href="./coast-fire.html">Coast FIRE 計算器</a>
+            <a href="./rebalance.html">再平衡計算器</a>
+            <a href="./rent-buy.html">買樓 vs 租樓</a>
+          </div>
+        </details>
+      </nav>
+      <div class="header-social-links" aria-label="社交媒體聯絡方式">
+        <a href="https://www.threads.com/@chrisindexinginvestment" target="_blank" rel="noreferrer">Threads ↗</a>
+        <a href="https://www.instagram.com/chrisindexinginvestment/" target="_blank" rel="noreferrer">Instagram ↗</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-pressed="true" aria-label="切換至淺色模式">淺色模式</button>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">歷史比較</p>
+        <h1>撈底策略。</h1>
+        <p>經常有人分享撈底策略，內容多半是之後怎樣分批入市：跌夠 5%、10%、15% 或 20%，才動用預留資金，再分 3 批、5 批或 7 批買入。這樣既可做到「平均成本」，又可趁低吸納。聽起來不錯，但依據是甚麼？</p>
+        <p>以下用 1940 至 2026 年 S&amp;P 500 連股息再投入的總回報，以 100% 月供買入為基準，比較幾種撈底策略。</p>
+      </section>
+      <section class="research section-shell dip-page">
+        <article class="research-block">
+          <h2>六種做法</h2>
+          <p>基準是每月把資金全部買入。撈底策略則先保留一部分現金，等跌幅達到指定水平才加碼。現金以短期國庫券停泊。</p>
+          <div class="research-table-wrap">
+            <table class="research-table">
+              <thead>
+                <tr><th>做法</th><th>股票</th><th>現金</th><th>加碼</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>75%</td><td>25%</td><td>每跌 5%</td></tr>
+                <tr><td>2</td><td>75%</td><td>25%</td><td>每跌 10%</td></tr>
+                <tr><td>3</td><td>75%</td><td>25%</td><td>每跌 15%</td></tr>
+                <tr><td>4</td><td>75%</td><td>25%</td><td>每跌 20%</td></tr>
+                <tr><td>5</td><td>50%</td><td>50%</td><td>每跌 5%</td></tr>
+                <tr><td>6</td><td>25%</td><td>75%</td><td>每跌 5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="research-block">
+          <h2>相對月供的滾動 10 年差距</h2>
+          <p>圖中是各撈底策略減去 100% 月供之後的滾動 10 年年化回報。縱軸是年化回報差距，單位為百分點。橫軸是 10 年窗口的結束年份，由 1940 至 2025。正數代表撈底策略勝出，負數代表月供勝出。</p>
+          <div class="chart-frame chart-photo">
+            <img src="./dip-chart.jpg" width="1590" height="790" alt="撈底策略減去 100% 月供的滾動 10 年年化回報差距。六條線分別是 25% 現金逢 5%、10%、15%、20% 跌幅加碼，50% 現金逢 5% 跌幅加碼，以及 75% 現金逢 5% 跌幅加碼。虛線是月供基準，差距為 0 百分點。">
+          </div>
+          <p class="research-note">圖例依次為：25% 現金、逢 5% 跌幅；25% 現金、逢 10% 跌幅；25% 現金、逢 15% 跌幅；25% 現金、逢 20% 跌幅；50% 現金、逢 5% 跌幅；75% 現金、逢 5% 跌幅；以及月供基準（0 百分點）。畫面較窄時，可左右滑動圖表查看全部年份。</p>
+        </article>
+        <article class="research-block">
+          <h2>大部分時間落後月供</h2>
+          <p>圖中大部分時間都是負數，即撈底策略大部分時間落後。手上現金愈多，或要等到更深的跌幅才入場，落後往往更明顯。反過來說，除非能在 1970 年或 2008 年附近買到一次較大的底部，否則即使勝出，幅度也相對有限。</p>
+          <p>對一般投資者來說，最省事的做法是一直留在市場。</p>
+          <p>回撤期間，總有人有錢加倉，也有人抱怨沒有錢加倉。不必想太多，也不必因為怕錯過而急著入場。維持全數留在市場即可。作者亦不喜歡「平均成本法」這個說法。</p>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>資料只作教育及研究用途，不構成投資建議。過往表現不代表未來回報。</p>
+      <a class="back-top" href="./index.html">返回比較頁</a>
+    </footer>
+  </body>
+</html>

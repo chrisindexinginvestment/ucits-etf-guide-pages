@@ -17,6 +17,7 @@ const script = fs.readFileSync(path.join(root, "calculator.js"), "utf8");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const annuity = fs.readFileSync(path.join(root, "annuity.html"), "utf8");
 const backtest = fs.readFileSync(path.join(root, "backtest.html"), "utf8");
+const dip = fs.readFileSync(path.join(root, "dip-strategy.html"), "utf8");
 const context = vm.createContext({ console });
 vm.runInContext(script, context);
 vm.runInContext(rebalanceScript, context);
@@ -63,7 +64,7 @@ test("each calculator has its own page and the tools sit in a small dropdown", (
   assert.match(rentBuyHtml, /id="rent-buy-form"/);
   assert.match(rentBuyHtml, /https:\/\/research-tools\.pwlcapital\.com\/research\/rent-vs-buy/);
   assert.doesNotMatch(rentBuyHtml, /id="sip-form"|id="rebalance-legs"|港元|Canadian Dividends|PWL Capital Inc|加拿大|香港|差餉|應稅|Tax-Free|Taxable|province/);
-  for (const page of [index, annuity, backtest, html, fireHtml, coastHtml, rebalanceHtml, rentBuyHtml, riskHtml]) {
+  for (const page of [index, annuity, backtest, dip, html, fireHtml, coastHtml, rebalanceHtml, rentBuyHtml, riskHtml]) {
     assert.match(page, /<summary>理財小工具<\/summary>/);
     assert.match(page, /<a href="\.\/risk\.html"(?: aria-current="page")?>風險評估<\/a>/);
     assert.match(page, /<a href="\.\/calculator\.html"(?: aria-current="page")?>月供計算器<\/a>/);
