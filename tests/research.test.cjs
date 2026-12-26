@@ -134,5 +134,5 @@ test("annuity page uses the MSCI World 30-year study and hides internal names", 
   assert.match(annuity, /page-facts/);
   assert.doesNotMatch(index, /id="holding-cost"|持有成本估算/);
   assert.match(index, /id="allocation-calculator"/);
-  assert.match(index, /id="rebalance-tool"/);
+  assert.doesNotMatch(index, /id="rebalance-tool"|年度再平衡清單/);
 });

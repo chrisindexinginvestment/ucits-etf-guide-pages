@@ -61,7 +61,7 @@ const createApp = async () => {
     }),
   });
   vm.runInContext(script.replace(/load\(\);\s*$/, "globalThis.ready = load();"), context);
-  vm.runInContext("globalThis.api = { renderRows, renderSources, incomeTreatmentMarkup, toggleComparison, compareBySort, comparisonTickers, incomeClass, resolveHkdPerUsd, allocationEstimate, rebalanceEstimate };", context);
+  vm.runInContext("globalThis.api = { renderRows, renderSources, incomeTreatmentMarkup, toggleComparison, compareBySort, comparisonTickers, incomeClass, resolveHkdPerUsd, allocationEstimate };", context);
   await context.ready;
   assert.deepEqual(errors, []);
   return { document, api: context.api };
@@ -773,7 +773,7 @@ test("domicile comes from a recorded source and is not filled from the ISIN pref
   assert.match(cards, /data-ticker="IWRL"/);
 });
 
-test("allocation and rebalance use snapshot inputs without inventing HKD", async () => {
+test("allocation uses snapshot inputs without inventing HKD", async () => {
   const { api, document } = await createApp();
   const fx = api.resolveHkdPerUsd(marketData.fxRates);
   assert.equal(fx.source, "歐洲中央銀行");
@@ -817,23 +817,11 @@ test("allocation and rebalance use snapshot inputs without inventing HKD", async
   assert.ok(valued.leftoverHkd >= 0);
   assert.ok(valued.leftoverHkd < priceHkd);
 
-  const drift = api.rebalanceEstimate({
-    rows: [
-      { ticker: "VALU", targetPct: 60, value: 8000 },
-      { ticker: "CBU0", targetPct: 40, value: 2000 },
-    ],
-    thresholdPp: 5,
-  });
-  assert.equal(drift[0].currentPct, 80);
-  assert.equal(drift[0].driftPp, 20);
-  assert.equal(drift[0].trade, -2000);
-  assert.equal(drift[0].flagged, true);
-  assert.equal(drift[1].driftPp, -20);
-  assert.equal(drift[1].trade, 2000);
   assert.match(html, /id="allocation-calculator"/);
+  assert.match(html, /配置計算器/);
   assert.doesNotMatch(html, /id="holding-cost"|持有成本估算/);
-  assert.match(html, /id="rebalance-tool"/);
-  assert.match(html, /不會下單/);
+  assert.doesNotMatch(html, /id="rebalance-tool"|年度再平衡清單/);
+  assert.match(html, /<a href="\.\/rebalance\.html">再平衡計算器<\/a>/);
 });
 
 test("glossary, changelog, tax comparison and author stay in the existing voice", () => {

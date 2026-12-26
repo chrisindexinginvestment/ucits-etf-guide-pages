@@ -19,9 +19,9 @@
         }
       } catch (error) {}
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261226-tools">
+    <link rel="stylesheet" href="./styles.css?v=20261226-no-home-rebalance">
     <script src="./theme.js?v=20261225-dark-default" defer></script>
-    <script src="./app.js?v=20261225-compact" defer></script>
+    <script src="./app.js?v=20261226-no-home-rebalance" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -377,27 +377,6 @@
             <div id="alloc-legs"></div>
             <div id="alloc-result" class="tool-result"></div>
           </article>
-          <article class="tool-card" id="rebalance-tool" aria-labelledby="rebalance-tool-title">
-            <p class="eyebrow">REBALANCE LIST</p>
-            <h3 id="rebalance-tool-title">年度再平衡清單</h3>
-            <p>輸入每隻持倉的現值或單位，以及目標權重。清單顯示現時權重、漂移（百分點）和建議買入或賣出。可選門檻，例如只標示漂移超過 5 個百分點的持倉。只列出，不會下單。</p>
-            <div class="tool-controls">
-              <label>輸入方式
-                <select id="rebalance-mode">
-                  <option value="value">現值（同一貨幣）</option>
-                  <option value="units">單位（用快照換成美元）</option>
-                </select>
-              </label>
-              <label>漂移門檻（百分點，可留空）<input id="rebalance-threshold" type="number" min="0" step="0.1" placeholder="例如 5"></label>
-              <div class="tool-presets">
-                <button class="filter-reset" id="rebalance-preset-80" type="button">目標 VALU 80 / CBU0 20</button>
-                <button class="filter-reset" id="rebalance-preset-60" type="button">目標 VALU 60 / AVGS 20 / CBU0 20</button>
-                <button class="filter-reset" id="rebalance-add" type="button">新增一隻</button>
-              </div>
-            </div>
-            <div id="rebalance-legs"></div>
-            <div id="rebalance-result" class="tool-result"></div>
-          </article>
         </div>
       </section>
 
@@ -506,6 +485,7 @@
           <li><time datetime="2026-12-25">2026-12-25</time>：Avantis 回報差距欄只列成立至今年化差距。1 年、3 年、5 年年化欄不再重複年期名稱；基金未滿該年期時留空。</li>
           <li><time datetime="2026-12-26">2026-12-26</time>：加入理財小工具，可分別開啟月供、FIRE、Coast FIRE、再平衡，以及買樓 vs 租樓計算。</li>
           <li><time datetime="2026-12-26">2026-12-26</time>：加入風險評估頁，分開了解承受風險的能力、意願，以及達到目標需要承擔多少風險。</li>
+          <li><time datetime="2026-12-26">2026-12-26</time>：再平衡改在再平衡計算器頁處理，首頁只保留配置計算器。</li>
         </ul>
       </section>
 
