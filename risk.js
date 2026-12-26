@@ -210,9 +210,12 @@ function assessRisk(answers) {
       need.horizonLabel = HORIZON_LABELS[answers[1]];
       need.target = target;
       need.goal = answers[22] || "";
-      if (current == null || yearly == null || !Number.isFinite(current) || !Number.isFinite(yearly) || current < 0 || yearly < 0) {
+      if (current == null || yearly == null) {
         need.ok = false;
         need.reason = "missing-amounts";
+      } else if (!Number.isFinite(current) || !Number.isFinite(yearly) || current < 0 || yearly < 0) {
+        need.ok = false;
+        need.reason = "invalid-amounts";
       } else {
         const solved = requiredAnnualReturn({
           current,
@@ -264,6 +267,9 @@ function needMessage(result) {
     if (need.reason === "missing-amounts") {
       return "已填目標金額，請一併填寫目前已準備的金額和每年投入。空白不會當作 0。";
     }
+    if (need.reason === "invalid-amounts") {
+      return "現有金額和每年投入須為 0 或以上的數字。";
+    }
     if (need.reason === "invalid-target") {
       return "請填寫大於 0 的目標金額，或留空以略過這一部分。";
     }
@@ -282,9 +288,9 @@ function needMessage(result) {
   }
 
   const neededText = need.neededLevel > 5
-    ? "高於 100/0 的假設回報"
-    : mixLabel(need.neededLevel);
-  return `第 1 題選「${need.horizonLabel}」，計算用 ${need.years} 年。達到目標所需年回報約 ${rateText}，對應 ${neededText}。${comparison} 假設年回報只作示範：${assumed}。這些數字不是市場預測。`;
+    ? "所需年回報高於股票／債券 100/0 的假設回報"
+    : `對應${mixLabel(need.neededLevel)}`;
+  return `第 1 題選「${need.horizonLabel}」，計算用 ${need.years} 年。達到目標所需年回報約 ${rateText}，${neededText}。${comparison} 假設年回報只作示範：${assumed}。這些數字不是市場預測。`;
 }
 
 function renderResult(result) {
@@ -311,7 +317,8 @@ function renderResult(result) {
     const links = result.need.ok && result.need.comparison === "above"
       ? `<p>可到 <a href="./calculator.html">月供計算器</a> 估算增加投入或延長時間後的結果，或到 <a href="./fire.html">FIRE 計算器</a> 重看長期目標。</p>`
       : "";
-    needHtml = `<h3>需要承擔的風險</h3><p>${needMessage(result)}</p>${links}`;
+    const needClass = result.need.ok ? "" : ` class="calc-message"`;
+    needHtml = `<h3>需要承擔的風險</h3><p${needClass}>${needMessage(result)}</p>${links}`;
   }
 
   box.innerHTML = `

@@ -216,6 +216,9 @@ test("need never raises the ceiling and a blank target skips the need section", 
   assert.equal(missingAmounts.need.ok, false);
   assert.equal(missingAmounts.need.reason, "missing-amounts");
   assert.match(context.needMessage(missingAmounts), /空白不會當作 0/);
+  const negativeAmounts = context.assessRisk({ ...exampleOneAnswers, current: "-1" });
+  assert.equal(negativeAmounts.need.reason, "invalid-amounts");
+  assert.match(context.needMessage(negativeAmounts), /0 或以上/);
   assert.match(context.needMessage(context.assessRisk(exampleOneAnswers)), /10 年以上/);
   assert.match(context.needMessage(context.assessRisk(exampleOneAnswers)), /計算用 15 年/);
   const solved = context.requiredAnnualReturn({
