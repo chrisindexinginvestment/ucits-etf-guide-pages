@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#121814">
     <meta name="description" content="MPF自願供款/扣稅年金計算器：比較可扣稅強積金自願性供款或合資格延期年金，與直接投資全球指數。教育用途，不構成投資或稅務建議。">
+    <meta property="og:title" content="基斯的理財投資筆記｜MPF自願供款/扣稅年金計算器">
+    <meta property="og:description" content="MPF自願供款/扣稅年金計算器：比較可扣稅強積金自願性供款或合資格延期年金，與直接投資全球指數。教育用途，不構成投資或稅務建議。">
+    <meta property="og:type" content="website">
     <title>基斯的理財投資筆記｜MPF自願供款/扣稅年金計算器</title>
     <link rel="icon" href="./favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -19,11 +22,12 @@
         }
       } catch (error) {}
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20261226-tvc2">
+    <link rel="stylesheet" href="./styles.css?v=20261226-share">
     <script src="./theme.js?v=20261225-dark-default" defer></script>
     <script src="./mpf-tvc.js?v=20261226-tvc3" defer></script>
+    <script src="./share.js?v=20261226-share" defer></script>
   </head>
-  <body>
+  <body data-share data-share-title="MPF自願供款/扣稅年金計算器" data-share-result="#mpf-tvc-result">
     <header class="site-header">
       <a class="brand" href="./index.html">
         <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
@@ -83,25 +87,25 @@
           <form id="mpf-tvc-form" class="calc-form">
             <div class="tool-controls">
               <label>現有年齡
-                <input id="mpf-age" type="number" min="0" step="1" value="35">
+                <input data-share-field id="mpf-age" type="number" min="0" step="1" value="35">
               </label>
               <label>退休提領年齡
-                <input id="mpf-withdraw-age" type="number" min="0" step="1" value="65">
+                <input data-share-field id="mpf-withdraw-age" type="number" min="0" step="1" value="65">
               </label>
               <label>每年供款（$）
-                <input id="mpf-contribution" type="number" min="0" step="1000" value="60000">
+                <input data-share-field id="mpf-contribution" type="number" min="0" step="1000" value="60000">
               </label>
               <label>每年可以扣稅的份額（$）
-                <input id="mpf-deductible" type="number" min="0" step="1000" value="60000">
+                <input data-share-field id="mpf-deductible" type="number" min="0" step="1000" value="60000">
               </label>
               <label>預期年回報（%）
-                <input id="mpf-return" type="number" step="0.01" value="6">
+                <input data-share-field id="mpf-return" type="number" step="0.01" value="6">
               </label>
               <label>手續費差異（%）
-                <input id="mpf-fee" type="number" step="0.01" value="1">
+                <input data-share-field id="mpf-fee" type="number" step="0.01" value="1">
               </label>
               <label>邊際稅率（%）
-                <input id="mpf-tax" type="number" min="0" max="100" step="0.1" value="17">
+                <input data-share-field id="mpf-tax" type="number" min="0" max="100" step="0.1" value="17">
               </label>
             </div>
           </form>
@@ -120,6 +124,17 @@
             <a href="https://www.mpfa.org.hk/mpf-system/voluntary-contributions-or-tax-deductible-voluntary-contributions/tax-deductible-voluntary-contributions" target="_blank" rel="noreferrer">積金局可扣稅自願性供款</a>、
             <a href="https://www.gov.hk/tc/residents/taxes/taxfiling/taxrates/salariesrates.htm" target="_blank" rel="noreferrer">薪俸稅稅率</a>。
           </p>
+        </article>
+      </section>
+      <section class="research section-shell calc-page next-steps" aria-labelledby="next-steps-title">
+        <article class="tool-card">
+          <p class="eyebrow">NEXT STEP</p>
+          <h2 id="next-steps-title">下一步</h2>
+          <div class="tools-grid">
+          <a class="tools-card" href="./calculator.html"><strong>月供計算器</strong><span>扣稅以外的錢，每月供款如何增長？</span></a>
+          <a class="tools-card" href="./annuity.html"><strong>自製年金</strong><span>退休提款方法回測。</span></a>
+          </div>
+          <p class="wizard-note">不合用？到<a href="./tools.html">全部工具</a>按情境再選。</p>
         </article>
       </section>
     </main>

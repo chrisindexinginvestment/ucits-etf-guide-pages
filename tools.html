@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121814">
+    <meta name="description" content="全部理財小工具入口：按情境分流，開始投資、每月供款、退休規劃、已有組合管理。教育用途，不構成投資建議。">
+    <meta property="og:title" content="基斯的理財投資筆記｜全部工具">
+    <meta property="og:description" content="按情境選工具：60 秒選 ETF、風險評估、月供、FIRE、再平衡、買樓 vs 租樓、MPF、自製年金同回測。">
+    <meta property="og:type" content="website">
+    <title>基斯的理財投資筆記｜全部工具</title>
+    <link rel="icon" href="./favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <script>
+      try {
+        if (localStorage.getItem("ucits-etf-theme") === "light") {
+          document.documentElement.removeAttribute("data-theme");
+          document.documentElement.style.colorScheme = "light";
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.style.colorScheme = "dark";
+        }
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=20261226-share">
+    <script src="./theme.js?v=20261225-dark-default" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand-avatar" src="./siri%20cartoon.jpg" alt="Siri cartoon 頭像">
+        <span>基斯的理財投資筆記<span class="brand-subtitle">UCITS ETF FIELDNOTES</span></span>
+      </a>
+      <nav aria-label="主導覽">
+        <a href="./index.html#compare">ETF 比較</a>
+        <a href="./index.html#allocation">範例組合</a>
+        <a href="./index.html#method">閱讀指引</a>
+        <a href="./index.html#sources">資料來源</a>
+        <details class="nav-tools">
+          <summary>回測</summary>
+          <div class="nav-tools-menu">
+            <a href="./backtest.html">全球分散回測</a>
+            <a href="./dip-strategy.html">撈底策略</a>
+          </div>
+        </details>
+        <details class="nav-tools">
+          <summary>理財小工具</summary>
+          <div class="nav-tools-menu">
+            <a href="./tools.html" aria-current="page">全部工具</a>
+            <a href="./wizard.html">60 秒選 ETF</a>
+            <a href="./risk.html">風險評估</a>
+            <a href="./calculator.html">月供計算器</a>
+            <a href="./fire.html">FIRE 計算器</a>
+            <a href="./coast-fire.html">Coast FIRE 計算器</a>
+            <a href="./rebalance.html">再平衡計算器</a>
+            <a href="./rent-buy.html">買樓 vs 租樓</a>
+            <a href="./mpf-tvc.html">MPF自願供款/扣稅年金計算器</a>
+            <a href="./annuity.html">自製年金</a>
+          </div>
+        </details>
+      </nav>
+      <div class="header-social-links" aria-label="社交媒體聯絡方式">
+        <a href="https://www.threads.com/@chrisindexinginvestment" target="_blank" rel="noreferrer">Threads ↗</a>
+        <a href="https://www.instagram.com/chrisindexinginvestment/" target="_blank" rel="noreferrer">Instagram ↗</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-pressed="true" aria-label="切換至淺色模式">淺色模式</button>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">教育用途，不是下單指示</p>
+        <h1>全部工具。</h1>
+        <p>工具不必一次全部使用。按你現在的情境選一條路，順着使用即可。全部計算均為教育用途，不構成投資建議。</p>
+      </section>
+      <section class="research section-shell calc-page">
+        <article class="tool-card" aria-labelledby="tools-start-title">
+          <p class="eyebrow">GETTING STARTED</p>
+          <h2 id="tools-start-title">我想開始投資</h2>
+          <p>未買過、不知道選哪一隻：先了解自己承受風險的程度，再篩選 ETF。</p>
+          <div class="tools-grid">
+            <a class="tools-card" href="./risk.html"><strong>風險評估</strong><span>分開了解承受風險的能力、意願，以及達到目標需要承擔多少風險。</span></a>
+            <a class="tools-card" href="./wizard.html"><strong>60 秒選 ETF</strong><span>答 6 條問題，從 50 隻 UCITS ETF 篩選 shortlist。</span></a>
+            <a class="tools-card" href="./index.html#compare"><strong>ETF 比較表</strong><span>並列睇回報、規模、TER、買賣差價同存續期。</span></a>
+            <a class="tools-card" href="./index.html#allocation"><strong>配置計算器</strong><span>按金額與目標權重，拆出每隻 ETF 買多少。</span></a>
+          </div>
+        </article>
+        <article class="tool-card" aria-labelledby="tools-monthly-title">
+          <p class="eyebrow">MONTHLY INVESTING</p>
+          <h2 id="tools-monthly-title">我每月供款</h2>
+          <p>已經定好每月供多少，或想知道要供多少才達到目標。</p>
+          <div class="tools-grid">
+            <a class="tools-card" href="./calculator.html"><strong>月供計算器</strong><span>估算最終金額、所需年期或每月供款。</span></a>
+            <a class="tools-card" href="./dip-strategy.html"><strong>撈底策略回測</strong><span>持有現金等跌市加碼，歷史上多數落後一直留在市場。</span></a>
+            <a class="tools-card" href="./mpf-tvc.html"><strong>MPF自願供款/扣稅年金</strong><span>比較可扣稅供款與直接投資全球指數。</span></a>
+            <a class="tools-card" href="./rebalance.html"><strong>再平衡計算器</strong><span>供款令權重漂移時，列出建議買入或賣出。</span></a>
+          </div>
+        </article>
+        <article class="tool-card" aria-labelledby="tools-retire-title">
+          <p class="eyebrow">RETIREMENT</p>
+          <h2 id="tools-retire-title">我想退休</h2>
+          <p>想知道何時可以停工、要儲多少、退休後如何提款。</p>
+          <div class="tools-grid">
+            <a class="tools-card" href="./fire.html"><strong>FIRE 計算器</strong><span>按開支、資產與投入，估算何時達到財務自由目標。</span></a>
+            <a class="tools-card" href="./coast-fire.html"><strong>Coast FIRE 計算器</strong><span>現在持有多少，之後不再投入仍足夠退休。</span></a>
+            <a class="tools-card" href="./annuity.html"><strong>自製年金</strong><span>股債各半回測三種提款方法：固定、餘額百分比、Guyton-Klinger。</span></a>
+            <a class="tools-card" href="./rent-buy.html"><strong>買樓 vs 租樓</strong><span>比較租樓與買樓的期末淨值與現金流。</span></a>
+          </div>
+        </article>
+        <article class="tool-card" aria-labelledby="tools-portfolio-title">
+          <p class="eyebrow">EXISTING PORTFOLIO</p>
+          <h2 id="tools-portfolio-title">我已經有組合</h2>
+          <p>已經持有基金，想檢查、調整或換倉。</p>
+          <div class="tools-grid">
+            <a class="tools-card" href="./rebalance.html"><strong>再平衡計算器</strong><span>按現值與目標權重列出漂移與建議買賣，只列出，不會下單。</span></a>
+            <a class="tools-card" href="./health.html"><strong>組合健檢</strong><span>即將推出：檢查現有組合的分散、費用與重疊。</span></a>
+            <a class="tools-card" href="./switch.html"><strong>換倉計算器</strong><span>即將推出：比較換至另一隻 ETF 的成本與得益。</span></a>
+            <a class="tools-card" href="./backtest.html"><strong>全球分散回測</strong><span>美國、美國以外與小型價值的歷史累積表現與回撤。</span></a>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>資料只作教育及研究用途，不構成投資、稅務或法律建議。計算採用固定假設回報，實際結果會隨市場、費用和稅項改變。</p>
+      <a class="back-top" href="./index.html">返回比較頁</a>
+    </footer>
+  </body>
+</html>
