@@ -26,6 +26,7 @@
     <script src="./theme.js?v=20261225-dark-default" defer></script>
     <script src="./calculator.js?v=20261226-tools" defer></script>
     <script src="./share.js?v=20261226-share" defer></script>
+    <script src="./ibkr.js?v=20261226-ibkr" defer></script>
   </head>
   <body data-share data-share-title="月供計算器" data-share-result="#sip-result">
     <header class="site-header">
@@ -126,6 +127,66 @@
             </div>
           </form>
           <div id="sip-result" class="tool-result" aria-live="polite"></div>
+        </article>
+        <article class="tool-card" id="ibkr-assistant" aria-labelledby="ibkr-title">
+          <p class="eyebrow">IBKR MONTHLY ORDER ASSISTANT</p>
+          <h2 id="ibkr-title">IBKR 月供落單助手</h2>
+          <p>輸入每月金額（港元）和組合權重，用報價快照估算每隻 ETF 買幾多整數股、佣金、換匯和差價成本，再複製落單清單去 IBKR 逐項核對。組合和設定會儲存在這部裝置的瀏覽器，下次自動載入。</p>
+          <p class="tool-note" id="ibkr-snapshot-note">正在載入 ETF 和報價快照…</p>
+          <div class="tool-controls">
+            <label>每月金額（港元）
+              <input id="ibkr-amount" type="number" min="0" step="100" value="10000">
+            </label>
+            <label>佣金模式
+              <select id="ibkr-commission-mode">
+                <option value="tiered" selected>Tiered（分級）</option>
+                <option value="fixed">Fixed（固定）</option>
+              </select>
+            </label>
+            <label>換匯方式
+              <select id="ibkr-fx-method">
+                <option value="auto" selected>自動換匯</option>
+                <option value="manual">手動換匯</option>
+              </select>
+            </label>
+          </div>
+          <div id="ibkr-legs"></div>
+          <p><button type="button" class="filter-reset" id="ibkr-add">加一隻 ETF</button></p>
+          <details>
+            <summary>收費假設（可編輯，請按你帳戶實際收費核對）</summary>
+            <p class="tool-note">預設按 IBKR 官方收費頁整理：倫敦上市 ETF 按報價貨幣分表（<a href="https://www.interactivebrokers.co.in/en/pricing/commissions-stocks.php" target="_blank" rel="noreferrer">股票佣金頁 United Kingdom 段</a>；香港站同名頁未直接列出英國表），換匯按<a href="https://www.interactivebrokers.com.hk/en/pricing/commissions-spot-currencies.php" target="_blank" rel="noreferrer">IBKR 香港現貨貨幣收費頁</a>。Tiered 另有交易所和結算等第三方費用，未逐項核實，可在下面填每單估算。Fixed 預設同樣以 0.05% 計再套最低收費，請按你帳戶實際收費核對。</p>
+            <div class="tool-controls">
+              <label>Tiered 佣金率 %<input data-fee="tieredRatePct" type="number" min="0" step="0.001" value="0.05"></label>
+              <label>Fixed 佣金率 %<input data-fee="fixedRatePct" type="number" min="0" step="0.001" value="0.05"></label>
+              <label>Tiered 第三方費用估算／單（報價貨幣）<input data-fee="thirdPartyPerOrder" type="number" min="0" step="0.01" value="0"></label>
+              <label>自動換匯 %<input data-fee="fxAutoPct" type="number" min="0" step="0.001" value="0.03"></label>
+              <label>手動換匯 %<input data-fee="fxManualPct" type="number" min="0" step="0.0005" value="0.002"></label>
+              <label>手動換匯最低（USD）<input data-fee="fxManualMinUsd" type="number" min="0" step="0.5" value="2"></label>
+            </div>
+            <div class="tool-controls">
+              <label>USD Tiered 最低<input data-fee="USD-tieredMin" type="number" min="0" step="0.01" value="1.70"></label>
+              <label>USD Tiered 最高<input data-fee="USD-tieredMax" type="number" min="0" step="1" value="39"></label>
+              <label>USD Fixed 最低<input data-fee="USD-fixedMin" type="number" min="0" step="0.5" value="4"></label>
+              <label>GBP Tiered 最低<input data-fee="GBP-tieredMin" type="number" min="0" step="0.01" value="1.00"></label>
+              <label>GBP Tiered 最高（留空＝不設）<input data-fee="GBP-tieredMax" type="number" min="0" step="1" value=""></label>
+              <label>GBP Fixed 最低<input data-fee="GBP-fixedMin" type="number" min="0" step="0.5" value="3.00"></label>
+              <label>EUR Tiered 最低<input data-fee="EUR-tieredMin" type="number" min="0" step="0.01" value="1.25"></label>
+              <label>EUR Tiered 最高<input data-fee="EUR-tieredMax" type="number" min="0" step="1" value="29"></label>
+              <label>EUR Fixed 最低<input data-fee="EUR-fixedMin" type="number" min="0" step="0.5" value="3.00"></label>
+            </div>
+          </details>
+          <div id="ibkr-result" class="tool-result" aria-live="polite"></div>
+          <div class="tool-controls">
+            <button type="button" class="filter-reset" id="ibkr-copy">複製落單清單</button>
+            <label>每月提醒日（1–28 日）
+              <input id="ibkr-reminder-day" type="number" min="1" max="28" step="1" value="5">
+            </label>
+            <label>提醒時間（香港時間，時）
+              <input id="ibkr-reminder-hour" type="number" min="0" max="23" step="1" value="21">
+            </label>
+            <button type="button" class="filter-reset" id="ibkr-ics">下載每月提醒 .ics</button>
+          </div>
+          <p class="tool-note">清單只列出估算股數和核對項目，不會連接 IBKR 或自動下單。落單前請在 IBKR 核對代號、ISIN、交易所、貨幣、即時報價和限價。教育用途，不構成投資建議。</p>
         </article>
       </section>
       <section class="research section-shell calc-page next-steps" aria-labelledby="next-steps-title">
