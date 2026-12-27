@@ -169,6 +169,12 @@ test("dip strategy page keeps the six cash-and-dip comparisons and the original 
   assert.match(dip, /src="\.\/dip-chart\.jpg"/);
   assert.match(fs.readFileSync(path.join(root, "styles.css"), "utf8"), /\.dip-page \.research-block \{ min-width: 0; max-width: 100%; \}/);
   assert.match(fs.readFileSync(path.join(root, "styles.css"), "utf8"), /\.chart-photo img \{[\s\S]*min-width: 860px;/);
+  assert.match(dip, /dip-chart-below/);
+  assert.match(dip, /零以下：撈底落後月供/);
+  assert.match(dip, /撈底勝率/);
+  assert.match(dip, /約 28%/);
+  assert.match(dip, /約 41%/);
+  assert.match(dip, /現金留得愈多，落後得愈多/);
   assert.match(dip, /1970 年或 2008 年/);
   assert.match(dip, /一直留在市場/);
   assert.match(dip, /平均成本法/);
