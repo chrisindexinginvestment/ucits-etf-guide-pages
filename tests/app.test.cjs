@@ -739,11 +739,14 @@ test("header links follow the order a reader meets the sections", () => {
     { href: "./rent-buy.html", label: "買樓 vs 租樓" },
     { href: "./mpf-tvc.html", label: "MPF自願供款/扣稅年金計算器" },
     { href: "./annuity.html", label: "自製年金" },
-    { href: "./misconceptions.html", label: "常見謬誤" },
+    { href: "./misconceptions.html#dividend", label: "收息不等如穩陣" },
+    { href: "./misconceptions.html#dip", label: "等待撈底" },
+    { href: "./misconceptions.html#withdrawal", label: "提領期熊市賣股" },
   ]);
   assert.match(navigation, /<summary>回測<\/summary>/);
   assert.doesNotMatch(navigation, /<summary>全球分散回測<\/summary>/);
   assert.match(navigation, /<summary>理財小工具<\/summary>/);
+  assert.match(navigation, /<summary>常見謬誤<\/summary>/);
   assert.match(navigation, /<a href="\.\/mpf-tvc\.html">MPF自願供款\/扣稅年金計算器<\/a>\s*<a href="\.\/annuity\.html">自製年金<\/a>/);
   assert.doesNotMatch(navigation, /<\/details>\s*<a href="\.\/annuity\.html">自製年金<\/a>/);
   assert.doesNotMatch(html, /<a href="\.\/calculator\.html">月供計算器<\/a>\s*<\/nav>/);
