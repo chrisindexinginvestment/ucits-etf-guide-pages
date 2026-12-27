@@ -199,6 +199,13 @@ test("misconceptions page covers the three fallacies with figures", () => {
   assert.match(page, /收息不等如穩陣/);
   assert.match(page, /3070\.HK/);
   assert.match(page, /−31\.6%/);
+  assert.match(page, /VHYL/);
+  assert.match(page, /UDVD/);
+  assert.match(page, /EUDV/);
+  assert.match(page, /IUKD/);
+  assert.match(page, /EMDV/);
+  assert.match(page, /IAPD/);
+  assert.match(page, /3110\.HK/);
   assert.match(page, /等待撈底/);
   assert.match(page, /約 28% 至 41%/);
   assert.match(page, /提領期熊市時不應該賣出股票/);
