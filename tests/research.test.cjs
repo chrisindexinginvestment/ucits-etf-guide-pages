@@ -192,3 +192,18 @@ test("dip strategy page keeps the six cash-and-dip comparisons and the original 
   assert.match(index, /頁首「全球分散回測」改為下拉選單，並加入撈底策略頁/);
   assert.doesNotMatch(index, /id="rebalance-tool"|年度再平衡清單/);
 });
+
+test("misconceptions page covers the three fallacies with figures", () => {
+  const page = fs.readFileSync(path.join(root, "misconceptions.html"), "utf8");
+  assert.match(page, /<title>基斯的理財投資筆記｜常見謬誤<\/title>/);
+  assert.match(page, /收息不等如穩陣/);
+  assert.match(page, /3070\.HK/);
+  assert.match(page, /−31\.6%/);
+  assert.match(page, /等待撈底/);
+  assert.match(page, /約 28% 至 41%/);
+  assert.match(page, /提領期熊市時不應該賣出股票/);
+  assert.match(page, /次序風險/);
+  assert.match(page, /2 至 5 年/);
+  assert.match(page, /data-goatcounter/);
+  assert.doesNotMatch(page, /巿|嘅|嚟|冇|唔洗/);
+});
