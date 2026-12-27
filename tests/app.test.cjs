@@ -739,6 +739,7 @@ test("header links follow the order a reader meets the sections", () => {
     { href: "./rent-buy.html", label: "買樓 vs 租樓" },
     { href: "./mpf-tvc.html", label: "MPF自願供款/扣稅年金計算器" },
     { href: "./annuity.html", label: "自製年金" },
+    { href: "./misconceptions.html", label: "常見謬誤" },
   ]);
   assert.match(navigation, /<summary>回測<\/summary>/);
   assert.doesNotMatch(navigation, /<summary>全球分散回測<\/summary>/);
