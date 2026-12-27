@@ -516,6 +516,13 @@ tbody tr.is-compared:hover .isin-cell { background: #eef5e8; }
   border-radius: 4px;
   background: #fff;
 }
+.dip-chart-wrap { position: relative; width: fit-content; min-width: 860px; }
+.dip-chart-wrap img { width: 100%; }
+.dip-chart-below { position: absolute; left: 3.9%; right: 0.6%; top: 28.3%; bottom: 6.9%; background: rgba(198, 40, 40, 0.10); border-top: 2px solid rgba(198, 40, 40, 0.55); pointer-events: none; }
+.dip-chart-below span, .dip-chart-above span { position: absolute; right: 10px; padding: 3px 8px; border-radius: 3px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.dip-chart-below span { top: 8px; background: rgba(198, 40, 40, 0.88); color: #fff; }
+.dip-chart-above { position: absolute; left: 3.9%; right: 0.6%; top: 4.2%; height: 24.1%; pointer-events: none; }
+.dip-chart-above span { bottom: 8px; background: rgba(31, 122, 77, 0.88); color: #fff; }
 .chart-photo img {
   display: block;
   width: 100%;
