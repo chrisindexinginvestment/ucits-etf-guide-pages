@@ -209,8 +209,11 @@ test("misconceptions page covers the three fallacies with figures", () => {
   assert.match(page, /等待撈底/);
   assert.match(page, /約 28% 至 41%/);
   assert.match(page, /提領期熊市時不應該賣出股票/);
-  assert.match(page, /次序風險/);
-  assert.match(page, /2 至 5 年/);
+  assert.match(page, /順序風險/);
+  assert.match(page, /照原訂資產比例賣出股票/);
+  assert.match(page, /加入因子分散/);
+  assert.match(page, /動態提領/);
+  assert.match(page, /報酬順序風險/);
   assert.match(page, /data-goatcounter/);
   assert.doesNotMatch(page, /巿|嘅|嚟|冇|唔洗/);
 });
