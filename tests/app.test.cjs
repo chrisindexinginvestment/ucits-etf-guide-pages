@@ -75,11 +75,11 @@ test("the original 46 listing records have official factsheet provenance and ver
     "www.invesco.com", "www.amundietf.com", "www.amundietf.co.uk", "www.amundietf.fr",
     "res.avantisinvestors.com", "www.avantisinvestors.com", "docfinder.bnpparibas-am.com", "jp.techrules.com",
   ]);
-  const original = etfs.filter((etf) => etf.verifiedAt === "2026-12-25");
+  const original = etfs.filter((etf) => etf.verifiedAt === "2027-01-01");
   assert.equal(original.length, 50);
   for (const etf of original) {
     assert.match(etf.isin, /^[A-Z]{2}[A-Z0-9]{10}$/, etf.ticker);
-    assert.equal(etf.verifiedAt, "2026-12-25", etf.ticker);
+    assert.equal(etf.verifiedAt, "2027-01-01", etf.ticker);
     assert.equal(etf.sourceUrl, etf.factsheetUrl, etf.ticker);
     assert.ok(hosts.has(new URL(etf.factsheetUrl).hostname), etf.ticker);
     assert.ok(Number.isFinite(etf.aumReportedM) && etf.aumReportedM > 0, etf.ticker);
@@ -107,9 +107,9 @@ test("IWRL is the first row, with the accumulating swap share class and a partia
   assert.equal(etf.replicationType, "swap");
   assert.equal(etf.replicationLabel, "合成複製（掉期）");
   assert.equal(etf.aumScope, "fund");
-  assert.equal(etf.aumReportedM, 2.52);
+  assert.equal(etf.aumReportedM, 5.96);
   assert.equal(etf.aumReportedCurrency, "USD");
-  assert.equal(etf.aumAsOf, "2026-11-30");
+  assert.equal(etf.aumAsOf, "2026-12-31");
   assert.equal(etf.inceptionDate, "2026-11-20");
   assert.equal(etf.listingDate, "2026-11-30");
   assert.equal(etf.trackingError, null);
@@ -124,7 +124,7 @@ test("IWRL is the first row, with the accumulating swap share class and a partia
   assert.equal(etfs.filter((item) => item.isin === "IE0000ZUYO74").length, 1);
   assert.equal(etfs.some((item) => item.isin === "IE000AXZGHD3" || item.ticker === "IWLR"), false);
   assert.equal(performanceData.returns.IWRL.symbol, "IWRL.L");
-  assert.equal(performanceData.returns.IWRL.asOf, "2026-12-24");
+  assert.equal(performanceData.returns.IWRL.asOf, "2026-12-31");
   assert.equal(performanceData.returns.IWRL.oneYear, null);
   assert.equal(performanceData.returns.IWRL.threeYear, null);
   assert.equal(performanceData.returns.IWRL.fiveYear, null);
@@ -156,7 +156,7 @@ test("IWRL is the first row, with the accumulating swap share class and a partia
   const row = document.querySelector("#etf-rows").innerHTML;
   assert.match(row, /2026年11月20日/);
   assert.doesNotMatch(row, /2026年11月30日/);
-  assert.match(row, /\$2\.52m/);
+  assert.match(row, /\$0\.01bn/);
   assert.doesNotMatch(row, /\$0\.00bn/);
   assert.match(row, /IB 流動性偏低/);
   assert.match(document.querySelector("#quote-status").textContent, /延遲報價 · IWRL 已更新/);
@@ -169,7 +169,7 @@ test("the requested Avantis and iShares funds are present with verified factshee
     assert.ok(etf, ticker);
     assert.match(etf.isin, /^[A-Z]{2}[A-Z0-9]{10}$/, ticker);
     assert.ok(etf.factsheetUrl && etf.sourceUrl, ticker);
-    assert.equal(etf.verifiedAt, "2026-12-25", ticker);
+    assert.equal(etf.verifiedAt, "2027-01-01", ticker);
     assert.equal(etf.factsheetAsOf, "2026-11-30", ticker);
     assert.ok(Number.isFinite(etf.aumReportedM) && etf.aumReportedM > 0, ticker);
   }
@@ -178,7 +178,7 @@ test("the requested Avantis and iShares funds are present with verified factshee
   assert.equal(byTicker("AVGC").isin, "IE000RJECXS5");
   assert.equal(byTicker("AVGC").aumReportedM, 878.4);
   assert.equal(byTicker("DTLA").isin, "IE00BFM6TC58");
-  assert.equal(byTicker("DTLA").aumReportedM, 7551.52);
+  assert.equal(byTicker("DTLA").aumReportedM, 7347.7);
   assert.equal(byTicker("DTLA").effectiveDurationYears, 14.97);
 });
 
@@ -193,11 +193,11 @@ test("annualized returns have a dated Yahoo source for every listed fund", () =>
     }
   }
   assert.equal(performanceData.returns["AVEM.L"].threeYear, null);
-  assert.equal(performanceData.returns.AVGC.oneYear, 9.55);
-  assert.equal(performanceData.returns.DTLA.fiveYear, -8.25);
-  assert.equal(performanceData.returns.ESAN.oneYear, 17.96);
+  assert.equal(performanceData.returns.AVGC.oneYear, 8.69);
+  assert.equal(performanceData.returns.DTLA.fiveYear, -8.43);
+  assert.equal(performanceData.returns.ESAN.oneYear, 19.52);
   assert.equal(performanceData.returns.AGAC.symbol, "AGAC.AS");
-  assert.equal(performanceData.returns.AGAC.oneYear, -2.6);
+  assert.equal(performanceData.returns.AGAC.oneYear, -3.48);
   assert.equal(performanceData.source, "Yahoo Finance");
 });
 
@@ -205,7 +205,7 @@ test("missing disclosures and the LVWC source note remain explicit", () => {
   assert.equal(etfs.filter((etf) => etf.factsheetAsOf === "2026-11-30").length, 50);
   const lvwc = byTicker("LVWC");
   assert.equal(lvwc.factsheetAsOf, "2026-11-30");
-  assert.equal(lvwc.aumAsOf, "2026-11-30");
+  assert.equal(lvwc.aumAsOf, "2026-12-30");
   assert.match(lvwc.verificationNote, /法國網站/);
   assert.equal(byTicker("ESAN").trackingError, null);
   assert.match(byTicker("ESAN").trackingErrorNote, /單位/);
@@ -302,12 +302,12 @@ test("a missing return that is not due to fund age keeps its own note", async ()
 });
 
 test("verified fund assets do not get confused with share-class assets", () => {
-  assert.equal(byTicker("SPYL").aumReportedM, 44357.3);
+  assert.equal(byTicker("SPYL").aumReportedM, 45658.55);
   assert.equal(byTicker("VWRA").aumReportedM, 90753);
   assert.equal(byTicker("VWRA").aumReportedM, byTicker("VWRD").aumReportedM);
   assert.equal(byTicker("SWDA").aumReportedM, byTicker("IWDA").aumReportedM);
   assert.equal(byTicker("AGAC").aumReportedM, byTicker("AGGU").aumReportedM);
-  assert.equal(byTicker("EXUS").aumReportedM, 8300);
+  assert.equal(byTicker("EXUS").aumReportedM, 8370);
   assert.match(byTicker("AVGS").aumNote, /\$1\.9B/);
 });
 
@@ -339,7 +339,7 @@ test("rendering preserves income, quotes, source links and the older-source warn
     const etf = etfs.find((item) => item.ticker === ticker);
     assert.match(row, new RegExp(`<td class="isin-cell"><span class="data-main">${etf.isin}</span></td>`), ticker);
   }
-  assert.equal(document.querySelector("#data-date").textContent, "2026-12-25");
+  assert.equal(document.querySelector("#data-date").textContent, "2027-01-01");
   const sourceLinks = document.querySelector("#source-links").innerHTML;
   assert.equal((sourceLinks.match(/<a /g) || []).length, 50);
   assert.deepEqual(
@@ -385,12 +385,12 @@ test("USD AUM is not labelled as EUR conversion; EUR AUM uses the actual FX snap
   const { document, api } = await createApp();
   api.renderRows([byTicker("SPYL")], marketData);
   let rows = document.querySelector("#etf-rows").innerHTML;
-  assert.match(rows, /\$44\.36bn/);
+  assert.match(rows, /\$45\.66bn/);
   assert.doesNotMatch(rows, /按 EUR\/USD/);
   api.renderRows([byTicker("ZPRX")], marketData);
   rows = document.querySelector("#etf-rows").innerHTML;
   assert.ok(rows.includes(`按 EUR/USD ${marketData.fxRates.EURUSD.mid.toFixed(4)} 換算`));
-  assert.match(rows, /\$0\.89bn/);
+  assert.match(rows, /\$0\.93bn/);
   api.renderRows([byTicker("ZPRX")], { quotes: {}, fxRates: {} });
   assert.match(document.querySelector("#etf-rows").innerHTML, /等待 FX 換算/);
 });
@@ -408,7 +408,7 @@ test("comparison table has 18 aligned columns including ISIN, domicile and no pe
     assert.equal((row[1].match(/<td(?:\s|>)/g) || []).length, 18);
   }
   assert.doesNotMatch(rows, /rating|待評分|個人評分/);
-  assert.match(rows, /<strong>9\.55%<\/strong>/);
+  assert.match(rows, /<strong>8\.69%<\/strong>/);
   assert.doesNotMatch(rows, /1年 <strong>/);
   assert.doesNotMatch(rows, /3年 <strong>/);
   assert.doesNotMatch(rows, /5年 <strong>/);
@@ -619,7 +619,7 @@ test("sortable columns cycle high-to-low, low-to-high, then the default order", 
   assert.ok(ascendingReturns.every((value, index) => index === 0 || value >= ascendingReturns[index - 1]));
 
   click("#sort-aum");
-  assert.deepEqual(tickers().slice(-3), ["JPGL", "LVWC", "IWRL"]);
+  assert.deepEqual(tickers().slice(-3), ["AVEM.L", "LVWC", "IWRL"]);
   click("#sort-aum");
   assert.equal(tickers()[0], "IWRL");
   assert.equal(tickers().at(-1), "CSPX");

@@ -4,350 +4,350 @@
   "returns": {
     "VALU": {
       "symbol": "VALL.L",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-31",
       "oneYear": null,
       "threeYear": null,
       "fiveYear": null
     },
     "VWRA": {
       "symbol": "VWRA.L",
-      "asOf": "2026-12-24",
-      "oneYear": 7.36,
-      "threeYear": 16.09,
-      "fiveYear": 9.3
+      "asOf": "2026-12-31",
+      "oneYear": 6.39,
+      "threeYear": 15.29,
+      "fiveYear": 8.94
     },
     "IMID": {
       "symbol": "IMID.L",
-      "asOf": "2026-12-24",
-      "oneYear": 7.54,
-      "threeYear": 15.7,
-      "fiveYear": 9.15
+      "asOf": "2026-12-31",
+      "oneYear": 6.71,
+      "threeYear": 14.88,
+      "fiveYear": 8.72
     },
     "ACWD": {
       "symbol": "ACWD.L",
-      "asOf": "2026-12-24",
-      "oneYear": 7.4,
-      "threeYear": 16.3,
-      "fiveYear": 9.36
+      "asOf": "2026-12-31",
+      "oneYear": 6.45,
+      "threeYear": 15.47,
+      "fiveYear": 8.97
     },
     "SWRD": {
       "symbol": "SWRD.L",
-      "asOf": "2026-12-24",
-      "oneYear": 7.43,
-      "threeYear": 16.24,
-      "fiveYear": 9.87
+      "asOf": "2026-12-31",
+      "oneYear": 6.54,
+      "threeYear": 15.44,
+      "fiveYear": 9.49
     },
     "SWDA": {
       "symbol": "SWDA.L",
-      "asOf": "2026-12-24",
-      "oneYear": 13.64,
-      "threeYear": 15.99,
-      "fiveYear": 10.71
+      "asOf": "2026-12-31",
+      "oneYear": 12.86,
+      "threeYear": 15.47,
+      "fiveYear": 10.66
     },
     "VWRD": {
       "symbol": "VWRD.L",
-      "asOf": "2026-12-24",
-      "oneYear": 7.42,
-      "threeYear": 16.09,
-      "fiveYear": 9.31
+      "asOf": "2026-12-31",
+      "oneYear": 6.46,
+      "threeYear": 15.3,
+      "fiveYear": 8.93
     },
     "IWDA": {
       "symbol": "IWDA.L",
-      "asOf": "2026-12-24",
-      "oneYear": 7.48,
-      "threeYear": 16.16,
-      "fiveYear": 9.73
+      "asOf": "2026-12-31",
+      "oneYear": 6.53,
+      "threeYear": 15.37,
+      "fiveYear": 9.34
     },
     "LVWC": {
       "symbol": "LVWC.DE",
-      "asOf": "2026-12-23",
-      "oneYear": 16.62,
+      "asOf": "2026-12-30",
+      "oneYear": 18.97,
       "threeYear": null,
       "fiveYear": null
     },
     "EIMI": {
       "symbol": "EIMI.L",
-      "asOf": "2026-12-24",
-      "oneYear": 6.18,
-      "threeYear": 15.35,
-      "fiveYear": 6.25
+      "asOf": "2026-12-31",
+      "oneYear": 5.16,
+      "threeYear": 14.27,
+      "fiveYear": 5.88
     },
     "SPYL": {
       "symbol": "SPYL.L",
-      "asOf": "2026-12-24",
-      "oneYear": 8.12,
-      "threeYear": 17.15,
+      "asOf": "2026-12-31",
+      "oneYear": 6.97,
+      "threeYear": 16.32,
       "fiveYear": null
     },
     "CSPX": {
       "symbol": "CSPX.L",
-      "asOf": "2026-12-24",
-      "oneYear": 8.06,
-      "threeYear": 17.12,
-      "fiveYear": 10.62
+      "asOf": "2026-12-31",
+      "oneYear": 6.93,
+      "threeYear": 16.3,
+      "fiveYear": 10.14
     },
     "EXUS": {
       "symbol": "EXUS.L",
-      "asOf": "2026-12-24",
-      "oneYear": 6.3,
+      "asOf": "2026-12-31",
+      "oneYear": 5.82,
       "threeYear": null,
       "fiveYear": null
     },
     "XUSE": {
       "symbol": "XUSE.L",
-      "asOf": "2026-12-24",
-      "oneYear": 12.43,
+      "asOf": "2026-12-31",
+      "oneYear": 12.26,
       "threeYear": null,
       "fiveYear": null
     },
     "AVGS": {
       "symbol": "AVGS.L",
-      "asOf": "2026-12-24",
-      "oneYear": 11.59,
+      "asOf": "2026-12-31",
+      "oneYear": 11.18,
       "threeYear": null,
       "fiveYear": null
     },
     "ZPRX": {
       "symbol": "ZPRX.DE",
-      "asOf": "2026-12-23",
-      "oneYear": 18.12,
-      "threeYear": 15.56,
-      "fiveYear": 9.23
+      "asOf": "2026-12-30",
+      "oneYear": 17.87,
+      "threeYear": 15.95,
+      "fiveYear": 9.22
     },
     "ZPRV": {
       "symbol": "ZPRV.DE",
-      "asOf": "2026-12-23",
-      "oneYear": 23.73,
-      "threeYear": 13.45,
-      "fiveYear": 10.58
+      "asOf": "2026-12-30",
+      "oneYear": 25.62,
+      "threeYear": 13.85,
+      "fiveYear": 10.71
     },
     "MVOL": {
       "symbol": "MVOL.L",
-      "asOf": "2026-12-24",
-      "oneYear": 9.18,
-      "threeYear": 10.83,
-      "fiveYear": 5.7
+      "asOf": "2026-12-31",
+      "oneYear": 9.37,
+      "threeYear": 10.49,
+      "fiveYear": 5.51
     },
     "JPGL": {
       "symbol": "JPGL.L",
-      "asOf": "2026-12-24",
-      "oneYear": 13.48,
-      "threeYear": 14.3,
-      "fiveYear": 8.82
+      "asOf": "2026-12-31",
+      "oneYear": 12.69,
+      "threeYear": 13.71,
+      "fiveYear": 8.38
     },
     "FWRA": {
       "symbol": "FWRA.L",
-      "asOf": "2026-12-24",
-      "oneYear": 7.52,
-      "threeYear": 16.26,
+      "asOf": "2026-12-31",
+      "oneYear": 6.51,
+      "threeYear": 15.45,
       "fiveYear": null
     },
     "ISAC": {
       "symbol": "ISAC.L",
-      "asOf": "2026-12-24",
-      "oneYear": 7.36,
-      "threeYear": 16.14,
-      "fiveYear": 9.41
+      "asOf": "2026-12-31",
+      "oneYear": 6.5,
+      "threeYear": 15.36,
+      "fiveYear": 9.02
     },
     "ESAN": {
       "symbol": "ESAN.DE",
-      "asOf": "2026-12-23",
-      "oneYear": 17.96,
+      "asOf": "2026-12-30",
+      "oneYear": 19.52,
       "threeYear": null,
       "fiveYear": null
     },
     "MXUS": {
       "symbol": "MXUS.L",
-      "asOf": "2026-12-24",
-      "oneYear": 8.13,
-      "threeYear": 17.22,
-      "fiveYear": 10.5
+      "asOf": "2026-12-31",
+      "oneYear": 7.03,
+      "threeYear": 16.4,
+      "fiveYear": 10.02
     },
     "SPXS": {
       "symbol": "SPXS.L",
-      "asOf": "2026-12-24",
-      "oneYear": 8.24,
-      "threeYear": 17.29,
-      "fiveYear": 10.79
+      "asOf": "2026-12-31",
+      "oneYear": 7.03,
+      "threeYear": 16.47,
+      "fiveYear": 10.33
     },
     "VUAA": {
       "symbol": "VUAA.L",
-      "asOf": "2026-12-24",
-      "oneYear": 8.08,
-      "threeYear": 17.1,
-      "fiveYear": 10.62
+      "asOf": "2026-12-31",
+      "oneYear": 6.98,
+      "threeYear": 16.3,
+      "fiveYear": 10.15
     },
     "IWMO": {
       "symbol": "IWMO.L",
-      "asOf": "2026-12-24",
-      "oneYear": 2.78,
-      "threeYear": 18.24,
-      "fiveYear": 8.71
+      "asOf": "2026-12-31",
+      "oneYear": 3.92,
+      "threeYear": 17.96,
+      "fiveYear": 8.56
     },
     "XDEM": {
       "symbol": "XDEM.L",
-      "asOf": "2026-12-24",
-      "oneYear": 9.01,
-      "threeYear": 18.22,
-      "fiveYear": 9.74
+      "asOf": "2026-12-31",
+      "oneYear": 9.6,
+      "threeYear": 17.89,
+      "fiveYear": 9.79
     },
     "WMSE": {
       "symbol": "WMSE.DE",
-      "asOf": "2026-12-23",
-      "oneYear": 13.11,
+      "asOf": "2026-12-30",
+      "oneYear": 14.38,
       "threeYear": null,
       "fiveYear": null
     },
     "IFSW": {
       "symbol": "IFSW.L",
-      "asOf": "2026-12-24",
-      "oneYear": 10.61,
-      "threeYear": 17.97,
-      "fiveYear": 9.98
+      "asOf": "2026-12-31",
+      "oneYear": 9.66,
+      "threeYear": 17.3,
+      "fiveYear": 9.51
     },
     "WSML": {
       "symbol": "WSML.L",
-      "asOf": "2026-12-24",
-      "oneYear": 8.94,
-      "threeYear": 12.86,
-      "fiveYear": 6.37
+      "asOf": "2026-12-31",
+      "oneYear": 8.77,
+      "threeYear": 11.9,
+      "fiveYear": 5.95
     },
     "EMVL": {
       "symbol": "EMVL.L",
-      "asOf": "2026-12-24",
-      "oneYear": 23.51,
-      "threeYear": 26.71,
-      "fiveYear": 14.77
+      "asOf": "2026-12-31",
+      "oneYear": 21.15,
+      "threeYear": 25.68,
+      "fiveYear": 14.49
     },
     "LEMA": {
       "symbol": "LEMA.L",
-      "asOf": "2026-12-24",
-      "oneYear": 7.8,
-      "threeYear": 16.85,
+      "asOf": "2026-12-31",
+      "oneYear": 6.18,
+      "threeYear": 15.34,
       "fiveYear": null
     },
     "IWVL": {
       "symbol": "IWVL.L",
-      "asOf": "2026-12-24",
-      "oneYear": 25.96,
-      "threeYear": 23.28,
-      "fiveYear": 14.82
+      "asOf": "2026-12-31",
+      "oneYear": 23.39,
+      "threeYear": 22.12,
+      "fiveYear": 14.45
     },
     "WEXU": {
       "symbol": "WEXU.L",
-      "asOf": "2026-12-24",
-      "oneYear": 12.38,
+      "asOf": "2026-12-31",
+      "oneYear": 12.0,
       "threeYear": null,
       "fiveYear": null
     },
     "CBU0": {
       "symbol": "CBU0.L",
-      "asOf": "2026-12-24",
-      "oneYear": -1.69,
-      "threeYear": 1.93,
-      "fiveYear": -1.38
+      "asOf": "2026-12-31",
+      "oneYear": -2.9,
+      "threeYear": 1.75,
+      "fiveYear": -1.5
     },
     "CBU3": {
       "symbol": "CBU3.L",
-      "asOf": "2026-12-24",
-      "oneYear": 1.83,
-      "threeYear": 3.66,
-      "fiveYear": 2.21
+      "asOf": "2026-12-31",
+      "oneYear": 1.67,
+      "threeYear": 3.63,
+      "fiveYear": 2.2
     },
     "CBU7": {
       "symbol": "CBU7.L",
-      "asOf": "2026-12-24",
-      "oneYear": -0.41,
-      "threeYear": 2.87,
-      "fiveYear": 0.59
+      "asOf": "2026-12-31",
+      "oneYear": -0.96,
+      "threeYear": 2.8,
+      "fiveYear": 0.52
     },
     "AGGU": {
       "symbol": "AGGU.L",
-      "asOf": "2026-12-24",
-      "oneYear": 0.98,
-      "threeYear": 2.96,
-      "fiveYear": 0.6
+      "asOf": "2026-12-31",
+      "oneYear": 0.4,
+      "threeYear": 2.84,
+      "fiveYear": 0.53
     },
     "AGGG": {
       "symbol": "AGGG.L",
-      "asOf": "2026-12-24",
-      "oneYear": -2.73,
-      "threeYear": 1.2,
-      "fiveYear": -1.73
+      "asOf": "2026-12-31",
+      "oneYear": -3.45,
+      "threeYear": 0.93,
+      "fiveYear": -1.87
     },
     "AGAC": {
       "symbol": "AGAC.AS",
-      "asOf": "2026-12-24",
-      "oneYear": -2.6,
+      "asOf": "2026-12-31",
+      "oneYear": -3.48,
       "threeYear": null,
       "fiveYear": null
     },
     "IGLA": {
       "symbol": "IGLA.L",
-      "asOf": "2026-12-24",
-      "oneYear": -4.42,
-      "threeYear": -0.57,
-      "fiveYear": -3.45
+      "asOf": "2026-12-31",
+      "oneYear": -4.83,
+      "threeYear": -0.68,
+      "fiveYear": -3.49
     },
     "VAGU": {
       "symbol": "VAGU.L",
-      "asOf": "2026-12-24",
-      "oneYear": 0.52,
-      "threeYear": 2.69,
-      "fiveYear": 0.17
+      "asOf": "2026-12-31",
+      "oneYear": -0.2,
+      "threeYear": 2.47,
+      "fiveYear": 0.1
     },
     "VDTA": {
       "symbol": "VDTA.L",
-      "asOf": "2026-12-24",
-      "oneYear": -0.5,
-      "threeYear": 2.0,
-      "fiveYear": -0.68
+      "asOf": "2026-12-31",
+      "oneYear": -1.31,
+      "threeYear": 1.91,
+      "fiveYear": -0.77
     },
     "VDST": {
       "symbol": "VDST.L",
-      "asOf": "2026-12-24",
-      "oneYear": 3.58,
+      "asOf": "2026-12-31",
+      "oneYear": 3.62,
       "threeYear": 4.37,
-      "fiveYear": 3.78
+      "fiveYear": 3.8
     },
     "IB01": {
       "symbol": "IB01.L",
-      "asOf": "2026-12-24",
-      "oneYear": 3.72,
-      "threeYear": 4.42,
-      "fiveYear": 3.84
+      "asOf": "2026-12-31",
+      "oneYear": 3.7,
+      "threeYear": 4.43,
+      "fiveYear": 3.85
     },
     "BB3M": {
       "symbol": "BB3M.L",
-      "asOf": "2026-12-24",
-      "oneYear": 3.76,
-      "threeYear": 4.41,
+      "asOf": "2026-12-31",
+      "oneYear": 3.69,
+      "threeYear": 4.4,
       "fiveYear": 3.91
     },
     "AVEM.L": {
       "symbol": "AVEM.L",
-      "asOf": "2026-12-24",
-      "oneYear": 5.74,
+      "asOf": "2026-12-31",
+      "oneYear": 4.18,
       "threeYear": null,
       "fiveYear": null
     },
     "AVGC": {
       "symbol": "AVGC.L",
-      "asOf": "2026-12-24",
-      "oneYear": 9.55,
+      "asOf": "2026-12-31",
+      "oneYear": 8.69,
       "threeYear": null,
       "fiveYear": null
     },
     "DTLA": {
       "symbol": "DTLA.L",
-      "asOf": "2026-12-24",
-      "oneYear": -4.33,
-      "threeYear": -2.76,
-      "fiveYear": -8.25
+      "asOf": "2026-12-31",
+      "oneYear": -6.55,
+      "threeYear": -3.16,
+      "fiveYear": -8.43
     },
     "IWRL": {
       "symbol": "IWRL.L",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-31",
       "oneYear": null,
       "threeYear": null,
       "fiveYear": null
